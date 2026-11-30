@@ -102,7 +102,7 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
       id="about-hero"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative w-full h-[100svh] min-h-[100svh] max-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#FAF6F4] select-none"
+      className="relative w-full min-h-[100svh] lg:h-[100svh] lg:max-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#FAF6F4] select-none"
       aria-label="TeesZone About Us - Branded Apparel Solutions & BNI Tycoon Erode"
     >
       {/* =========================================================================
@@ -326,7 +326,7 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                     initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.75, delay: 0.28 }}
-                    className="w-full max-w-[400px] h-[34svh] xs:h-[36svh] max-h-[330px] min-h-[220px] my-1 shrink-0 flex items-center justify-center"
+                    className="w-full max-w-[400px] h-[32svh] xs:h-[35svh] max-h-[330px] min-h-[170px] xs:min-h-[200px] sm:min-h-[220px] my-1 shrink-0 flex items-center justify-center"
                   >
                     <img
                       src="/assets/images/about/about-hero-apparel-trio.webp"
@@ -358,7 +358,7 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                     initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.65, delay: 0.4 }}
-                    className="flex items-start justify-center gap-4 xs:gap-6 sm:gap-8 w-full max-w-[360px] pt-1 pb-1 shrink-0"
+                    className="flex items-start justify-center gap-2 xs:gap-4 sm:gap-8 w-full max-w-[340px] xs:max-w-[360px] pt-1 pb-1 shrink-0"
                   >
                     {featureHighlights.map((item) => {
                       const IconComponent = item.icon;

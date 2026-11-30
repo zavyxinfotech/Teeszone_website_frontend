@@ -57,7 +57,7 @@ export const App: React.FC = () => {
       <Footer />
 
       {/* Floating WhatsApp Action Button - Icon Only */}
-      <aside aria-label="WhatsApp quick chat" className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40">
+      <aside aria-label="WhatsApp quick chat" className="fixed bottom-[max(1rem,env(safe-area-inset-bottom,1rem))] right-[max(1rem,env(safe-area-inset-right,1rem))] sm:bottom-6 sm:right-6 z-40">
         <a
           href={`https://wa.me/${companyContact.whatsapp}?text=Hi%20TeesZone,%20I%20would%20like%20to%20inquire%20about%20custom%20bulk%20t-shirts.`}
           target="_blank"

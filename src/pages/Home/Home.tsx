@@ -30,10 +30,11 @@ export const Home: React.FC<HomeProps> = ({ onOpenQuote }) => {
       <SectorShowcase />
 
       {/* 6. Why Choose TeesZone Strengths Section */}
-      <WhyChooseUs theme="light" />
+      <WhyChooseUs theme="light" variant="home" />
 
       {/* 7. Bottom Banner CTA */}
       <QuoteCTA
+        variant="home"
         title="Let's Create Your Custom T-Shirts"
         subtitle="Partner with TeesZone for high-quality, stylish and affordable T-shirts, uniforms and custom apparel for your business, team or event."
         onOpenQuote={onOpenQuote}

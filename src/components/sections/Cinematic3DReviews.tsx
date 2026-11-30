@@ -6,73 +6,92 @@ export interface GoogleReviewItem {
   id: string;
   name: string;
   role: string;
-  initial: string;
-  avatarBg: string;
+  initial?: string;
+  avatarBg?: string;
+  avatarImage?: string;
   rating: number;
   text: string;
   badge?: string;
   googleReviewUrl: string;
 }
 
-// 5 genuine verified reviews for TeesZone
+// Verified Genuine Google Reviews for TeesZone with Real Customer Profile Images
 const REVIEWS: GoogleReviewItem[] = [
   {
-    id: 'review-anitha',
-    name: 'Anitha Prakash',
-    role: 'Event Manager • 2 weeks ago',
-    initial: 'A',
-    avatarBg: 'bg-[#9C27B0]',
+    id: 'review-maheswaran',
+    name: 'maheswaran somasundaram',
+    role: 'Local Guide • 14 reviews • 2 weeks ago',
+    avatarImage: '/assets/images/reviews/client-maheswaran.png',
+    initial: 'M',
+    avatarBg: 'bg-[#4285F4]',
     rating: 5.0,
-    text: 'The print quality and fabric are excellent! Our team loved the custom T-shirts.',
+    text: 'Great Quality fit and affordable Price. Very good team. Supported all the way through from start to finish. Thank you',
+    badge: 'Verified Client',
+    googleReviewUrl:
+      'https://www.google.com/search?q=teeszone+clothing+private+limited+google+reviews#lrd=0x3ba96bfd956d91c3:0xf353ec9ccd766328,1,,,,',
+  },
+  {
+    id: 'review-ravikumar',
+    name: 'R Ravikumar',
+    role: '8 reviews • 2 weeks ago',
+    avatarImage: '/assets/images/reviews/client-ravikumar.png',
+    initial: 'R',
+    avatarBg: 'bg-[#EA4335]',
+    rating: 5.0,
+    text: 'Excellent Quality & Outstanding Service! We recently purchased T-shirts for our team from Tstone, and we are extremely happy with their service. The material quality was excellent, the pricing was very competitive, and most importantly, their commitment to timely delivery was outstanding! They delivered our entire order within just two days, providing exceptional support and ensuring complete customer satisfaction. A big Thank You to Team Tstone for your professionalism, quality products, and excellent service! Congratulations, and wishing you continued success and growth!',
+    badge: 'Verified Team Order',
+    googleReviewUrl:
+      'https://www.google.com/search?q=teeszone+clothing+private+limited+google+reviews#lrd=0x3ba96bfd956d91c3:0xf353ec9ccd766328,1,,,,',
+  },
+  {
+    id: 'review-prabhu',
+    name: 'Prabhu Balaraman',
+    role: 'Local Guide • 15 reviews • 2 months ago',
+    avatarImage: '/assets/images/reviews/client-prabhu.png',
+    initial: 'P',
+    avatarBg: 'bg-[#0F9D58]',
+    rating: 5.0,
+    text: 'I am writing to express our sincere appreciation for the outstanding apparel you supplied for our recent event. The feedback from participants has been overwhelmingly positive. Many specifically praised the quality of the fabric, noting that it was comfortable, durable, and well-suited for the activities during the event. Several attendees mentioned that the material felt premium and appreciated the attention to detail in the stitching and finish, and Logo printing was perfect. Your commitment to quality has not only enhanced the overall experience for our participants but also reflected very well on our event brand.',
     badge: 'Verified Event Client',
     googleReviewUrl:
       'https://www.google.com/search?q=teeszone+clothing+private+limited+google+reviews#lrd=0x3ba96bfd956d91c3:0xf353ec9ccd766328,1,,,,',
   },
   {
-    id: 'review-karthik',
-    name: 'Karthik Raja',
-    role: 'Corporate HR & Procurement • a month ago',
-    initial: 'K',
-    avatarBg: 'bg-[#EA4335]',
+    id: 'review-parthasarathi',
+    name: 'Parthasarathi Majumdar',
+    role: 'Local Guide • 19 reviews • a month ago',
+    avatarImage: '/assets/images/reviews/client-parthasarathi.png',
+    initial: 'P',
+    avatarBg: 'bg-[#FBBC05]',
     rating: 5.0,
-    text: 'Ordered 350+ customized polo t-shirts with embroidered company logos. Fabric quality (bio-wash combed cotton) and fitting are top-notch. Delivered 2 days ahead of our corporate event!',
-    badge: 'VERIFIED CORPORATE BUYER',
+    text: 'Just want to tell everyone, product quality, delivery timeline simply awesome.. Mr Shakti and viji maam along with Archana maam are so helpful in every step that I got my package on time... Shakti sir is truly genuine person who try to help us as much as he can and we will love to collaborate with them.',
+    badge: 'Verified Client',
     googleReviewUrl:
       'https://www.google.com/search?q=teeszone+clothing+private+limited+google+reviews#lrd=0x3ba96bfd956d91c3:0xf353ec9ccd766328,1,,,,',
   },
   {
-    id: 'review-vignesh',
-    name: 'Vignesh Kumar',
-    role: 'Co-Founder, Startup • 3 weeks ago',
-    initial: 'V',
+    id: 'review-gurunathan',
+    name: 'Gurunathan J',
+    role: 'Local Guide • 101 reviews • 5 months ago',
+    avatarImage: '/assets/images/reviews/client-gurunathan.png',
+    initial: 'G',
     avatarBg: 'bg-[#4285F4]',
     rating: 5.0,
-    text: 'Great service and quick delivery. Highly recommend TeesZone for bulk orders!',
-    badge: 'Verified Buyer',
+    text: 'We had ordered around 35 Tshirts for out cricket team and iam very I\'m happy with the product that I got from Teeszone . We wanted a good customised T shirt that did the basics ( fabric , color and stretch ) and the Teeszone recommended the one that ticked all the boxes. Speaking with the service team helped me get exactly what we were looking for. Mr Sakthivel ( Teeszone ) was kind enough to provide another T shirt at no extra cost . The fabric is excellent , Teeszone had included the sponsers logo and name precisely where they wanted. Team Players Happy and Sponsers happy.',
+    badge: 'Verified Sports Team',
     googleReviewUrl:
       'https://www.google.com/search?q=teeszone+clothing+private+limited+google+reviews#lrd=0x3ba96bfd956d91c3:0xf353ec9ccd766328,1,,,,',
   },
   {
-    id: 'review-suresh',
-    name: 'Suresh Kumar',
-    role: 'Operations Director • 2 months ago',
-    initial: 'S',
-    avatarBg: 'bg-[#0F9D58]',
-    rating: 5.0,
-    text: 'Outstanding stitching and vibrant screen printing from their Texvalley facility. Prompt communication and seamless bulk delivery across our branch offices.',
-    badge: 'Verified Corporate Client',
-    googleReviewUrl:
-      'https://www.google.com/search?q=teeszone+clothing+private+limited+google+reviews#lrd=0x3ba96bfd956d91c3:0xf353ec9ccd766328,1,,,,',
-  },
-  {
-    id: 'review-praveen',
-    name: 'Praveen Murugan',
-    role: 'Institution Coordinator • a month ago',
+    id: 'review-pravin',
+    name: 'Pravin Jaganathan',
+    role: '5 reviews • 7 months ago',
+    avatarImage: '/assets/images/reviews/client-pravin.png',
     initial: 'P',
-    avatarBg: 'bg-[#E91E63]',
+    avatarBg: 'bg-[#9C27B0]',
     rating: 5.0,
-    text: 'Superb responsiveness and transparent factory pricing! Managed our urgent order of 500 round neck tees flawlessly. The entire team loved the breathable fabric.',
-    badge: 'Verified Institution',
+    text: 'Print came out really good, stitching is clean, and the material feels super light & breathable. Really happy with it! Can\'t wait to wear it for our next match Great work, thanks a lot!',
+    badge: 'Verified Buyer',
     googleReviewUrl:
       'https://www.google.com/search?q=teeszone+clothing+private+limited+google+reviews#lrd=0x3ba96bfd956d91c3:0xf353ec9ccd766328,1,,,,',
   },
@@ -172,15 +191,16 @@ export const Cinematic3DReviews: React.FC = () => {
     touchStartX.current = null;
   };
 
-  // 5 slots relative to current index:
-  // -2: far previous, -1: near top, 0: center active, 1: near bottom, 2: far next
+  // Slots relative to current index:
+  // -2: far previous, -1: near top, 0: center active, 1: near bottom, 2: far next, -99: hidden
   const getSlot = (index: number) => {
     const diff = (index - currentIndex + total) % total;
     if (diff === 0) return 0;
     if (diff === 1) return 1;
     if (diff === 2) return 2;
     if (diff === total - 1) return -1;
-    return -2;
+    if (diff === total - 2) return -2;
+    return -99;
   };
 
   return (
@@ -192,9 +212,9 @@ export const Cinematic3DReviews: React.FC = () => {
       role="region"
       aria-label="Google Customer Reviews 3D Slider"
     >
-      {/* 3D Angled Perspective Stage - Increased height & spacious cards */}
+      {/* 3D Angled Perspective Stage - Fluid height & responsive cards */}
       <div
-        className="relative w-full h-[320px] sm:h-[350px] md:h-[380px] xl:h-[410px] flex items-center justify-center overflow-visible"
+        className="relative w-full h-[280px] xs:h-[310px] sm:h-[350px] md:h-[380px] xl:h-[410px] flex items-center justify-center overflow-visible"
         style={{
           perspective: shouldReduceMotion ? 'none' : '1100px',
           perspectiveOrigin: '50% 50%',
@@ -218,6 +238,7 @@ export const Cinematic3DReviews: React.FC = () => {
             const isNearBottom = slot === 1;
             const isFarTop = slot === -2;
             const isFarBottom = slot === 2;
+            const isHidden = slot === -99;
 
             // Slider Coordinate & Scale offsets along the tilted diagonal axis
             let x = 0;
@@ -273,12 +294,23 @@ export const Cinematic3DReviews: React.FC = () => {
               opacity = 0.25;
               zIndex = 10;
               filterBlur = 'blur(4.5px)';
+            } else {
+              // HIDDEN (OFF-STAGE) CARD
+              x = 40;
+              y = -220;
+              z = shouldReduceMotion ? 0 : -100;
+              scale = 0.5;
+              opacity = 0;
+              zIndex = 0;
+              filterBlur = 'blur(6px)';
             }
 
             return (
               <motion.div
                 key={review.id}
-                className="absolute w-full max-w-[290px] xs:max-w-[330px] sm:max-w-[390px] md:max-w-[430px] xl:max-w-[470px] px-1 sm:px-0 cursor-pointer"
+                className={`absolute w-full max-w-[255px] xs:max-w-[285px] sm:max-w-[360px] md:max-w-[420px] xl:max-w-[470px] px-1 sm:px-0 cursor-pointer ${
+                  isHidden ? 'pointer-events-none' : ''
+                }`}
                 animate={{
                   x,
                   y,
@@ -293,6 +325,7 @@ export const Cinematic3DReviews: React.FC = () => {
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 onClick={() => {
+                  if (isHidden) return;
                   if (!isActive) {
                     setCurrentIndex(index);
                   } else {
@@ -317,11 +350,20 @@ export const Cinematic3DReviews: React.FC = () => {
                   {/* Card Header: Avatar, Name, Designation, Google G Logo */}
                   <div className="flex items-start justify-between gap-2.5 mb-2 sm:mb-2.5">
                     <div className="flex items-center gap-2.5">
-                      <div
-                        className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full ${review.avatarBg} text-white font-heading font-black text-xs sm:text-[13px] flex items-center justify-center shadow-xs shrink-0`}
-                      >
-                        {review.initial}
-                      </div>
+                      {review.avatarImage ? (
+                        <img
+                          src={review.avatarImage}
+                          alt={review.name}
+                          className="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover border border-gray-200 shadow-xs shrink-0"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div
+                          className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full ${review.avatarBg} text-white font-heading font-black text-xs sm:text-[13px] flex items-center justify-center shadow-xs shrink-0`}
+                        >
+                          {review.initial}
+                        </div>
+                      )}
 
                       <div>
                         <h3 className="text-xs sm:text-[13.5px] md:text-sm font-heading font-bold text-gray-900 leading-tight">

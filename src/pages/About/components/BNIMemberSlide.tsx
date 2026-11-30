@@ -256,7 +256,7 @@ export const BNIMemberSlide: React.FC<BNIMemberSlideProps> = ({
             <a
               href="#our-story"
               onClick={onScrollToStory}
-              className="inline-flex items-center gap-2 px-5 py-2 xs:px-6 xs:py-2.5 rounded-full bg-burgundy-700 hover:bg-burgundy-800 text-white font-heading font-medium text-xs xs:text-sm shadow-soft transition-all active:scale-95 cursor-pointer"
+              className="inline-flex items-center gap-1.5 xs:gap-2 px-4 xs:px-5 py-2 xs:py-2.5 rounded-full bg-burgundy-700 hover:bg-burgundy-800 text-white font-heading font-medium text-[11px] xs:text-xs sm:text-sm shadow-soft transition-all active:scale-95 cursor-pointer"
             >
               <span>Know More About Our BNI Journey</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -268,7 +268,7 @@ export const BNIMemberSlide: React.FC<BNIMemberSlideProps> = ({
             initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.4 }}
-            className="flex items-start justify-center gap-4 xs:gap-6 sm:gap-8 w-full max-w-[360px] pt-1 pb-1 shrink-0"
+            className="flex items-start justify-center gap-2 xs:gap-4 sm:gap-8 w-full max-w-[340px] xs:max-w-[360px] pt-1 pb-1 shrink-0"
           >
             {bniFeatures.map((item) => {
               const IconComponent = item.icon;

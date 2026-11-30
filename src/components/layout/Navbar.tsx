@@ -35,21 +35,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             {/* Brand Logo - Larger on Desktop only */}
-            <Link to="/" className="flex items-center group" aria-label="TeesZone Home">
+            <Link to="/" className="flex items-center group shrink-0" aria-label="TeesZone Home">
               <img loading="eager" decoding="async" src="/assets/logo/teeszone-logo.webp"
                 alt="TeesZone - elevate your style with custom tees"
-                className="h-10 xs:h-11 sm:h-12 md:h-14 lg:h-[58px] xl:h-[62px] w-auto object-contain transition-transform duration-300 group-hover:scale-102"
+                className="h-9 xs:h-10 sm:h-11 md:h-12 lg:h-[58px] xl:h-[62px] w-auto object-contain transition-transform duration-300 group-hover:scale-102"
               />
             </Link>
 
-            {/* Desktop Navigation Links - Larger spacing & font on Desktop only */}
-            <nav className="hidden md:flex items-center gap-1.5 lg:gap-3 xl:gap-4">
+            {/* Desktop Navigation Links - Sized cleanly for tablets (md) and desktops (lg/xl) */}
+            <nav className="hidden md:flex items-center gap-1 md:gap-1.5 lg:gap-3 xl:gap-4">
               {navigationLinks.map((item) => (
                 <NavLink
                   key={item.path}
                   to={item.path}
                   className={({ isActive }) =>
-                    `px-4 lg:px-5 py-2 lg:py-2.5 rounded-full font-heading text-[15px] lg:text-base xl:text-[17px] font-medium transition-all duration-200 ${
+                    `px-2.5 md:px-3 lg:px-4 xl:px-5 py-1.5 lg:py-2.5 rounded-full font-heading text-[13.5px] md:text-[14px] lg:text-base xl:text-[17px] font-medium transition-all duration-200 whitespace-nowrap ${
                       isActive
                         ? 'text-burgundy-700 bg-burgundy-50 font-semibold'
                         : 'text-charcoal-800 hover:text-burgundy-700 hover:bg-burgundy-50/50'
@@ -62,13 +62,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
             </nav>
 
             {/* Right Action: Get a Quote */}
-            <div className="hidden md:flex items-center gap-3">
+            <div className="hidden md:flex items-center gap-2 lg:gap-3 shrink-0">
               <Button
                 variant="primary"
                 size="md"
                 onClick={handleQuoteClick}
                 withArrow
-                className="rounded-full px-7 py-3 text-[15px] lg:text-base font-heading font-medium bg-burgundy-700 hover:bg-burgundy-800 text-white shadow-soft hover:shadow-soft-lg transition-all"
+                className="rounded-full px-4 md:px-5 lg:px-7 py-2 md:py-2.5 lg:py-3 text-[13.5px] md:text-[14px] lg:text-base font-heading font-medium bg-burgundy-700 hover:bg-burgundy-800 text-white shadow-soft hover:shadow-soft-lg transition-all whitespace-nowrap"
               >
                 Get a Quote
               </Button>

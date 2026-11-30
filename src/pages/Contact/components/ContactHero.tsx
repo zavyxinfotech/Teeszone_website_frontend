@@ -87,7 +87,7 @@ export const ContactHero: React.FC = () => {
         
         {/* Main Content Grid: Exactly matches Navbar logo left alignment */}
         <div className="relative z-20 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
-          <div className="w-full max-w-[540px] lg:max-w-[580px] xl:max-w-[620px] space-y-4 lg:space-y-5 py-4">
+          <div className="w-full max-w-[380px] lg:max-w-[560px] xl:max-w-[620px] space-y-3.5 lg:space-y-5 py-4">
             
             {/* Top Contact Us Label */}
             <div>
@@ -97,14 +97,14 @@ export const ContactHero: React.FC = () => {
             </div>
 
             {/* Main Heading: 3 Lines with Strong Visual Hierarchy */}
-            <h1 className="text-4xl sm:text-5xl lg:text-[46px] xl:text-[54px] font-heading font-black tracking-tight leading-[1.08] text-left">
+            <h1 className="text-3xl md:text-[34px] lg:text-[46px] xl:text-[54px] font-heading font-black tracking-tight leading-[1.08] text-left">
               <span className="block text-charcoal-900">Let's Create</span>
               <span className="block text-[#80011F]">Your Custom T-Shirts</span>
               <span className="block text-[#80011F]">Together</span>
             </h1>
 
             {/* Supporting Paragraph */}
-            <p className="text-base sm:text-lg text-charcoal-600 font-normal leading-relaxed max-w-lg text-left">
+            <p className="text-sm md:text-base lg:text-lg text-charcoal-600 font-normal leading-relaxed max-w-lg text-left">
               Have a requirement, idea or bulk order? Our team is here to help you with the
               best solutions for your business, organization or event.
             </p>
@@ -113,55 +113,52 @@ export const ContactHero: React.FC = () => {
             <div className="pt-1">
               <a
                 href={`tel:${companyContact.phone.replace(/\s+/g, '')}`}
-                className="inline-flex items-center gap-2.5 rounded-full px-7 py-3 text-sm font-heading font-medium bg-burgundy-700 hover:bg-burgundy-800 text-white shadow-soft hover:shadow-soft-lg transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+                className="inline-flex items-center gap-2.5 rounded-full px-6 md:px-7 py-2.5 md:py-3 text-sm font-heading font-medium bg-burgundy-700 hover:bg-burgundy-800 text-white shadow-soft hover:shadow-soft-lg transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
               >
                 <Phone className="w-4 h-4 text-white" />
                 <span>Call Now</span>
               </a>
             </div>
 
-            {/* 3 Benefit Items: Designed like Home Page
-                - NO icon border, NO background color
-                - Increased icon sizes (w-7 h-7)
-                - Increased text sizes below icons (charcoal title, burgundy subtitle) */}
+            {/* 3 Benefit Items */}
             <div className="pt-3 border-t border-burgundy-100/60 max-w-lg">
-              <div className="grid grid-cols-3 gap-6">
+              <div className="grid grid-cols-3 gap-3 md:gap-4 lg:gap-6">
                 
                 {/* 1. Quick Response */}
                 <div className="flex flex-col items-start text-left">
-                  <div className="text-burgundy-700 mb-1.5">
-                    <Clock className="w-7 h-7 stroke-[1.8]" />
+                  <div className="text-burgundy-700 mb-1">
+                    <Clock className="w-5 h-5 md:w-6 md:h-6 lg:w-7 lg:h-7 stroke-[1.8]" />
                   </div>
-                  <span className="text-sm sm:text-base font-heading font-medium text-charcoal-900 block leading-tight">
+                  <span className="text-xs md:text-sm lg:text-base font-heading font-medium text-charcoal-900 block leading-tight">
                     Quick Response
                   </span>
-                  <span className="text-xs sm:text-[13px] font-heading font-medium text-burgundy-700 block mt-0.5">
+                  <span className="text-[10px] md:text-xs lg:text-[13px] font-heading font-medium text-burgundy-700 block mt-0.5">
                     (Within 24 Hours)
                   </span>
                 </div>
 
                 {/* 2. Expert Guidance */}
                 <div className="flex flex-col items-start text-left">
-                  <div className="text-burgundy-700 mb-1.5">
-                    <HelpCircle className="w-7 h-7 stroke-[1.8]" />
+                  <div className="text-burgundy-700 mb-1">
+                    <HelpCircle className="w-5 h-5 md:w-6 md:h-6 lg:w-7 lg:h-7 stroke-[1.8]" />
                   </div>
-                  <span className="text-sm sm:text-base font-heading font-medium text-charcoal-900 block leading-tight">
+                  <span className="text-xs md:text-sm lg:text-base font-heading font-medium text-charcoal-900 block leading-tight">
                     Expert Guidance
                   </span>
-                  <span className="text-xs sm:text-[13px] font-heading font-medium text-burgundy-700 block mt-0.5">
+                  <span className="text-[10px] md:text-xs lg:text-[13px] font-heading font-medium text-burgundy-700 block mt-0.5">
                     For Requirements
                   </span>
                 </div>
 
                 {/* 3. Customized Solutions */}
                 <div className="flex flex-col items-start text-left">
-                  <div className="text-burgundy-700 mb-1.5">
-                    <Sparkles className="w-7 h-7 stroke-[1.8]" />
+                  <div className="text-burgundy-700 mb-1">
+                    <Sparkles className="w-5 h-5 md:w-6 md:h-6 lg:w-7 lg:h-7 stroke-[1.8]" />
                   </div>
-                  <span className="text-sm sm:text-base font-heading font-medium text-charcoal-900 block leading-tight">
+                  <span className="text-xs md:text-sm lg:text-base font-heading font-medium text-charcoal-900 block leading-tight">
                     Customized
                   </span>
-                  <span className="text-xs sm:text-[13px] font-heading font-medium text-burgundy-700 block mt-0.5">
+                  <span className="text-[10px] md:text-xs lg:text-[13px] font-heading font-medium text-burgundy-700 block mt-0.5">
                     Solutions
                   </span>
                 </div>
@@ -181,12 +178,12 @@ export const ContactHero: React.FC = () => {
           <div className="relative flex items-end justify-end">
             
             {/* "We're Here to Help You!" Script Text: Positioned ABOVE the image in 2 rows, center-aligned */}
-            <div className="absolute inset-x-0 top-[-65px] lg:top-[-75px] xl:top-[-85px] z-30 pointer-events-none select-none flex justify-center text-center">
+            <div className="absolute inset-x-0 top-[-50px] md:top-[-60px] lg:top-[-75px] xl:top-[-85px] z-30 pointer-events-none select-none flex justify-center text-center">
               <div className="text-center">
-                <span className="block font-['Brush_Script_MT',_'Dancing_Script',_cursive] italic text-2xl lg:text-3xl xl:text-4xl text-[#80011F] font-semibold tracking-wide drop-shadow-xs leading-tight">
+                <span className="block font-['Brush_Script_MT',_'Dancing_Script',_cursive] italic text-xl md:text-2xl lg:text-3xl xl:text-4xl text-[#80011F] font-semibold tracking-wide drop-shadow-xs leading-tight">
                   We're Here
                 </span>
-                <span className="block font-['Brush_Script_MT',_'Dancing_Script',_cursive] italic text-2xl lg:text-3xl xl:text-4xl text-[#80011F] font-semibold tracking-wide drop-shadow-xs leading-tight">
+                <span className="block font-['Brush_Script_MT',_'Dancing_Script',_cursive] italic text-xl md:text-2xl lg:text-3xl xl:text-4xl text-[#80011F] font-semibold tracking-wide drop-shadow-xs leading-tight">
                   to Help You!
                 </span>
               </div>
@@ -196,7 +193,7 @@ export const ContactHero: React.FC = () => {
             <img
               src="/assets/images/contact/contact-hero-consultation-transparent.webp"
               alt="TeesZone custom apparel consultation with client"
-              className="h-[430px] lg:h-[500px] xl:h-[560px] w-auto max-w-[62vw] object-contain object-bottom-right drop-shadow-2xl block mb-0 align-bottom"
+              className="h-[320px] md:h-[360px] lg:h-[480px] xl:h-[560px] w-auto max-w-[44vw] lg:max-w-[58vw] object-contain object-bottom-right drop-shadow-2xl block mb-0 align-bottom"
               loading="eager"
             />
           </div>

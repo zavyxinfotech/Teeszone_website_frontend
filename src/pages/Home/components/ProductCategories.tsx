@@ -1,7 +1,15 @@
 import React, { useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { productsData } from '@/data/products';
+import { productsData, type ProductCategory } from '@/data/products';
 import { ArrowRight } from 'lucide-react';
+
+const HOMEPAGE_CARD_TITLES: Record<ProductCategory, string> = {
+  blank: 'Blank T-Shirts & Everyday Apparel',
+  school: 'School Uniforms & Institutional Wear',
+  'promotional-events': 'Promotional T-Shirts & Event Merchandise',
+  'sports-academics': 'Custom Sportswear & Team Jerseys',
+  corporate: 'Corporate Uniforms & Branded Polo T-Shirts',
+};
 
 export const ProductCategories: React.FC = () => {
   // Quadruple array to provide a seamless, rich infinite loop across all desktop screens
@@ -45,25 +53,27 @@ export const ProductCategories: React.FC = () => {
   }, []);
 
   return (
-    <section className="py-12 sm:py-16 lg:py-20 bg-[#FAF6F4] overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 sm:mb-8 text-center sm:text-left">
-        <div>
-          {/* Section Badge consistent with other sections (centered on mobile) */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FCECEF] border border-burgundy-100/60 mb-2.5 sm:mb-3 shadow-2xs mx-auto sm:mx-0">
-            <span className="w-3.5 h-[1.5px] bg-[#82132C] rounded-full inline-block" />
-            <span className="text-xs sm:text-sm font-heading font-bold uppercase tracking-wider text-[#82132C]">
-              Our Products
+    <section className="pt-6 sm:pt-10 lg:pt-16 pb-4 sm:pb-6 lg:pb-10 bg-[#FAF6F4] overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4 sm:mb-6 text-center sm:text-left">
+        <div className="max-w-3xl lg:max-w-4xl xl:max-w-5xl">
+          {/* Standardized Eyebrow: — EXPLORE OUR APPAREL COLLECTIONS — */}
+          <div className="inline-flex items-center justify-center sm:justify-start gap-2 sm:gap-2.5 mb-2.5 sm:mb-3 mx-auto sm:mx-0">
+            <span className="w-5 sm:w-6 h-[1.5px] bg-[#80011F] rounded-full inline-block" />
+            <span className="text-xs sm:text-sm font-heading font-extrabold uppercase tracking-widest text-[#80011F]">
+              EXPLORE OUR APPAREL COLLECTIONS
             </span>
+            <span className="w-5 sm:w-6 h-[1.5px] bg-[#80011F] rounded-full inline-block" />
           </div>
 
-          {/* Section Title: Increased size without increasing boldness */}
+          {/* Section Title */}
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[48px] font-heading font-black tracking-tight text-charcoal-900 leading-[1.12]">
-            Apparel for <span className="text-[#82132C]">Every Need</span>
+            <span className="block">Custom Apparel Solutions</span>
+            <span className="text-[#80011F] block">For Every Industry</span>
           </h2>
 
-          {/* Subtitle: Increased size without increasing boldness */}
-          <p className="text-sm sm:text-base md:text-lg text-charcoal-600 font-normal mt-2.5 sm:mt-3 max-w-2xl leading-relaxed mx-auto sm:mx-0">
-            From corporate executive uniforms and blank apparel to school collections, promotional event wear, and academic sports kits.
+          {/* Subtitle: Extended naturally across desktop width, eliminating empty space */}
+          <p className="text-sm sm:text-base md:text-[17px] lg:text-lg text-charcoal-600 font-normal mt-3 max-w-2xl lg:max-w-4xl xl:max-w-5xl leading-relaxed mx-auto sm:mx-0">
+            Discover TeesZone&apos;s complete range of customizable apparel, including corporate uniforms, promotional T-shirts, school uniforms, sportswear and blank garments, manufactured to meet your brand, business and bulk-order requirements.
           </p>
         </div>
       </div>
@@ -93,7 +103,7 @@ export const ProductCategories: React.FC = () => {
                 <div className="relative aspect-square h-[160px] sm:h-[180px] md:h-[200px] lg:h-[210px] w-full flex items-center justify-center mb-3 overflow-hidden rounded-2xl bg-warm-50/60 p-3 border border-burgundy-50/50 group-hover:border-burgundy-200 transition-colors">
                   <img
                     src={item.image}
-                    alt={item.name}
+                    alt={HOMEPAGE_CARD_TITLES[item.category] ?? item.name}
                     className="w-full h-full object-contain group-hover:scale-106 transition-transform duration-500 pointer-events-none"
                     loading="lazy"
                   />
@@ -105,7 +115,7 @@ export const ProductCategories: React.FC = () => {
                 <div className="space-y-1 text-center">
                   <div className="min-h-[2.5rem] sm:min-h-[2.75rem] flex items-center justify-center">
                     <h3 className="font-heading font-bold text-base sm:text-lg text-charcoal-900 group-hover:text-burgundy-700 transition-colors leading-snug">
-                      {item.name}
+                      {HOMEPAGE_CARD_TITLES[item.category] ?? item.name}
                     </h3>
                   </div>
                 </div>

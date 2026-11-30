@@ -1,8 +1,23 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { navigationLinks, companyContact } from '@/data/navigation';
-import { productsData } from '@/data/products';
-import { MapPin, Phone, Mail, ArrowUp, Heart, X, ShieldCheck, FileText } from 'lucide-react';
+import { companyContact } from '@/data/navigation';
+import { MapPin, Phone, Mail, ArrowUp, Heart, X, ShieldCheck, FileText, ChevronDown } from 'lucide-react';
+
+const footerQuickLinks = [
+  { label: 'Home', path: '/' },
+  { label: 'About Us', path: '/about' },
+  { label: 'Products', path: '/products' },
+  { label: 'Gallery', path: '/gallery' },
+  { label: 'Contact Us', path: '/contact' },
+];
+
+const footerCategories = [
+  { id: 'corporate', label: 'Corporate Uniforms & Executive Polos', category: 'corporate' },
+  { id: 'blank', label: 'Blank T-Shirts & Plain Apparel', category: 'blank' },
+  { id: 'school', label: 'School Uniforms & Institutional Wear', category: 'school' },
+  { id: 'promotional-events', label: 'Promotional Apparel & Event Merchandise', category: 'promotional-events' },
+  { id: 'sports-academics', label: 'Custom Sportswear & Team Jerseys', category: 'sports-academics' },
+];
 
 const InstagramIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5 sm:w-6 sm:h-6' }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none">
@@ -42,6 +57,8 @@ const LinkedinIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5 s
 
 export const Footer: React.FC = () => {
   const [policyModal, setPolicyModal] = useState<'privacy' | 'terms' | null>(null);
+  const [openQuickLinks, setOpenQuickLinks] = useState(false);
+  const [openCategories, setOpenCategories] = useState(false);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -94,30 +111,29 @@ export const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="bg-white border-t border-burgundy-100/70 pt-16 pb-8 text-charcoal-700">
+    <footer className="bg-white border-t border-burgundy-100/70 pt-10 md:pt-12 pb-6 text-charcoal-700">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-burgundy-50">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 md:gap-8 lg:gap-7 pb-7 md:pb-8 border-b border-burgundy-50">
           
           {/* Brand & Overview */}
-          <div className="lg:col-span-4 space-y-4 text-center md:text-left flex flex-col items-center md:items-start">
+          <div className="order-1 md:order-1 lg:col-span-4 space-y-2.5 md:space-y-3 text-center md:text-left flex flex-col items-center md:items-start">
             <Link to="/" className="inline-block" aria-label="TeesZone Home">
               <img loading="lazy" decoding="async" src="/assets/logo/teeszone-logo.webp"
                 alt="TeesZone"
-                className="h-14 sm:h-16 md:h-16 lg:h-[68px] w-auto object-contain mx-auto md:mx-0"
+                className="h-14 sm:h-15 md:h-16 w-auto object-contain mx-auto md:mx-0"
               />
             </Link>
-            <p className="text-base text-charcoal-600 font-normal leading-relaxed max-w-sm mx-auto md:mx-0">
-              Premium T-shirt manufacturer in Tiruppur, delivering high-quality custom apparel for
-              businesses, organizations, events and brands across India.
+            <p className="text-[13.5px] md:text-[14px] lg:text-[15px] text-charcoal-600 font-normal leading-relaxed max-w-sm mx-auto md:mx-0">
+              TeesZone is a custom apparel manufacturer in Tiruppur, specializing in customized T-shirts, corporate uniforms and bulk apparel solutions for businesses, institutions, events and brands across India.
             </p>
 
             {/* GSTIN Number */}
-            <p className="text-xs sm:text-sm font-mono font-semibold text-charcoal-700 pt-0.5">
+            <p className="text-xs md:text-[13px] font-mono font-semibold text-charcoal-700">
               GSTIN: 33AAMCT4535C1ZI
             </p>
 
             {/* Social Icons: Exact original logo colors and adjusted compact sizes */}
-            <div className="flex items-center justify-center md:justify-start gap-3 pt-2">
+            <div className="flex items-center justify-center md:justify-start gap-3 pt-1">
               <a
                 href={companyContact.socials.instagram}
                 target="_blank"
@@ -157,13 +173,51 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div className="lg:col-span-2 space-y-3.5 text-center md:text-left flex flex-col items-center md:items-start">
-            <h3 className="font-heading font-semibold text-charcoal-900 text-base tracking-wide uppercase">
-              Quick Links
+          {/* Quick Links (Order 3 on Mobile with Collapsible Dropdown, Order 2 on Tablet/Desktop) */}
+          <div className="order-3 md:order-2 lg:col-span-2 md:space-y-2.5 text-left flex flex-col items-stretch md:items-start">
+            {/* Mobile Dropdown Trigger */}
+            <button
+              type="button"
+              onClick={() => setOpenQuickLinks((prev) => !prev)}
+              aria-expanded={openQuickLinks}
+              className="md:hidden w-full py-2.5 px-1 flex items-center justify-between border-b border-burgundy-100/70 font-heading font-semibold text-charcoal-900 text-[13px] tracking-wide uppercase cursor-pointer"
+            >
+              <span>QUICK LINKS</span>
+              <ChevronDown
+                className={`w-4 h-4 text-[#80011F] transition-transform duration-300 ${
+                  openQuickLinks ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+
+            {/* Mobile Collapsible Content */}
+            <div
+              className={`md:hidden grid transition-all duration-300 ease-in-out ${
+                openQuickLinks ? 'grid-rows-[1fr] opacity-100 pt-2' : 'grid-rows-[0fr] opacity-0'
+              }`}
+            >
+              <div className="overflow-hidden">
+                <ul className="space-y-1.5 text-[14px] font-normal px-1 pb-2">
+                  {footerQuickLinks.map((link) => (
+                    <li key={link.path}>
+                      <Link
+                        to={link.path}
+                        className="text-charcoal-600 hover:text-[#80011F] transition-colors block py-1"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Desktop / Tablet Heading & Links */}
+            <h3 className="hidden md:block font-heading font-semibold text-charcoal-900 text-[13px] lg:text-[14px] tracking-wide uppercase">
+              QUICK LINKS
             </h3>
-            <ul className="space-y-2.5 text-base font-normal flex flex-col items-center md:items-start">
-              {navigationLinks.map((link) => (
+            <ul className="hidden md:flex flex-col items-start space-y-1.5 text-[14px] lg:text-[15px] font-normal">
+              {footerQuickLinks.map((link) => (
                 <li key={link.path}>
                   <Link
                     to={link.path}
@@ -176,41 +230,79 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Apparel Categories */}
-          <div className="lg:col-span-3 space-y-3.5 text-center md:text-left flex flex-col items-center md:items-start">
-            <h3 className="font-heading font-semibold text-charcoal-900 text-base tracking-wide uppercase">
-              Apparel Categories
+          {/* Apparel Categories (Order 4 on Mobile with Collapsible Dropdown, Order 3 on Tablet/Desktop) */}
+          <div className="order-4 md:order-3 lg:col-span-3 md:space-y-2.5 text-left flex flex-col items-stretch md:items-start">
+            {/* Mobile Dropdown Trigger */}
+            <button
+              type="button"
+              onClick={() => setOpenCategories((prev) => !prev)}
+              aria-expanded={openCategories}
+              className="md:hidden w-full py-2.5 px-1 flex items-center justify-between border-b border-burgundy-100/70 font-heading font-semibold text-charcoal-900 text-[13px] tracking-wide uppercase cursor-pointer"
+            >
+              <span>APPAREL CATEGORIES</span>
+              <ChevronDown
+                className={`w-4 h-4 text-[#80011F] transition-transform duration-300 ${
+                  openCategories ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+
+            {/* Mobile Collapsible Content */}
+            <div
+              className={`md:hidden grid transition-all duration-300 ease-in-out ${
+                openCategories ? 'grid-rows-[1fr] opacity-100 pt-2' : 'grid-rows-[0fr] opacity-0'
+              }`}
+            >
+              <div className="overflow-hidden">
+                <ul className="space-y-1.5 text-[14px] font-normal px-1 pb-2">
+                  {footerCategories.map((cat) => (
+                    <li key={cat.id}>
+                      <Link
+                        to={`/category/${cat.category}`}
+                        className="text-charcoal-600 hover:text-[#80011F] transition-colors block py-1"
+                      >
+                        {cat.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Desktop / Tablet Heading & Links */}
+            <h3 className="hidden md:block font-heading font-semibold text-charcoal-900 text-[13px] lg:text-[14px] tracking-wide uppercase">
+              APPAREL CATEGORIES
             </h3>
-            <ul className="space-y-2.5 text-base font-normal flex flex-col items-center md:items-start">
-              {productsData.map((prod) => (
-                <li key={prod.id}>
+            <ul className="hidden md:flex flex-col items-start space-y-1.5 text-[14px] lg:text-[15px] font-normal">
+              {footerCategories.map((cat) => (
+                <li key={cat.id}>
                   <Link
-                    to={`/category/${prod.category}`}
+                    to={`/category/${cat.category}`}
                     className="text-charcoal-600 hover:text-[#80011F] transition-colors inline-block py-0.5"
                   >
-                    {prod.name}
+                    {cat.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Contact Details with Corporate Office */}
-          <div className="lg:col-span-3 space-y-3.5 text-center md:text-left flex flex-col items-center md:items-start">
-            <h3 className="font-heading font-semibold text-charcoal-900 text-base tracking-wide uppercase">
-              Contact Us
+          {/* Contact Details with Corporate Office (Order 2 on Mobile above dropdowns, Order 4 on Tablet/Desktop) */}
+          <div className="order-2 md:order-4 lg:col-span-3 space-y-2.5 text-center md:text-left flex flex-col items-center md:items-start">
+            <h3 className="font-heading font-semibold text-charcoal-900 text-[13px] lg:text-[14px] tracking-wide uppercase">
+              CONTACT US
             </h3>
-            <div className="space-y-3.5 text-base text-charcoal-600 font-normal flex flex-col items-center md:items-start">
+            <div className="space-y-2 text-[13px] lg:text-[14px] text-charcoal-600 font-normal flex flex-col items-center md:items-start">
               <div className="flex flex-col items-center md:items-start text-center md:text-left">
-                <span className="text-[#80011F] font-normal text-base mb-1">
+                <span className="text-[#80011F] font-medium text-[13px] lg:text-[14px] mb-1">
                   Corporate Office
                 </span>
-                <div className="flex items-center md:items-start justify-center md:justify-start gap-2.5 max-w-xs md:max-w-none">
-                  <MapPin className="w-4 h-4 text-[#80011F] shrink-0 mt-1" />
-                  <span className="font-normal">{companyContact.address}</span>
+                <div className="flex items-start justify-center md:justify-start gap-2 max-w-xs md:max-w-none">
+                  <MapPin className="w-4 h-4 text-[#80011F] shrink-0 mt-0.5" />
+                  <span className="font-normal leading-snug">{companyContact.address}</span>
                 </div>
               </div>
-              <div className="flex items-center justify-center md:justify-start gap-2.5">
+              <div className="flex items-center justify-center md:justify-start gap-2">
                 <Phone className="w-4 h-4 text-[#80011F] shrink-0" />
                 <a
                   href={`tel:${companyContact.phone}`}
@@ -219,7 +311,7 @@ export const Footer: React.FC = () => {
                   {companyContact.phoneDisplay}
                 </a>
               </div>
-              <div className="flex items-center justify-center md:justify-start gap-2.5">
+              <div className="flex items-center justify-center md:justify-start gap-2">
                 <Mail className="w-4 h-4 text-[#80011F] shrink-0" />
                 <a
                   href={`mailto:${companyContact.email}`}
@@ -233,13 +325,13 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-6 flex flex-col lg:flex-row items-center justify-between text-sm text-charcoal-500 font-normal gap-4 text-center sm:text-left">
-          <div className="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-2">
-            <p className="text-center sm:text-left">{companyContact.copyright}</p>
+        <div className="pt-4 md:pt-5 flex flex-col lg:flex-row items-center justify-between text-[9.5px] xs:text-[10.5px] sm:text-[11px] md:text-[13px] lg:text-[14px] text-charcoal-500 font-normal gap-2.5 md:gap-4 text-center lg:text-left max-w-full overflow-hidden">
+          <div className="flex flex-col sm:flex-row items-center gap-1 sm:gap-2 max-w-full">
+            <p className="text-center sm:text-left whitespace-normal sm:whitespace-nowrap">{companyContact.copyright}</p>
             <span className="hidden sm:inline text-charcoal-300">|</span>
-            <p className="flex items-center justify-center gap-1 text-charcoal-500">
+            <p className="flex items-center justify-center gap-1 text-charcoal-500 whitespace-nowrap">
               <span>Developed with</span>
-              <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500 inline" aria-label="love" />
+              <Heart className="w-3 h-3 md:w-3.5 md:h-3.5 text-red-500 fill-red-500 inline" aria-label="love" />
               <span>By</span>
               <a
                 href="https://zavyx.in"
@@ -251,26 +343,26 @@ export const Footer: React.FC = () => {
               </a>
             </p>
           </div>
-          <div className="flex items-center justify-center gap-6">
+          <div className="flex items-center justify-center gap-2 xs:gap-2.5 md:gap-4 whitespace-nowrap">
             <button
               onClick={() => setPolicyModal('privacy')}
-              className="hover:text-[#80011F] transition-colors cursor-pointer font-normal"
+              className="hover:text-[#80011F] transition-colors cursor-pointer font-normal whitespace-nowrap"
             >
               Privacy Policy
             </button>
-            <span>|</span>
+            <span className="text-charcoal-300">|</span>
             <button
               onClick={() => setPolicyModal('terms')}
-              className="hover:text-[#80011F] transition-colors cursor-pointer font-normal"
+              className="hover:text-[#80011F] transition-colors cursor-pointer font-normal whitespace-nowrap"
             >
               Terms & Conditions
             </button>
             <button
               onClick={scrollToTop}
-              className="ml-2 p-2 rounded-full bg-burgundy-50 text-[#80011F] hover:bg-[#80011F] hover:text-white transition-colors cursor-pointer"
+              className="ml-1 md:ml-2 p-1.5 md:p-2 rounded-full bg-burgundy-50 text-[#80011F] hover:bg-[#80011F] hover:text-white transition-colors cursor-pointer"
               aria-label="Back to top"
             >
-              <ArrowUp className="w-4 h-4" />
+              <ArrowUp className="w-3.5 h-3.5 md:w-4 md:h-4" />
             </button>
           </div>
         </div>

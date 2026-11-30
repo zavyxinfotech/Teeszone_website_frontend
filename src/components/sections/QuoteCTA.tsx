@@ -45,8 +45,9 @@ const StarRating = () => (
   </div>
 );
 
-export const QuoteCTA: React.FC<QuoteCTAProps> = ({ onOpenQuote }) => {
+export const QuoteCTA: React.FC<QuoteCTAProps> = ({ variant, onOpenQuote }) => {
   const sectionRef = useRef<HTMLElement>(null);
+  const isHome = variant === 'home';
 
   return (
     <section
@@ -78,11 +79,12 @@ export const QuoteCTA: React.FC<QuoteCTAProps> = ({ onOpenQuote }) => {
           {/* Left Side: Optimized Content */}
           <div className="lg:col-span-6 space-y-4 text-center lg:text-left">
             <RevealAnimation direction="up">
-              {/* Clean Eyebrow + Google Reviews Link: Zero border, zero background pill */}
+              {/* Clean Eyebrow + Google Reviews Link */}
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-3">
-                <div className="inline-flex items-center gap-2 text-sm sm:text-base uppercase font-heading font-extrabold tracking-widest text-[#FFC1D0]">
-                  <span className="w-3.5 sm:w-4.5 h-[2px] bg-[#FFC1D0] rounded-full inline-block" />
-                  <span>Trusted by Businesses. Loved by Clients.</span>
+                <div className="inline-flex items-center gap-2 sm:gap-2.5 text-xs sm:text-sm uppercase font-heading font-extrabold tracking-widest text-[#FFC1D0]">
+                  <span className="w-5 sm:w-6 h-[1.5px] bg-[#FFC1D0] rounded-full inline-block" />
+                  <span>CLIENT REVIEWS</span>
+                  <span className="w-5 sm:w-6 h-[1.5px] bg-[#FFC1D0] rounded-full inline-block" />
                 </div>
 
                 <a
@@ -91,14 +93,20 @@ export const QuoteCTA: React.FC<QuoteCTAProps> = ({ onOpenQuote }) => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 hover:opacity-90 transition-opacity group text-sm sm:text-base font-semibold text-white bg-transparent border-0 p-0"
                   title="View verified reviews for TeesZone Clothing Private Limited on Google"
-                  aria-label="View verified 5.0 Google Reviews for TeesZone"
+                  aria-label="View verified Google Reviews for TeesZone"
                 >
                   <span className="p-1 rounded-full bg-white shadow-sm flex items-center justify-center shrink-0">
                     <GoogleIcon className="w-3.5 h-3.5" />
                   </span>
                   <StarRating />
-                  <span className="text-[#FBBC04] font-bold">5.0</span>
-                  <span className="text-white/95 font-medium">on Google</span>
+                  {isHome ? (
+                    <span className="text-white/95 font-medium">Customer Reviews on Google</span>
+                  ) : (
+                    <>
+                      <span className="text-[#FBBC04] font-bold">5.0</span>
+                      <span className="text-white/95 font-medium">on Google</span>
+                    </>
+                  )}
                   <ExternalLink className="w-3.5 h-3.5 text-white/70 group-hover:text-white transition-colors" />
                 </a>
               </div>
@@ -108,12 +116,21 @@ export const QuoteCTA: React.FC<QuoteCTAProps> = ({ onOpenQuote }) => {
                 id="customer-reviews-heading"
                 className="text-4xl sm:text-5xl md:text-6xl font-heading font-extrabold tracking-tight text-white leading-tight"
               >
-                Real Clients. Real Experiences.
+                {isHome ? (
+                  <>
+                    Brands Trust Us. <br />
+                    Their Experiences Speak.
+                  </>
+                ) : (
+                  'Real Clients. Real Experiences.'
+                )}
               </h2>
 
               {/* Concise Single-Point Semantic Description: Hidden on mobile as requested */}
               <p className="hidden md:block mt-4 sm:mt-5 text-base sm:text-lg md:text-xl text-burgundy-100 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
-                From premium corporate uniforms to high-volume event merchandise, discover how 500+ businesses and teams bring their apparel vision to life with TeesZone's trusted quality, custom finishes, and reliable on-time delivery.
+                {isHome
+                  ? 'Every order represents a brand, a team and a vision. Discover how businesses, institutions and organizations choose TeesZone for customized apparel, quality-focused manufacturing and dependable service.'
+                  : "From premium corporate uniforms to high-volume event merchandise, discover how 500+ businesses and teams bring their apparel vision to life with TeesZone's trusted quality, custom finishes, and reliable on-time delivery."}
               </p>
             </RevealAnimation>
 
@@ -128,44 +145,53 @@ export const QuoteCTA: React.FC<QuoteCTAProps> = ({ onOpenQuote }) => {
                   to={!onOpenQuote ? '/contact?mode=quote' : undefined}
                   className="text-xs xs:text-sm sm:text-lg py-2.5 sm:py-3 px-4 xs:px-6 sm:px-8 whitespace-nowrap flex-1 sm:flex-initial"
                 >
-                  Get a Quote
+                  {isHome ? 'Get a Custom Quote' : 'Get a Quote'}
                 </Button>
                 <Button
                   variant="outline"
                   size="md"
-                  to="/contact"
+                  to={isHome ? undefined : '/contact'}
+                  href={isHome ? GOOGLE_REVIEWS_URL : undefined}
                   className="border-white/80 text-white hover:bg-white hover:text-burgundy-700 text-xs xs:text-sm sm:text-lg py-2.5 sm:py-3 px-4 xs:px-6 sm:px-8 whitespace-nowrap flex-1 sm:flex-initial"
                   withArrow
                 >
-                  Contact Us
+                  {isHome ? 'Read All Google Reviews' : 'Contact Us'}
                 </Button>
               </div>
 
-              {/* Trust Proof Micro-Strip with Increased Text Size without Extra Boldness */}
-              <div className="pt-4 flex items-center justify-center lg:justify-start gap-3.5">
-                <div className="flex -space-x-2">
-                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#EA4335] border-2 border-[#73011c] flex items-center justify-center text-xs sm:text-[13px] font-heading font-black text-white shadow-sm">
-                    K
+              {/* Trust Proof Micro-Strip for non-home pages */}
+              {!isHome && (
+                <div className="pt-4 flex items-center justify-center lg:justify-start gap-3.5">
+                  <div className="flex -space-x-2">
+                    <img
+                      src="/assets/images/reviews/client-maheswaran.png"
+                      alt="Maheswaran"
+                      className="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover border-2 border-[#73011c] shadow-sm"
+                    />
+                    <img
+                      src="/assets/images/reviews/client-ravikumar.png"
+                      alt="Ravikumar"
+                      className="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover border-2 border-[#73011c] shadow-sm"
+                    />
+                    <img
+                      src="/assets/images/reviews/client-prabhu.png"
+                      alt="Prabhu"
+                      className="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover border-2 border-[#73011c] shadow-sm"
+                    />
+                    <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#4285F4] border-2 border-[#73011c] flex items-center justify-center text-[10px] sm:text-[11px] font-heading font-black text-white shadow-sm">
+                      500+
+                    </div>
                   </div>
-                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#FBBC05] border-2 border-[#73011c] flex items-center justify-center text-xs sm:text-[13px] font-heading font-black text-gray-900 shadow-sm">
-                    S
-                  </div>
-                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#34A853] border-2 border-[#73011c] flex items-center justify-center text-xs sm:text-[13px] font-heading font-black text-white shadow-sm">
-                    P
-                  </div>
-                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#4285F4] border-2 border-[#73011c] flex items-center justify-center text-[10px] sm:text-[11px] font-heading font-black text-white shadow-sm">
-                    500+
+                  <div className="text-left">
+                    <span className="font-heading font-black text-white text-sm sm:text-base tracking-wide">
+                      500+ Happy Brands &amp; Clients
+                    </span>
+                    <span className="block sm:inline sm:ml-1 text-xs sm:text-sm font-sans text-rose-200/90 font-medium">
+                      across Tamil Nadu &amp; India
+                    </span>
                   </div>
                 </div>
-                <div className="text-left">
-                  <span className="font-heading font-black text-white text-sm sm:text-base tracking-wide">
-                    500+ Happy Brands &amp; Clients
-                  </span>
-                  <span className="block sm:inline sm:ml-1 text-xs sm:text-sm font-sans text-rose-200/90 font-medium">
-                    across Tamil Nadu &amp; India
-                  </span>
-                </div>
-              </div>
+              )}
             </RevealAnimation>
           </div>
 

@@ -149,19 +149,17 @@ export const ManufacturingProcess: React.FC<ManufacturingProcessProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Header Section - Clean high-contrast typography, no overlapping elements */}
           <div className="text-center mb-6 sm:mb-10 lg:mb-12 max-w-3xl mx-auto relative z-20">
-            <div className="flex items-center justify-center gap-3 sm:gap-4 mb-2">
-              <div className="w-8 sm:w-14 h-px bg-white/40" />
-              <span className="text-xs sm:text-sm md:text-base font-heading font-extrabold uppercase tracking-[0.25em] text-white">
-                OUR PROCESS
+            {/* Standardized Eyebrow */}
+            <div className="inline-flex items-center justify-center gap-2 sm:gap-2.5 mb-2 mx-auto">
+              <span className="w-5 sm:w-6 h-[1.5px] bg-white/60 rounded-full inline-block" />
+              <span className="text-xs sm:text-sm font-heading font-extrabold uppercase tracking-widest text-white">
+                OUR MANUFACTURING PROCESS
               </span>
-              <div className="w-8 sm:w-14 h-px bg-white/40" />
+              <span className="w-5 sm:w-6 h-[1.5px] bg-white/60 rounded-full inline-block" />
             </div>
 
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[48px] font-heading font-black text-white tracking-tight leading-tight">
-              From Your Idea to{' '}
-              <span className="bg-gradient-to-r from-white via-rose-100 to-warm-200 bg-clip-text text-transparent">
-                Your T-Shirts
-              </span>
+              From Your Idea to Your&nbsp;T-Shirts
             </h2>
 
             <p className="text-sm sm:text-base md:text-lg text-rose-100 font-normal mt-2.5 leading-relaxed px-4 max-w-xl mx-auto">
@@ -339,9 +337,9 @@ export const ManufacturingProcess: React.FC<ManufacturingProcessProps> = ({
           {/* ======================================================== */}
           <div className="block lg:hidden relative mt-4 sm:mt-6 max-w-md mx-auto">
             {/* Dedicated Left Column Timeline with Spine and Directional 3D Arrow */}
-            <div className="relative pl-12 sm:pl-14">
+            <div className="relative pl-8 xs:pl-10 sm:pl-14">
               {/* Continuous Vertical Connecting Spine Line */}
-              <div className="absolute left-4 sm:left-5 top-8 bottom-12 w-[2px] bg-rose-200/25">
+              <div className="absolute left-3 xs:left-4 sm:left-5 top-8 bottom-12 w-[2px] bg-rose-200/25">
                 <div
                   className="w-full bg-[#FFA6B6] transition-all duration-500 ease-out"
                   style={{ height: `${(currentDisplayStep / 4) * 100}%` }}
@@ -349,7 +347,7 @@ export const ManufacturingProcess: React.FC<ManufacturingProcessProps> = ({
               </div>
 
               {/* Vertical Stack of Steps */}
-              <div className="flex flex-col gap-4 sm:gap-5 relative z-10">
+              <div className="flex flex-col gap-3.5 sm:gap-5 relative z-10">
                 {steps.map((step, index) => {
                   const isCurrent = currentDisplayStep === index;
                   const isPast = currentDisplayStep > index;
@@ -361,20 +359,20 @@ export const ManufacturingProcess: React.FC<ManufacturingProcessProps> = ({
                       className="relative flex items-center"
                     >
                       {/* Left Track Node: 3D Directional Arrow for Current Step, Number / Check for others */}
-                      <div className="absolute -left-12 sm:-left-14 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center">
+                      <div className="absolute -left-8 xs:-left-10 sm:-left-14 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center">
                         {isCurrent ? (
-                          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#E62852] to-[#8A0024] border-2 border-white text-white flex items-center justify-center shadow-[0_4px_16px_rgba(230,40,82,0.6)] transition-transform scale-110">
+                          <div className="w-6 h-6 xs:w-7 xs:h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-[#E62852] to-[#8A0024] border-2 border-white text-white flex items-center justify-center shadow-[0_4px_16px_rgba(230,40,82,0.6)] transition-transform scale-105 xs:scale-110">
                             {/* Directional 3D Arrow pointing to current card */}
-                            <svg className="w-4 h-4 fill-white" viewBox="0 0 24 24">
+                            <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-white" viewBox="0 0 24 24">
                               <path d="M13.025 1l-2.847 2.828 6.176 6.176h-16.354v3.992h16.354l-6.176 6.176 2.847 2.828 10.975-11z" />
                             </svg>
                           </div>
                         ) : isPast ? (
-                          <div className="w-6 h-6 rounded-full bg-[#8A0024] border border-rose-300 text-white flex items-center justify-center text-[10px] font-bold shadow-sm">
+                          <div className="w-5 h-5 xs:w-6 xs:h-6 rounded-full bg-[#8A0024] border border-rose-300 text-white flex items-center justify-center text-[9px] xs:text-[10px] font-bold shadow-sm">
                             ✓
                           </div>
                         ) : (
-                          <div className="w-6 h-6 rounded-full bg-[#3B020E] border border-rose-200/40 text-rose-200/80 flex items-center justify-center text-[10px] font-bold">
+                          <div className="w-5 h-5 xs:w-6 xs:h-6 rounded-full bg-[#3B020E] border border-rose-200/40 text-rose-200/80 flex items-center justify-center text-[9px] xs:text-[10px] font-bold">
                             {step.number}
                           </div>
                         )}
@@ -382,16 +380,16 @@ export const ManufacturingProcess: React.FC<ManufacturingProcessProps> = ({
 
                       {/* Step Card */}
                       <div
-                        className={`w-full flex flex-row items-center gap-3 sm:gap-4 p-2.5 sm:p-3 rounded-2xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        className={`w-full flex flex-row items-center gap-2.5 xs:gap-3 sm:gap-4 p-2 xs:p-2.5 sm:p-3 rounded-2xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           isCurrent
-                            ? 'bg-[#FFF9F6] border border-rose-200 shadow-[0_12px_28px_rgba(15,0,4,0.45)] scale-[1.03] translate-x-1'
+                            ? 'bg-[#FFF9F6] border border-rose-200 shadow-[0_12px_28px_rgba(15,0,4,0.45)] scale-[1.01] sm:scale-[1.03]'
                             : 'bg-[#FFF9F6]/90 border border-white/20 opacity-80 scale-100'
                         }`}
                       >
                         {/* 3D Plinth Icon */}
                         <div
-                          className={`relative w-20 h-20 sm:w-24 sm:h-24 shrink-0 flex items-center justify-center transition-all duration-500 ${
-                            isCurrent ? 'scale-[1.18] -translate-y-1' : 'scale-100 translate-y-0'
+                          className={`relative w-14 h-14 xs:w-18 xs:h-18 sm:w-24 sm:h-24 shrink-0 flex items-center justify-center transition-all duration-500 ${
+                            isCurrent ? 'scale-[1.12] -translate-y-0.5' : 'scale-100 translate-y-0'
                           }`}
                         >
                           <img
@@ -407,19 +405,19 @@ export const ManufacturingProcess: React.FC<ManufacturingProcessProps> = ({
                         </div>
 
                         {/* Typography */}
-                        <div className="flex flex-col justify-center text-left">
-                          <span className="text-xs font-heading font-black uppercase tracking-wider text-[#8A0024]">
+                        <div className="flex flex-col justify-center text-left min-w-0">
+                          <span className="text-[10px] xs:text-xs font-heading font-black uppercase tracking-wider text-[#8A0024]">
                             Step {step.number}
                           </span>
                           <h3
-                            className={`font-heading font-black text-lg leading-snug tracking-tight transition-colors ${
+                            className={`font-heading font-black text-sm xs:text-base sm:text-lg leading-snug tracking-tight transition-colors ${
                               isCurrent ? 'text-[#59061A]' : 'text-[#4A0010]'
                             }`}
                           >
                             {step.title}
                           </h3>
                           <p
-                            className={`text-sm font-semibold mt-0.5 leading-tight transition-colors ${
+                            className={`text-xs xs:text-sm font-semibold mt-0.5 leading-tight transition-colors ${
                               isCurrent ? 'text-[#82132C]' : 'text-[#7A1B30]'
                             }`}
                           >

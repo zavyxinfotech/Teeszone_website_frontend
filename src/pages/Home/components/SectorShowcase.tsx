@@ -20,68 +20,68 @@ interface SectorCardItem {
 const sectorCards: SectorCardItem[] = [
   {
     id: 'corporate-event',
-    badge: 'CORPORATE EVENT',
-    title: 'Corporate Event Apparel',
+    badge: 'CORPORATE EVENTS & TEAM APPAREL',
+    title: 'Corporate Events & Team Apparel',
     subtitle: 'Executive Polos with Identity Lanyards',
     image: '/assets/images/sector-corporate-event.webp',
     categorySlug: 'corporate',
     bg: '#FFFFFF',
-    cardHeight: 'h-[335px] sm:h-[365px] lg:h-[395px]',
-    cardWidth: 'w-[195px] sm:w-[220px] lg:w-[245px]',
-    cardTopOffset: 'mt-[40px] sm:mt-[46px] lg:mt-[52px]',
-    borderRadius: 'rounded-[30px] sm:rounded-[34px] lg:rounded-[38px]',
+    cardHeight: 'h-[300px] lg:h-[345px] xl:h-[395px]',
+    cardWidth: 'w-[165px] lg:w-[195px] xl:w-[245px]',
+    cardTopOffset: 'mt-[30px] lg:mt-[40px] xl:mt-[52px]',
+    borderRadius: 'rounded-[28px] lg:rounded-[34px] xl:rounded-[38px]',
   },
   {
     id: 'promotional-apparel',
-    badge: 'PROMOTIONAL APPAREL',
-    title: 'Promotional Event Wear',
+    badge: 'PROMOTIONAL & BRAND MERCHANDISE',
+    title: 'Promotional & Brand Merchandise',
     subtitle: 'Premium Hoodies & Custom Campaign Merch',
     image: '/assets/images/sector-promotional-apparel.webp',
     categorySlug: 'promotional',
     bg: '#FFFFFF',
-    cardHeight: 'h-[360px] sm:h-[390px] lg:h-[420px]',
-    cardWidth: 'w-[205px] sm:w-[230px] lg:w-[255px]',
-    cardTopOffset: 'mt-[20px] sm:mt-[24px] lg:mt-[28px]',
-    borderRadius: 'rounded-[32px] sm:rounded-[36px] lg:rounded-[40px]',
+    cardHeight: 'h-[320px] lg:h-[370px] xl:h-[420px]',
+    cardWidth: 'w-[175px] lg:w-[205px] xl:w-[255px]',
+    cardTopOffset: 'mt-[15px] lg:mt-[22px] xl:mt-[28px]',
+    borderRadius: 'rounded-[30px] lg:rounded-[36px] xl:rounded-[40px]',
   },
   {
     id: 'corporate-sector',
-    badge: 'CORPORATE SECTOR',
-    title: 'Corporate Uniforms & Staff',
+    badge: 'CORPORATE UNIFORMS & WORKWEAR',
+    title: 'Corporate Uniforms & Workwear',
     subtitle: 'Mercerized Cotton Executive Workwear',
     image: '/assets/images/sectors/sector-corporate.webp',
     categorySlug: 'corporate',
     bg: '#FFFFFF',
-    cardHeight: 'h-[385px] sm:h-[415px] lg:h-[450px]',
-    cardWidth: 'w-[245px] sm:w-[275px] lg:w-[305px]',
+    cardHeight: 'h-[345px] lg:h-[395px] xl:h-[450px]',
+    cardWidth: 'w-[205px] lg:w-[245px] xl:w-[305px]',
     cardTopOffset: 'mt-0',
-    borderRadius: 'rounded-[36px] sm:rounded-[40px] lg:rounded-[44px]',
+    borderRadius: 'rounded-[32px] lg:rounded-[40px] xl:rounded-[44px]',
   },
   {
     id: 'academics-schools',
-    badge: 'ACADEMICS & SCHOOLS',
-    title: 'Academics & School Collections',
+    badge: 'SCHOOL UNIFORMS & INSTITUTIONAL WEAR',
+    title: 'School Uniforms & Institutional Wear',
     subtitle: 'Durable Bio-Wash Uniforms & House Kits',
     image: '/assets/images/sectors/sector-education.webp',
     categorySlug: 'school',
     bg: '#FFFFFF',
-    cardHeight: 'h-[360px] sm:h-[390px] lg:h-[420px]',
-    cardWidth: 'w-[205px] sm:w-[230px] lg:w-[255px]',
-    cardTopOffset: 'mt-[20px] sm:mt-[24px] lg:mt-[28px]',
-    borderRadius: 'rounded-[32px] sm:rounded-[36px] lg:rounded-[40px]',
+    cardHeight: 'h-[320px] lg:h-[370px] xl:h-[420px]',
+    cardWidth: 'w-[175px] lg:w-[205px] xl:w-[255px]',
+    cardTopOffset: 'mt-[15px] lg:mt-[22px] xl:mt-[28px]',
+    borderRadius: 'rounded-[30px] lg:rounded-[36px] xl:rounded-[40px]',
   },
   {
     id: 'sports-athletics',
-    badge: 'SPORTS & ATHLETICS',
-    title: 'Sports & Athletic Teams',
+    badge: 'SPORTSWEAR & CUSTOM TEAM JERSEYS',
+    title: 'Sportswear & Custom Team Jerseys',
     subtitle: 'Breathable Dry-Fit Kits & Sublimation Tees',
     image: '/assets/images/sectors/sector-sports.webp',
     categorySlug: 'sports',
     bg: '#FFFFFF',
-    cardHeight: 'h-[335px] sm:h-[365px] lg:h-[395px]',
-    cardWidth: 'w-[195px] sm:w-[220px] lg:w-[245px]',
-    cardTopOffset: 'mt-[40px] sm:mt-[46px] lg:mt-[52px]',
-    borderRadius: 'rounded-[30px] sm:rounded-[34px] lg:rounded-[38px]',
+    cardHeight: 'h-[300px] lg:h-[345px] xl:h-[395px]',
+    cardWidth: 'w-[165px] lg:w-[195px] xl:w-[245px]',
+    cardTopOffset: 'mt-[30px] lg:mt-[40px] xl:mt-[52px]',
+    borderRadius: 'rounded-[28px] lg:rounded-[34px] xl:rounded-[38px]',
   },
 ];
 
@@ -166,7 +166,7 @@ export const SectorShowcase: React.FC = () => {
       {/* ======================================================== */}
       {/* DESKTOP VIEW: Pinned Scroll Experience */}
       {/* ======================================================== */}
-      <div ref={desktopContainerRef} className="hidden md:block relative h-[250vh]">
+      <div ref={desktopContainerRef} className="hidden lg:block relative h-[250vh]">
         <div className="sticky top-0 h-screen w-full flex flex-col justify-center items-center overflow-hidden bg-[#FAF6F4] px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 lg:pt-28 pb-6">
           
           {/* Background Ambient TeesZone Emblem Watermark: Aligned in center, never cut off at top */}
@@ -191,23 +191,24 @@ export const SectorShowcase: React.FC = () => {
               style={{ y: headerY, scale: headerScale }}
               className="text-center max-w-3xl mx-auto mb-4 sm:mb-6 relative z-20 origin-center"
             >
-              {/* Eyebrow */}
-              <div className="flex items-center justify-center gap-2.5 mb-2 mx-auto">
-                <span className="w-5 h-[1.5px] bg-[#82132C] rounded-full inline-block" />
-                <span className="text-xs sm:text-sm font-heading font-extrabold uppercase tracking-widest text-[#82132C]">
-                  Custom T-Shirts For Every Sector
+              {/* Standardized Eyebrow: — APPAREL SOLUTIONS ACROSS INDUSTRIES — */}
+              <div className="inline-flex items-center justify-center gap-2 sm:gap-2.5 mb-2 mx-auto">
+                <span className="w-5 sm:w-6 h-[1.5px] bg-[#80011F] rounded-full inline-block" />
+                <span className="text-xs sm:text-sm font-heading font-extrabold uppercase tracking-widest text-[#80011F]">
+                  APPAREL SOLUTIONS ACROSS INDUSTRIES
                 </span>
-                <span className="w-5 h-[1.5px] bg-[#82132C] rounded-full inline-block" />
+                <span className="w-5 sm:w-6 h-[1.5px] bg-[#80011F] rounded-full inline-block" />
               </div>
 
-              {/* Main Title: Increased size without increasing boldness */}
+              {/* Main Title: Balanced lines without orphan words */}
               <h2 className="text-4xl sm:text-5xl md:text-[50px] font-heading font-black tracking-tight leading-[1.12] text-charcoal-900">
-                Stay Branded, <span className="text-[#82132C]">Stay Professional</span>
+                <span className="block">Every Industry Has a&nbsp;Brand.</span>
+                <span className="text-[#80011F] block">We Help You Wear&nbsp;It.</span>
               </h2>
 
               {/* Subtitle: Increased size without increasing boldness */}
               <p className="text-sm sm:text-base text-charcoal-600 font-normal mt-2 max-w-2xl leading-relaxed mx-auto">
-                Engineered uniforms and custom apparel specifically crafted for your industry's standards, complete with high-definition embroidery and durable fabric weaves.
+                From professional workplace uniforms to promotional merchandise, academic wear and team sportswear, TeesZone creates customized apparel solutions that reflect your organization&apos;s identity.
               </p>
             </motion.div>
 
@@ -309,10 +310,10 @@ export const SectorShowcase: React.FC = () => {
       </div>
 
       {/* ======================================================== */}
-      {/* MOBILE VIEW: Pinned Scroll Carousel */}
+      {/* MOBILE & TABLET VIEW: Pinned Scroll Carousel */}
       {/* ======================================================== */}
-      <div ref={mobileContainerRef} className="md:hidden relative h-[380vh]">
-        <div className="sticky top-0 h-[100dvh] w-full flex flex-col justify-between items-center overflow-hidden transition-colors duration-700 ease-out px-4 pt-20 pb-5 bg-[#FAF6F4]">
+      <div ref={mobileContainerRef} className="lg:hidden relative h-[380vh]">
+        <div className="sticky top-0 h-[100dvh] w-full flex flex-col justify-between items-center overflow-hidden transition-colors duration-700 ease-out px-4 pt-14 xs:pt-16 sm:pt-20 pb-3 xs:pb-4 bg-[#FAF6F4]">
           
           {/* Mobile Animated TeesZone Logo Emblem (Positioned in center, not cut off) */}
           <motion.div
@@ -331,21 +332,23 @@ export const SectorShowcase: React.FC = () => {
 
           {/* Top Section Header */}
           <div className="text-center max-w-sm mx-auto z-10 shrink-0">
-            <div className="flex items-center justify-center gap-2 mb-1.5 mx-auto">
-              <span className="w-4 h-[1.5px] bg-[#82132C] rounded-full inline-block" />
-              <span className="text-xs sm:text-sm font-heading font-extrabold uppercase tracking-widest text-[#82132C]">
-                Custom T-Shirts For Every Sector
+            {/* Standardized Eyebrow: — APPAREL SOLUTIONS ACROSS INDUSTRIES — */}
+            <div className="inline-flex items-center justify-center gap-2 mx-auto mb-1.5">
+              <span className="w-4 sm:w-5 h-[1.5px] bg-[#80011F] rounded-full inline-block" />
+              <span className="text-xs sm:text-sm font-heading font-extrabold uppercase tracking-widest text-[#80011F]">
+                APPAREL SOLUTIONS ACROSS INDUSTRIES
               </span>
-              <span className="w-4 h-[1.5px] bg-[#82132C] rounded-full inline-block" />
+              <span className="w-4 sm:w-5 h-[1.5px] bg-[#80011F] rounded-full inline-block" />
             </div>
 
-            <h2 className="text-[28px] sm:text-[34px] font-heading font-black tracking-tight leading-tight text-charcoal-900">
-              Stay Branded, <span className="text-[#82132C]">Stay Professional</span>
+            <h2 className="text-[26px] xs:text-[28px] sm:text-[34px] font-heading font-black tracking-tight leading-tight text-charcoal-900">
+              <span className="block">Every Industry Has a&nbsp;Brand.</span>
+              <span className="text-[#80011F] block">We Help You Wear&nbsp;It.</span>
             </h2>
           </div>
 
           {/* Center Product Image Showcase: Card Design Removed, Border & Background Removed */}
-          <div className="relative flex-1 w-full max-w-[340px] flex items-center justify-center my-1.5 overflow-hidden z-10">
+          <div className="relative flex-1 w-full max-w-[340px] sm:max-w-[390px] md:max-w-[430px] flex items-center justify-center my-1.5 overflow-hidden z-10">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeMobileCard.id}
@@ -357,11 +360,11 @@ export const SectorShowcase: React.FC = () => {
               >
                 <Link
                   to={`/category/${activeMobileCard.categorySlug}`}
-                  className="w-full max-h-[360px] flex flex-col justify-between overflow-hidden bg-transparent border-none shadow-none p-1"
+                  className="w-full max-h-[360px] sm:max-h-[420px] flex flex-col justify-between overflow-hidden bg-transparent border-none shadow-none p-1"
                 >
                   {/* Top Bar: Name centered above image in bigger size + Arrow with no background */}
                   <div className="relative w-full flex items-center justify-center z-10 mb-2 px-6">
-                    <span className="text-[15px] sm:text-[17px] font-sans font-semibold tracking-[0.08em] text-[#82132C] uppercase text-center">
+                    <span className="text-[14px] xs:text-[15px] sm:text-[17px] font-sans font-semibold tracking-[0.08em] text-[#82132C] uppercase text-center">
                       {activeMobileCard.badge}
                     </span>
 
@@ -378,7 +381,7 @@ export const SectorShowcase: React.FC = () => {
                     <img
                       src={activeMobileCard.image}
                       alt={activeMobileCard.title}
-                      className="w-full max-h-[300px] object-contain object-bottom drop-shadow-md"
+                      className="w-full max-h-[290px] sm:max-h-[350px] object-contain object-bottom drop-shadow-md"
                       loading="eager"
                     />
                   </div>
@@ -387,8 +390,8 @@ export const SectorShowcase: React.FC = () => {
             </AnimatePresence>
           </div>
 
-          {/* Bottom Product Details & Action Button: Increased font size without reducing boldness */}
-          <div className="w-full max-w-sm flex flex-col items-center text-center z-10 shrink-0">
+          {/* Bottom Product Details & Action Button: Responsive font size */}
+          <div className="w-full max-w-sm sm:max-w-md flex flex-col items-center text-center z-10 shrink-0">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeMobileCard.id}

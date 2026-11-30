@@ -13,6 +13,7 @@ interface WhyChooseUsProps {
   theme?: 'light' | 'dark';
   className?: string;
   onOpenQuote?: () => void;
+  variant?: 'home' | 'default';
 }
 
 interface FeatureItem {
@@ -80,31 +81,6 @@ const allFeatures: FeatureItem[] = [
   rightFeatures[2], // 6. CREATIVE IDEAS
 ];
 
-// Exact SVG Brand Icons for Facebook, Instagram, LinkedIn, YouTube
-const FacebookIcon: React.FC<{ className?: string }> = ({ className = 'w-6 h-6' }) => (
-  <svg className={className} fill="currentColor" viewBox="0 0 24 24">
-    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-  </svg>
-);
-
-const InstagramIcon: React.FC<{ className?: string }> = ({ className = 'w-6 h-6' }) => (
-  <svg className={className} fill="currentColor" viewBox="0 0 24 24">
-    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-  </svg>
-);
-
-const LinkedinIcon: React.FC<{ className?: string }> = ({ className = 'w-6 h-6' }) => (
-  <svg className={className} fill="currentColor" viewBox="0 0 24 24">
-    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-  </svg>
-);
-
-const YoutubeIcon: React.FC<{ className?: string }> = ({ className = 'w-6 h-6' }) => (
-  <svg className={className} fill="currentColor" viewBox="0 0 24 24">
-    <path d="M21.543 6.498C22 8.28 22 12 22 12s0 3.72-.457 5.502c-.254.985-.997 1.76-1.938 2.022C17.896 20 12 20 12 20s-5.893 0-7.605-.476c-.945-.266-1.687-1.04-1.938-2.022C2 15.72 2 12 2 12s0-3.72.457-5.502c.254-.985.997-1.76 1.938-2.022C6.107 4 12 4 12 4s5.896 0 7.605.476c.945.266 1.687 1.04 1.938 2.022zM10 15.5l6-3.5-6-3.5v7z" />
-  </svg>
-);
-
 /**
  * Mobile 3D Layered Reel Card:
  * - Color theme matching the 3D question mark model's vibrant crimson-ruby color (#A60E30 -> #850422 -> #540214)
@@ -142,21 +118,21 @@ const MobileStackedReelCard: React.FC<{
 
   if (isFirst) {
     inputPoints = [0, startOffset, pCenter, pNext, pFarNext];
-    yPoints = [0, 0, 0, -32, -54];
-    scalePoints = [1.0, 1.0, 1.0, 0.90, 0.84];
-    opacityPoints = [1.0, 1.0, 1.0, 0.35, 0];
+    yPoints = [0, 0, 0, -28, -48];
+    scalePoints = [1.0, 1.0, 1.0, 0.94, 0.88];
+    opacityPoints = [1.0, 1.0, 1.0, 0.08, 0];
     zIndexPoints = [25, 25, 25, 10, 0];
   } else if (isLast) {
     inputPoints = [pFarPrev, pPrev, pCenter, 1.0];
-    yPoints = [54, 32, 0, 0];
-    scalePoints = [0.84, 0.90, 1.0, 1.0];
-    opacityPoints = [0, 0.35, 1.0, 1.0];
+    yPoints = [48, 28, 0, 0];
+    scalePoints = [0.88, 0.94, 1.0, 1.0];
+    opacityPoints = [0, 0.08, 1.0, 1.0];
     zIndexPoints = [0, 10, 25, 25];
   } else {
     inputPoints = [pFarPrev, pPrev, pCenter, pNext, pFarNext];
-    yPoints = [54, 32, 0, -32, -54];
-    scalePoints = [0.84, 0.90, 1.0, 0.90, 0.84];
-    opacityPoints = [0, 0.35, 1.0, 0.35, 0];
+    yPoints = [48, 28, 0, -28, -48];
+    scalePoints = [0.88, 0.94, 1.0, 0.94, 0.88];
+    opacityPoints = [0, 0.08, 1.0, 0.08, 0];
     zIndexPoints = [0, 10, 25, 10, 0];
   }
 
@@ -175,31 +151,44 @@ const MobileStackedReelCard: React.FC<{
         opacity,
         zIndex,
       }}
-      className="absolute inset-x-0 mx-auto w-[92%] xs:w-[90%] max-w-[360px] p-5 xs:p-6 rounded-2xl bg-gradient-to-br from-[#A60E30] via-[#850422] to-[#540214] text-white border-0 shadow-lg flex flex-col justify-between select-none origin-center"
+      className="absolute inset-x-0 mx-auto w-[95%] xs:w-[94%] sm:w-[90%] max-w-[400px] p-4.5 xs:p-5 sm:p-6 rounded-2xl bg-[#5A0416] sm:bg-gradient-to-br sm:from-[#660519] sm:via-[#4D0212] sm:to-[#33000A] text-white border border-[#80011F]/30 shadow-xl shadow-black/25 flex flex-col justify-between select-none origin-center"
     >
       {/* Top row: Pure icon without border and without background */}
-      <div className="flex items-center justify-between mb-2.5">
+      <div className="flex items-center justify-between mb-2 sm:mb-2.5">
         <div className="text-white flex items-center justify-center">
-          <IconComp className="w-8 h-8 stroke-[2.2]" />
+          <IconComp className="w-7 h-7 xs:w-8 xs:h-8 stroke-[2.2] text-white" />
         </div>
       </div>
 
-      {/* Title: Increased font size without boldness */}
-      <h3 className="font-heading font-medium text-lg xs:text-xl text-white tracking-wide mb-1.5 leading-snug">
+      {/* Title: Readable, prominent font size */}
+      <h3 className="font-heading font-bold text-base xs:text-[18px] sm:text-xl text-white tracking-wide mb-1.5 leading-snug">
         {feature.title}
       </h3>
 
-      {/* Description: Increased font size without boldness */}
-      <p className="text-sm xs:text-[15px] text-rose-100 font-normal leading-relaxed">
+      {/* Description: High contrast readable white text with comfortable line spacing */}
+      <p className="text-xs xs:text-sm sm:text-[15px] text-white/95 font-normal leading-relaxed">
         {feature.description}
       </p>
     </motion.div>
   );
 };
 
+const homeFeatureTitleOverrides: Record<string, string> = {
+  'dedicated-support': 'Dedicated B2B Assistance',
+  'business-growth': 'Apparel for Brand Growth',
+  'strategic-solutions': 'Tailored Apparel Solutions',
+  'wider-reach': 'Pan India Supply Network',
+  'expert-team': 'Experienced Apparel Team',
+  'creative-ideas': 'Custom Design & Branding',
+};
+
 export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({
   className = '',
+  variant = 'default',
 }) => {
+  const isHome = variant === 'home';
+  const getFeatureTitle = (item: FeatureItem) =>
+    isHome ? (homeFeatureTitleOverrides[item.id] ?? item.title) : item.title;
   // Mobile pinned scroll container
   const mobileContainerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress: mobileScrollProgress } = useScroll({
@@ -208,61 +197,39 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({
   });
 
   // Model image zoom-in -> decrease size -> settle animation
-  // Initial (0.00): zoomed in view (scale 1.35)
-  // Transition (0.00 -> 0.20): starts decreasing size to compact view (scale 0.80) and moves above cards
-  const mobileModelScale = useTransform(mobileScrollProgress, [0, 0.08, 0.20, 0.98], [1.35, 1.35, 0.82, 0.82]);
-  const mobileModelY = useTransform(mobileScrollProgress, [0, 0.08, 0.20, 0.98], [30, 30, -8, -8]);
+  // Noticeably enlarged settled size (scale 1.02 instead of 0.82)
+  const mobileModelScale = useTransform(mobileScrollProgress, [0, 0.08, 0.20, 0.98], [1.32, 1.32, 1.02, 1.02]);
+  const mobileModelY = useTransform(mobileScrollProgress, [0, 0.08, 0.20, 0.98], [20, 20, -4, -4]);
   const mobileModelOpacity = useTransform(mobileScrollProgress, [0, 0.04, 0.98], [1.0, 1.0, 1.0]);
 
   // Cards deck emerges once model image settles into position
   const mobileCardsContainerOpacity = useTransform(mobileScrollProgress, [0, 0.16, 0.22], [0, 0.2, 1.0]);
+
+  // Touch swipe handling for mobile cards deck
+  const touchStartX = useRef<number | null>(null);
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null || !mobileContainerRef.current) return;
+    const diffX = touchStartX.current - e.changedTouches[0].clientX;
+    if (Math.abs(diffX) > 40) {
+      const scrollableDist = mobileContainerRef.current.offsetHeight - window.innerHeight;
+      const stepDist = scrollableDist / (allFeatures.length - 1);
+      if (diffX > 0) {
+        window.scrollBy({ top: stepDist, behavior: 'smooth' });
+      } else {
+        window.scrollBy({ top: -stepDist, behavior: 'smooth' });
+      }
+    }
+    touchStartX.current = null;
+  };
 
   return (
     <section
       id="why-choose-us"
       className={`relative w-full bg-[#FAF6F4] pt-4 sm:pt-6 lg:pt-24 pb-4 sm:pb-6 lg:pb-14 ${className}`}
     >
-      {/* Decorative Background Swirl: Top-Right Only (Bottom-Left removed as requested) */}
-      <div className="absolute top-0 right-0 w-36 sm:w-48 md:w-56 h-36 sm:h-48 md:h-56 pointer-events-none select-none overflow-hidden z-0">
-        <svg
-          viewBox="0 0 300 300"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="w-full h-full opacity-75"
-        >
-          <path
-            d="M300,0 C220,40 180,120 200,220 C210,270 240,300 300,300 Z"
-            fill="url(#topSwirlGrad)"
-          />
-          <path
-            d="M300,0 C240,20 210,80 230,170 C245,230 270,270 300,290 Z"
-            fill="url(#topSwirlAccent)"
-          />
-          <g fill="#80011F" opacity="0.6">
-            {[0, 1, 2].map((row) =>
-              [0, 1, 2, 3, 4, 5].map((col) => (
-                <circle
-                  key={`tr-${row}-${col}`}
-                  cx={160 + col * 18}
-                  cy={30 + row * 18}
-                  r="2.2"
-                />
-              ))
-            )}
-          </g>
-          <defs>
-            <linearGradient id="topSwirlGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#80011F" stopOpacity="0.85" />
-              <stop offset="100%" stopColor="#A41535" stopOpacity="0.4" />
-            </linearGradient>
-            <linearGradient id="topSwirlAccent" x1="1" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#C41C44" stopOpacity="0.9" />
-              <stop offset="100%" stopColor="#660018" stopOpacity="0.3" />
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-
       {/* =========================================================================
           DESKTOP CONTAINER: Expanded View (Spacious, No Crowding, No Descriptions)
           ========================================================================= */}
@@ -270,18 +237,29 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({
         
         {/* Top Header */}
         <div className="text-center mb-6 sm:mb-8">
-          <p className="text-xs sm:text-sm font-heading font-black tracking-[0.26em] text-[#1B2A4A] uppercase">
-            WHY CHOOSE
-          </p>
+          {/* Standardized Eyebrow: — THE TEESZONE ADVANTAGE — */}
+          <div className="inline-flex items-center justify-center gap-2 sm:gap-2.5 mb-2 mx-auto">
+            <span className="w-5 sm:w-6 h-[1.5px] bg-[#80011F] rounded-full inline-block" />
+            <span className="text-xs sm:text-sm font-heading font-extrabold uppercase tracking-widest text-[#80011F]">
+              {isHome ? 'THE TEESZONE ADVANTAGE' : 'WHY CHOOSE'}
+            </span>
+            <span className="w-5 sm:w-6 h-[1.5px] bg-[#80011F] rounded-full inline-block" />
+          </div>
 
-          <h2 className="text-5xl sm:text-6xl md:text-7xl font-heading font-black tracking-tight text-[#80011F] leading-none my-2 select-none">
-            TEESZONE?
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-heading font-black tracking-tight text-[#80011F] leading-tight my-2 select-none">
+            {isHome ? 'Why Businesses Choose TeesZone' : 'TEESZONE?'}
           </h2>
 
-          <p className="text-xs sm:text-sm font-heading font-extrabold tracking-wider text-[#1B2A4A] mt-1">
-            BEYOND CUSTOM T-SHIRTS.{' '}
-            <span className="text-[#80011F]">YOUR APPAREL PARTNER.</span>
-          </p>
+          {isHome ? (
+            <p className="text-sm sm:text-base font-heading font-normal text-charcoal-600 mt-2 max-w-2xl mx-auto leading-relaxed">
+              More than an apparel supplier, we&apos;re a dedicated manufacturing partner committed to quality, customization and helping businesses create a consistent brand identity through apparel.
+            </p>
+          ) : (
+            <p className="text-xs sm:text-sm font-heading font-extrabold tracking-wider text-[#1B2A4A] mt-1">
+              BEYOND CUSTOM T-SHIRTS.{' '}
+              <span className="text-[#80011F]">YOUR APPAREL PARTNER.</span>
+            </p>
+          )}
         </div>
 
         {/* 6-Point Infographic */}
@@ -391,7 +369,7 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({
                   </div>
 
                   <h3 className="font-heading font-black text-sm md:text-base text-[#80011F] tracking-wide mt-2">
-                    {item.title}
+                    {getFeatureTitle(item)}
                   </h3>
                 </motion.div>
               );
@@ -428,70 +406,13 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({
                   </div>
 
                   <h3 className="font-heading font-black text-sm md:text-base text-[#80011F] tracking-wide mt-2">
-                    {item.title}
+                    {getFeatureTitle(item)}
                   </h3>
                 </motion.div>
               );
             })}
           </div>
 
-        </div>
-
-        {/* Bottom Social Media Bar */}
-        <div className="mt-8 flex items-center justify-center gap-3 sm:gap-4">
-          <div className="w-16 sm:w-28 md:w-36 h-[1.5px] bg-[#80011F]/60 rounded-full" />
-
-          {/* Facebook */}
-          <a
-            href="https://www.facebook.com/teeszoneindia"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="TeesZone on Facebook"
-            className="text-[#80011F] hover:text-[#5B0116] transition-transform hover:scale-110 p-1"
-          >
-            <FacebookIcon className="w-4 h-4" />
-          </a>
-
-          <span className="text-[#80011F]/50 text-xs font-semibold select-none">|</span>
-
-          {/* Instagram */}
-          <a
-            href="https://www.instagram.com/teeszoneindia"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="TeesZone on Instagram"
-            className="text-[#80011F] hover:text-[#5B0116] transition-transform hover:scale-110 p-1"
-          >
-            <InstagramIcon className="w-4 h-4" />
-          </a>
-
-          <span className="text-[#80011F]/50 text-xs font-semibold select-none">|</span>
-
-          {/* LinkedIn */}
-          <a
-            href="https://www.linkedin.com/company/teeszone/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="TeesZone on LinkedIn"
-            className="text-[#80011F] hover:text-[#5B0116] transition-transform hover:scale-110 p-1"
-          >
-            <LinkedinIcon className="w-4 h-4" />
-          </a>
-
-          <span className="text-[#80011F]/50 text-xs font-semibold select-none">|</span>
-
-          {/* YouTube */}
-          <a
-            href="https://youtube.com/@teeszoneindia"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="TeesZone on YouTube"
-            className="text-[#80011F] hover:text-[#5B0116] transition-transform hover:scale-110 p-1"
-          >
-            <YoutubeIcon className="w-4 h-4" />
-          </a>
-
-          <div className="w-16 sm:w-28 md:w-36 h-[1.5px] bg-[#80011F]/60 rounded-full" />
         </div>
 
       </div>
@@ -510,51 +431,67 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({
           
           {/* Top Section Header */}
           <div className="text-center max-w-sm mx-auto z-30 shrink-0">
-            <p className="text-xs xs:text-sm font-heading font-black tracking-[0.24em] text-[#1B2A4A] uppercase">
-              WHY CHOOSE
-            </p>
-            <h2 className="text-4xl xs:text-[42px] font-heading font-black tracking-tight text-[#80011F] leading-none my-1 select-none">
-              TEESZONE?
+            {/* Standardized Eyebrow: — THE TEESZONE ADVANTAGE — */}
+            <div className="inline-flex items-center justify-center gap-2 mb-1.5 mx-auto">
+              <span className="w-4 sm:w-5 h-[1.5px] bg-[#80011F] rounded-full inline-block" />
+              <span className="text-xs sm:text-sm font-heading font-extrabold uppercase tracking-widest text-[#80011F]">
+                {isHome ? 'THE TEESZONE ADVANTAGE' : 'WHY CHOOSE'}
+              </span>
+              <span className="w-4 sm:w-5 h-[1.5px] bg-[#80011F] rounded-full inline-block" />
+            </div>
+
+            <h2 className="text-3xl xs:text-[34px] sm:text-4xl font-heading font-black tracking-tight text-[#80011F] leading-tight my-1 select-none">
+              {isHome ? 'Why Businesses Choose TeesZone' : 'TEESZONE?'}
             </h2>
-            <p className="text-xs xs:text-sm font-heading font-extrabold tracking-wider text-[#1B2A4A]">
-              BEYOND CUSTOM T-SHIRTS.{' '}
-              <span className="text-[#80011F]">YOUR APPAREL PARTNER.</span>
-            </p>
+            {isHome ? (
+              <p className="text-xs xs:text-sm font-heading font-normal text-charcoal-600 leading-snug">
+                More than an apparel supplier, we&apos;re a dedicated manufacturing partner committed to quality, customization and helping businesses create a consistent brand identity through apparel.
+              </p>
+            ) : (
+              <p className="text-xs xs:text-sm font-heading font-extrabold tracking-wider text-[#1B2A4A]">
+                BEYOND CUSTOM T-SHIRTS.{' '}
+                <span className="text-[#80011F]">YOUR APPAREL PARTNER.</span>
+              </p>
+            )}
           </div>
 
           {/* Center Stage: Vertically Balanced & Fitted within Mobile Height */}
           <div className="relative flex-1 w-full max-w-md flex flex-col items-center justify-center my-auto overflow-hidden">
             
-            {/* Question Mark Model Image:
-                1. Initial scroll: zoom-in view (scale 1.35)
-                2. On scrolling: decreases in size to scale 0.82 and settles above the cards
-            */}
+            {/* Question Mark Model Image: Noticeably enlarged, prominent, and centered */}
             <motion.div
               style={{
                 scale: mobileModelScale,
                 y: mobileModelY,
                 opacity: mobileModelOpacity,
               }}
-              className="relative w-full h-[210px] xs:h-[235px] sm:h-[250px] flex items-center justify-center pointer-events-none select-none z-10 shrink-0 origin-center"
+              className="relative w-full h-[200px] xs:h-[230px] sm:h-[265px] flex items-center justify-center pointer-events-none select-none z-10 shrink-0 origin-center"
             >
               <img loading="lazy" decoding="async" src="/assets/images/why-choose/question-man-center.webp"
                 alt="Why Choose TeesZone"
-                className="h-full w-auto object-contain filter drop-shadow-[0_12px_24px_rgba(20,0,5,0.18)]"
+                className="h-full w-auto object-contain filter drop-shadow-[0_14px_28px_rgba(20,0,5,0.22)]"
               />
             </motion.div>
 
             {/* Cards Deck:
                 - Positioned directly below the settled model image
-                - Emerges once model settles, then cards scroll animation cycles through
+                - Enlarged width & padding, solid deep burgundy background, high contrast white text
+                - Smooth swipe interaction + scroll progress navigation
             */}
             <motion.div
               style={{ opacity: mobileCardsContainerOpacity }}
-              className="relative w-full h-[230px] xs:h-[250px] mt-2 flex items-center justify-center z-20"
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+              className="relative w-full h-[210px] xs:h-[230px] sm:h-[250px] mt-1.5 flex items-center justify-center z-20 cursor-grab active:cursor-grabbing"
             >
               {allFeatures.map((feature, idx) => (
                 <MobileStackedReelCard
                   key={feature.id}
-                  feature={feature}
+                  feature={
+                    isHome
+                      ? { ...feature, title: getFeatureTitle(feature) }
+                      : feature
+                  }
                   index={idx}
                   total={allFeatures.length}
                   scrollProgress={mobileScrollProgress}
@@ -562,51 +499,6 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({
               ))}
             </motion.div>
 
-          </div>
-
-          {/* Bottom Social Media Bar: Increased icon sizes without disturbing other sections */}
-          <div className="w-full max-w-sm flex items-center justify-center z-30 shrink-0 mb-1">
-            <div className="flex items-center justify-center gap-5">
-              <a
-                href="https://www.facebook.com/teeszoneindia"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="TeesZone on Facebook"
-                className="text-[#80011F] hover:text-[#5B0116] transition-transform hover:scale-115 p-1 cursor-pointer"
-              >
-                <FacebookIcon className="w-6 h-6" />
-              </a>
-
-              <a
-                href="https://www.instagram.com/teeszoneindia"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="TeesZone on Instagram"
-                className="text-[#80011F] hover:text-[#5B0116] transition-transform hover:scale-115 p-1 cursor-pointer"
-              >
-                <InstagramIcon className="w-6 h-6" />
-              </a>
-
-              <a
-                href="https://www.linkedin.com/company/teeszone/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="TeesZone on LinkedIn"
-                className="text-[#80011F] hover:text-[#5B0116] transition-transform hover:scale-115 p-1 cursor-pointer"
-              >
-                <LinkedinIcon className="w-6 h-6" />
-              </a>
-
-              <a
-                href="https://youtube.com/@teeszoneindia"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="TeesZone on YouTube"
-                className="text-[#80011F] hover:text-[#5B0116] transition-transform hover:scale-115 p-1 cursor-pointer"
-              >
-                <YoutubeIcon className="w-6 h-6" />
-              </a>
-            </div>
           </div>
         </div>
 
