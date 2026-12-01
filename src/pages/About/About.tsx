@@ -3,6 +3,7 @@ import { AboutHero } from './components/AboutHero';
 import { VisionMission } from './components/VisionMission';
 import { AboutVideoSection } from './components/AboutVideoSection';
 import { AboutStatsSection } from './components/AboutStatsSection';
+import { OurStory } from './components/OurStory';
 import { ExpansionJourney } from '@/components/sections/ExpansionJourney';
 import { TeamSection } from './components/TeamSection';
 import { OurClients } from '@/components/sections/OurClients';
@@ -27,7 +28,10 @@ export const About: React.FC<AboutProps> = ({ onOpenQuote }) => {
       {/* 4. Full Desktop Width Animated Stats Section */}
       <AboutStatsSection />
 
-      {/* 5. Expansion Journey: Growing Closer to Your Business */}
+      {/* 5. Our Story: Interactive Milestone Journey */}
+      <OurStory />
+
+      {/* 6. Expansion Journey: Growing Closer to Your Business */}
       <ExpansionJourney />
 
       {/* 7. Meet the Team Behind TeesZone */}
