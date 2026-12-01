@@ -52,7 +52,7 @@ export const QuoteCTA: React.FC<QuoteCTAProps> = ({ variant, onOpenQuote }) => {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-gradient-to-br from-[#73011c] via-[#4d0012] to-[#30000a] text-white overflow-hidden py-10 sm:py-12 md:py-14"
+      className="relative bg-gradient-to-br from-[#73011c] via-[#4d0012] to-[#30000a] text-white overflow-hidden pt-10 pb-14 sm:py-12 md:py-14"
       aria-labelledby="customer-reviews-heading"
     >
       {/* Seamless Wave Transition: Pure white background cutting down with zero line or color mismatch */}
@@ -134,16 +134,16 @@ export const QuoteCTA: React.FC<QuoteCTAProps> = ({ variant, onOpenQuote }) => {
               </p>
             </RevealAnimation>
 
-            {/* Action Buttons: 2 Buttons in One Line on Mobile */}
+            {/* Action Buttons: Compact Single Horizontal Row on Mobile, Preserved Desktop */}
             <RevealAnimation direction="up" delay={0.15}>
-              <div className="flex flex-row flex-nowrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3.5 pt-2 w-full max-w-sm sm:max-w-none mx-auto lg:mx-0">
+              <div className="flex flex-row flex-nowrap items-center justify-center lg:justify-start gap-2 sm:gap-3.5 pt-1 sm:pt-2 w-full max-w-full sm:max-w-none mx-auto lg:mx-0">
                 <Button
                   variant="white"
                   size="md"
                   withArrow
                   onClick={onOpenQuote}
                   to={!onOpenQuote ? '/contact?mode=quote' : undefined}
-                  className="text-xs xs:text-sm sm:text-lg py-2.5 sm:py-3 px-4 xs:px-6 sm:px-8 whitespace-nowrap flex-1 sm:flex-initial"
+                  className="border border-white sm:border-2 text-[10px] min-[360px]:text-[11px] min-[400px]:text-xs sm:text-lg py-1.5 sm:py-3 px-2.5 min-[360px]:px-3 sm:px-8 gap-1 sm:gap-2 [&>svg]:w-3 [&>svg]:h-3 [&>svg]:shrink-0 sm:[&>svg]:w-4 sm:[&>svg]:h-4 whitespace-nowrap flex-initial leading-tight"
                 >
                   {isHome ? 'Get a Custom Quote' : 'Get a Quote'}
                 </Button>
@@ -152,7 +152,7 @@ export const QuoteCTA: React.FC<QuoteCTAProps> = ({ variant, onOpenQuote }) => {
                   size="md"
                   to={isHome ? undefined : '/contact'}
                   href={isHome ? GOOGLE_REVIEWS_URL : undefined}
-                  className="border-white/80 text-white hover:bg-white hover:text-burgundy-700 text-xs xs:text-sm sm:text-lg py-2.5 sm:py-3 px-4 xs:px-6 sm:px-8 whitespace-nowrap flex-1 sm:flex-initial"
+                  className="border border-white/80 sm:border-2 text-white hover:bg-white hover:text-burgundy-700 text-[10px] min-[360px]:text-[11px] min-[400px]:text-xs sm:text-lg py-1.5 sm:py-3 px-2.5 min-[360px]:px-3 sm:px-8 gap-1 sm:gap-2 [&>svg]:w-3 [&>svg]:h-3 [&>svg]:shrink-0 sm:[&>svg]:w-4 sm:[&>svg]:h-4 whitespace-nowrap flex-initial leading-tight"
                   withArrow
                 >
                   {isHome ? 'Read All Google Reviews' : 'Contact Us'}
@@ -195,8 +195,8 @@ export const QuoteCTA: React.FC<QuoteCTAProps> = ({ variant, onOpenQuote }) => {
             </RevealAnimation>
           </div>
 
-          {/* Right Side: Cinematic 3D Angled Slider Google Reviews with mobile clearance */}
-          <div className="lg:col-span-6 flex justify-center items-center w-full relative mt-6 sm:mt-8 lg:mt-0 pt-2 lg:pt-0">
+          {/* Right Side: Mobile Horizontal Auto-Scroll Marquee & Desktop 3D Angled Slider */}
+          <div className="lg:col-span-6 flex justify-center items-center w-full relative mt-2 sm:mt-6 lg:mt-0 pt-0">
             <Cinematic3DReviews />
           </div>
         </div>

@@ -204,14 +204,125 @@ export const Cinematic3DReviews: React.FC = () => {
   };
 
   return (
-    <div
-      ref={containerRef}
-      className="relative w-full max-w-[480px] sm:max-w-[510px] xl:max-w-[550px] flex flex-col items-center select-none py-1"
-      onTouchStart={onTouchStart}
-      onTouchEnd={onTouchEnd}
-      role="region"
-      aria-label="Google Customer Reviews 3D Slider"
-    >
+    <>
+      {/* ========================================================
+          MOBILE VIEW (< 768px): Seamless Left-to-Right Auto-Scroll Track
+          - Continuous CSS transform animation, zero stutter/pauses
+          - No verification badges, no loader/progress dots
+          ======================================================== */}
+      <div
+        className="md:hidden -mx-4 w-[calc(100%+2rem)] overflow-hidden py-2 select-none"
+        role="region"
+        aria-label="Google Customer Reviews Carousel"
+      >
+        <div
+          className={
+            shouldReduceMotion
+              ? 'flex items-stretch gap-3.5 overflow-x-auto px-4 pb-2'
+              : 'animate-reviews-marquee-ltr items-stretch'
+          }
+        >
+          {(shouldReduceMotion ? [0] : [0, 1]).map((copyIdx) => (
+            <div
+              key={copyIdx}
+              className="flex items-stretch shrink-0"
+              aria-hidden={copyIdx === 1 ? 'true' : undefined}
+            >
+              {REVIEWS.map((review) => (
+                <div
+                  key={`${copyIdx}-${review.id}`}
+                  className={shouldReduceMotion ? 'shrink-0' : 'shrink-0 pr-3.5'}
+                >
+                  <a
+                    href={review.googleReviewUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={copyIdx === 1 ? -1 : undefined}
+                    className="w-[260px] min-[375px]:w-[280px] h-full flex flex-col justify-between rounded-2xl bg-white text-gray-900 border border-gray-200/90 shadow-[0_12px_28px_rgba(0,0,0,0.22)] p-4 text-left"
+                    aria-label={
+                      copyIdx === 1
+                        ? undefined
+                        : `Customer review by ${review.name} on Google`
+                    }
+                  >
+                    <div>
+                      {/* Card Header: Avatar, Name, Role, Google G Logo */}
+                      <div className="flex items-start justify-between gap-2.5 mb-2">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          {review.avatarImage ? (
+                            <img
+                              src={review.avatarImage}
+                              alt={copyIdx === 1 ? '' : review.name}
+                              className="w-9 h-9 rounded-full object-cover border border-gray-200 shadow-xs shrink-0"
+                              loading="eager"
+                              decoding="async"
+                            />
+                          ) : (
+                            <div
+                              className={`w-9 h-9 rounded-full ${review.avatarBg} text-white font-heading font-black text-[13px] flex items-center justify-center shadow-xs shrink-0`}
+                            >
+                              {review.initial}
+                            </div>
+                          )}
+
+                          <div className="min-w-0">
+                            <h3 className="text-[13px] font-heading font-bold text-gray-900 leading-tight truncate">
+                              {review.name}
+                            </h3>
+                            <p className="text-[10.5px] text-gray-500 font-medium leading-tight mt-0.5 truncate">
+                              {review.role}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div
+                          className="p-1.5 rounded-full bg-gray-50 border border-gray-100 shadow-2xs shrink-0 flex items-center justify-center"
+                          title="Google Review"
+                        >
+                          <GoogleIcon className="w-3.5 h-3.5" />
+                        </div>
+                      </div>
+
+                      {/* Stars & Rating (No Verification Badges) */}
+                      <div className="flex items-center gap-1.5 mb-2.5">
+                        <GoogleStars />
+                        <span className="text-xs font-bold text-gray-800">
+                          {review.rating.toFixed(1)}
+                        </span>
+                      </div>
+
+                      {/* Testimonial Quote */}
+                      <blockquote className="text-[12px] min-[375px]:text-[12.5px] text-gray-700 font-normal leading-relaxed m-0 p-0">
+                        <p className="line-clamp-4">&ldquo;{review.text}&rdquo;</p>
+                      </blockquote>
+                    </div>
+
+                    {/* Clean Footer with Google Link Only (No Loader/Dots) */}
+                    <div className="flex items-center justify-end mt-3 pt-2.5 border-t border-gray-100 text-[11px]">
+                      <span className="inline-flex items-center gap-1 font-semibold text-[#1a73e8]">
+                        <span>Read on Google</span>
+                        <ExternalLink className="w-2.5 h-2.5" aria-hidden="true" />
+                      </span>
+                    </div>
+                  </a>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ========================================================
+          TABLET & DESKTOP VIEW (>= 768px): Preserved 3D Angled Slider
+          ======================================================== */}
+      <div
+        ref={containerRef}
+        className="hidden md:flex relative w-full max-w-[480px] sm:max-w-[510px] xl:max-w-[550px] flex-col items-center select-none py-1"
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+        role="region"
+        aria-label="Google Customer Reviews 3D Slider"
+      >
       {/* 3D Angled Perspective Stage - Fluid height & responsive cards */}
       <div
         className="relative w-full h-[280px] xs:h-[310px] sm:h-[350px] md:h-[380px] xl:h-[410px] flex items-center justify-center overflow-visible"
@@ -478,6 +589,7 @@ export const Cinematic3DReviews: React.FC = () => {
         </motion.div>
       </div>
     </div>
+    </>
   );
 };
 

@@ -117,23 +117,23 @@ const MobileStackedReelCard: React.FC<{
   let zIndexPoints: number[];
 
   if (isFirst) {
-    inputPoints = [0, startOffset, pCenter, pNext, pFarNext];
-    yPoints = [0, 0, 0, -28, -48];
-    scalePoints = [1.0, 1.0, 1.0, 0.94, 0.88];
-    opacityPoints = [1.0, 1.0, 1.0, 0.08, 0];
-    zIndexPoints = [25, 25, 25, 10, 0];
+    inputPoints = [0, startOffset, pCenter, pCenter + step * 0.5, pNext, pFarNext];
+    yPoints = [0, 0, 0, -10, -20, -34];
+    scalePoints = [1.0, 1.0, 1.0, 0.97, 0.94, 0.88];
+    opacityPoints = [1.0, 1.0, 1.0, 1.0, 0.92, 0];
+    zIndexPoints = [30, 30, 30, 15, 10, 0];
   } else if (isLast) {
-    inputPoints = [pFarPrev, pPrev, pCenter, 1.0];
-    yPoints = [48, 28, 0, 0];
-    scalePoints = [0.88, 0.94, 1.0, 1.0];
-    opacityPoints = [0, 0.08, 1.0, 1.0];
-    zIndexPoints = [0, 10, 25, 25];
+    inputPoints = [pFarPrev, pPrev, pCenter - step * 0.5, pCenter, 1.0];
+    yPoints = [34, 20, 10, 0, 0];
+    scalePoints = [0.88, 0.94, 0.97, 1.0, 1.0];
+    opacityPoints = [0, 0.92, 1.0, 1.0, 1.0];
+    zIndexPoints = [0, 10, 15, 30, 30];
   } else {
-    inputPoints = [pFarPrev, pPrev, pCenter, pNext, pFarNext];
-    yPoints = [48, 28, 0, -28, -48];
-    scalePoints = [0.88, 0.94, 1.0, 0.94, 0.88];
-    opacityPoints = [0, 0.08, 1.0, 0.08, 0];
-    zIndexPoints = [0, 10, 25, 10, 0];
+    inputPoints = [pFarPrev, pPrev, pCenter - step * 0.5, pCenter, pCenter + step * 0.5, pNext, pFarNext];
+    yPoints = [34, 20, 10, 0, -10, -20, -34];
+    scalePoints = [0.88, 0.94, 0.97, 1.0, 0.97, 0.94, 0.88];
+    opacityPoints = [0, 0.92, 1.0, 1.0, 1.0, 0.92, 0];
+    zIndexPoints = [0, 10, 15, 30, 15, 10, 0];
   }
 
   const y = useTransform(scrollProgress, inputPoints, yPoints);
@@ -151,24 +151,26 @@ const MobileStackedReelCard: React.FC<{
         opacity,
         zIndex,
       }}
-      className="absolute inset-x-0 mx-auto w-[95%] xs:w-[94%] sm:w-[90%] max-w-[400px] p-4.5 xs:p-5 sm:p-6 rounded-2xl bg-[#5A0416] sm:bg-gradient-to-br sm:from-[#660519] sm:via-[#4D0212] sm:to-[#33000A] text-white border border-[#80011F]/30 shadow-xl shadow-black/25 flex flex-col justify-between select-none origin-center"
+      className="absolute inset-x-0 mx-auto w-[92%] sm:w-[90%] max-w-[400px] min-h-[192px] sm:min-h-[212px] p-6 sm:p-7 rounded-2xl bg-[#5A0416] sm:bg-gradient-to-br sm:from-[#660519] sm:via-[#4D0212] sm:to-[#33000A] text-white border border-[#80011F]/30 shadow-xl shadow-black/25 flex flex-col justify-center select-none origin-center"
     >
-      {/* Top row: Pure icon without border and without background */}
-      <div className="flex items-center justify-between mb-2 sm:mb-2.5">
-        <div className="text-white flex items-center justify-center">
-          <IconComp className="w-7 h-7 xs:w-8 xs:h-8 stroke-[2.2] text-white" />
+      <div className="flex flex-col">
+        {/* Top row: Pure icon without border and without background */}
+        <div className="flex items-center justify-start mb-3.5 sm:mb-4">
+          <div className="text-white flex items-center justify-center">
+            <IconComp className="w-7 h-7 sm:w-8 sm:h-8 stroke-[2.2] text-white" />
+          </div>
         </div>
+
+        {/* Title: Readable, prominent font size */}
+        <h3 className="font-heading font-bold text-[17px] min-[375px]:text-[18px] sm:text-xl text-white tracking-wide mb-2 sm:mb-2.5 leading-snug">
+          {feature.title}
+        </h3>
+
+        {/* Description: High contrast readable white text with comfortable line spacing */}
+        <p className="text-[13px] min-[375px]:text-sm sm:text-[15px] text-white/95 font-normal leading-relaxed">
+          {feature.description}
+        </p>
       </div>
-
-      {/* Title: Readable, prominent font size */}
-      <h3 className="font-heading font-bold text-base xs:text-[18px] sm:text-xl text-white tracking-wide mb-1.5 leading-snug">
-        {feature.title}
-      </h3>
-
-      {/* Description: High contrast readable white text with comfortable line spacing */}
-      <p className="text-xs xs:text-sm sm:text-[15px] text-white/95 font-normal leading-relaxed">
-        {feature.description}
-      </p>
     </motion.div>
   );
 };
@@ -440,15 +442,15 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({
               <span className="w-4 sm:w-5 h-[1.5px] bg-[#80011F] rounded-full inline-block" />
             </div>
 
-            <h2 className="text-3xl xs:text-[34px] sm:text-4xl font-heading font-black tracking-tight text-[#80011F] leading-tight my-1 select-none">
+            <h2 className="text-[28px] min-[375px]:text-[32px] sm:text-4xl font-heading font-black tracking-tight text-[#80011F] leading-tight my-1 select-none">
               {isHome ? 'Why Businesses Choose TeesZone' : 'TEESZONE?'}
             </h2>
             {isHome ? (
-              <p className="text-xs xs:text-sm font-heading font-normal text-charcoal-600 leading-snug">
+              <p className="text-xs min-[375px]:text-sm font-heading font-normal text-charcoal-600 leading-snug">
                 More than an apparel supplier, we&apos;re a dedicated manufacturing partner committed to quality, customization and helping businesses create a consistent brand identity through apparel.
               </p>
             ) : (
-              <p className="text-xs xs:text-sm font-heading font-extrabold tracking-wider text-[#1B2A4A]">
+              <p className="text-xs min-[375px]:text-sm font-heading font-extrabold tracking-wider text-[#1B2A4A]">
                 BEYOND CUSTOM T-SHIRTS.{' '}
                 <span className="text-[#80011F]">YOUR APPAREL PARTNER.</span>
               </p>
@@ -456,7 +458,7 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({
           </div>
 
           {/* Center Stage: Vertically Balanced & Fitted within Mobile Height */}
-          <div className="relative flex-1 w-full max-w-md flex flex-col items-center justify-center my-auto overflow-hidden">
+          <div className="relative flex-1 w-full max-w-md flex flex-col items-center justify-center my-auto overflow-visible">
             
             {/* Question Mark Model Image: Noticeably enlarged, prominent, and centered */}
             <motion.div
@@ -465,7 +467,7 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({
                 y: mobileModelY,
                 opacity: mobileModelOpacity,
               }}
-              className="relative w-full h-[200px] xs:h-[230px] sm:h-[265px] flex items-center justify-center pointer-events-none select-none z-10 shrink-0 origin-center"
+              className="relative w-full h-[170px] min-[375px]:h-[195px] sm:h-[235px] flex items-center justify-center pointer-events-none select-none z-10 shrink-0 origin-center"
             >
               <img loading="lazy" decoding="async" src="/assets/images/why-choose/question-man-center.webp"
                 alt="Why Choose TeesZone"
@@ -475,14 +477,14 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({
 
             {/* Cards Deck:
                 - Positioned directly below the settled model image
-                - Enlarged width & padding, solid deep burgundy background, high contrast white text
+                - Generous height & internal padding, solid deep burgundy background, high contrast white text
                 - Smooth swipe interaction + scroll progress navigation
             */}
             <motion.div
               style={{ opacity: mobileCardsContainerOpacity }}
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
-              className="relative w-full h-[210px] xs:h-[230px] sm:h-[250px] mt-1.5 flex items-center justify-center z-20 cursor-grab active:cursor-grabbing"
+              className="relative w-full h-[230px] min-[375px]:h-[245px] sm:h-[270px] mt-1.5 flex items-center justify-center z-20 cursor-grab active:cursor-grabbing"
             >
               {allFeatures.map((feature, idx) => (
                 <MobileStackedReelCard

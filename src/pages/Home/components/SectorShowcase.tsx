@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, useScroll, useTransform, useMotionValueEvent, AnimatePresence } from 'framer-motion';
 
 interface SectorCardItem {
@@ -140,6 +140,8 @@ export const SectorShowcase: React.FC = () => {
 
   const [mobileIndex, setMobileIndex] = useState(0);
   const [scrollDir, setScrollDir] = useState<1 | -1>(1);
+  const lastScrollIdxRef = useRef(0);
+  const touchStartX = useRef<number | null>(null);
 
   useMotionValueEvent(mobileScrollProgress, 'change', (latest) => {
     const segment = 1 / sectorCards.length;
@@ -147,11 +149,43 @@ export const SectorShowcase: React.FC = () => {
       sectorCards.length - 1,
       Math.max(0, Math.floor(latest / segment))
     );
-    if (targetIdx !== mobileIndex) {
-      setScrollDir(targetIdx >= mobileIndex ? 1 : -1);
+    if (targetIdx !== lastScrollIdxRef.current) {
+      setScrollDir(targetIdx >= lastScrollIdxRef.current ? 1 : -1);
+      lastScrollIdxRef.current = targetIdx;
       setMobileIndex(targetIdx);
     }
   });
+
+  const handleMobilePrev = () => {
+    setScrollDir(-1);
+    setMobileIndex((prev) => (prev - 1 + sectorCards.length) % sectorCards.length);
+  };
+
+  const handleMobileNext = () => {
+    setScrollDir(1);
+    setMobileIndex((prev) => (prev + 1) % sectorCards.length);
+  };
+
+  const handleMobileTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleMobileTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const diffX = touchStartX.current - e.changedTouches[0].clientX;
+    if (diffX > 40) {
+      handleMobileNext();
+    } else if (diffX < -40) {
+      handleMobilePrev();
+    }
+    touchStartX.current = null;
+  };
+
+  const mobileSlideVariants = {
+    enter: (dir: 1 | -1) => ({ opacity: 0, x: dir >= 0 ? 48 : -48, scale: 0.96 }),
+    center: { opacity: 1, x: 0, scale: 1 },
+    exit: (dir: 1 | -1) => ({ opacity: 0, x: dir >= 0 ? -48 : 48, scale: 0.96 }),
+  };
 
   const activeMobileCard = sectorCards[mobileIndex];
 
@@ -347,51 +381,84 @@ export const SectorShowcase: React.FC = () => {
             </h2>
           </div>
 
-          {/* Center Product Image Showcase: Card Design Removed, Border & Background Removed */}
-          <div className="relative flex-1 w-full max-w-[340px] sm:max-w-[390px] md:max-w-[430px] flex items-center justify-center my-1.5 overflow-hidden z-10">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeMobileCard.id}
-                initial={{ opacity: 0, x: scrollDir >= 0 ? 50 : -50, scale: 0.94 }}
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={{ opacity: 0, x: scrollDir >= 0 ? -50 : 50, scale: 0.94 }}
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="w-full h-full flex flex-col items-center justify-center"
-              >
-                <Link
-                  to={`/category/${activeMobileCard.categorySlug}`}
-                  className="w-full max-h-[360px] sm:max-h-[420px] flex flex-col justify-between overflow-hidden bg-transparent border-none shadow-none p-1"
+          {/* Center Product Image Showcase: Clean Image + Left/Right Navigation Controls */}
+          <div
+            className="relative flex-1 w-full max-w-[380px] sm:max-w-[440px] md:max-w-[480px] flex flex-col items-center justify-center my-1.5 z-10 min-h-0"
+            onTouchStart={handleMobileTouchStart}
+            onTouchEnd={handleMobileTouchEnd}
+          >
+            {/* Category Name Centered Above Image (Top-Right Arrow Removed) */}
+            <div className="w-full flex items-center justify-center z-10 mb-2 px-3 shrink-0 min-h-[2.25rem]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`badge-${activeMobileCard.id}`}
+                  initial={{ opacity: 0, y: -4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 4 }}
+                  transition={{ duration: 0.25 }}
+                  className="text-center"
                 >
-                  {/* Top Bar: Name centered above image in bigger size + Arrow with no background */}
-                  <div className="relative w-full flex items-center justify-center z-10 mb-2 px-6">
-                    <span className="text-[14px] xs:text-[15px] sm:text-[17px] font-sans font-semibold tracking-[0.08em] text-[#82132C] uppercase text-center">
-                      {activeMobileCard.badge}
-                    </span>
+                  <Link
+                    to={`/category/${activeMobileCard.categorySlug}`}
+                    className="text-[13px] min-[375px]:text-[15px] sm:text-[17px] font-sans font-semibold tracking-[0.08em] text-[#82132C] uppercase text-center inline-block"
+                  >
+                    {activeMobileCard.badge}
+                  </Link>
+                </motion.div>
+              </AnimatePresence>
+            </div>
 
-                    <div
-                      aria-label={`Explore ${activeMobileCard.title}`}
-                      className="absolute top-0 right-1 text-[#82132C] transition-transform duration-300"
+            {/* Image Row with Minimal Left/Right Arrows Vertically Centered to Image */}
+            <div className="relative flex-1 w-full flex items-center justify-between gap-1 sm:gap-2 min-h-0">
+              <button
+                type="button"
+                onClick={handleMobilePrev}
+                aria-label="Previous industry category"
+                className="shrink-0 z-20 p-1.5 sm:p-2 bg-transparent border-0 outline-none shadow-none text-[#82132C] hover:text-[#5E0A1D] active:scale-90 transition-transform cursor-pointer focus-visible:ring-1 focus-visible:ring-[#82132C] rounded-sm"
+              >
+                <ChevronLeft className="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.2]" aria-hidden="true" />
+              </button>
+
+              <div className="relative flex-1 min-w-0 h-full flex items-center justify-center overflow-hidden">
+                <AnimatePresence mode="wait" custom={scrollDir}>
+                  <motion.div
+                    key={activeMobileCard.id}
+                    custom={scrollDir}
+                    variants={mobileSlideVariants}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                    className="w-full h-full flex items-center justify-center"
+                  >
+                    <Link
+                      to={`/category/${activeMobileCard.categorySlug}`}
+                      className="w-full h-full max-h-[260px] min-[375px]:max-h-[295px] sm:max-h-[340px] flex items-end justify-center overflow-hidden bg-transparent border-none shadow-none px-1"
                     >
-                      <ArrowRight className="w-5 h-5 -rotate-45 stroke-[2.4] text-[#82132C]" />
-                    </div>
-                  </div>
+                      <img
+                        src={activeMobileCard.image}
+                        alt={activeMobileCard.title}
+                        className="max-h-full h-full w-auto max-w-full object-contain object-bottom drop-shadow-md"
+                        loading="eager"
+                      />
+                    </Link>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
 
-                  {/* Model Image: Pure image, No card container background or border */}
-                  <div className="relative flex-1 w-full flex items-end justify-center overflow-hidden">
-                    <img
-                      src={activeMobileCard.image}
-                      alt={activeMobileCard.title}
-                      className="w-full max-h-[290px] sm:max-h-[350px] object-contain object-bottom drop-shadow-md"
-                      loading="eager"
-                    />
-                  </div>
-                </Link>
-              </motion.div>
-            </AnimatePresence>
+              <button
+                type="button"
+                onClick={handleMobileNext}
+                aria-label="Next industry category"
+                className="shrink-0 z-20 p-1.5 sm:p-2 bg-transparent border-0 outline-none shadow-none text-[#82132C] hover:text-[#5E0A1D] active:scale-90 transition-transform cursor-pointer focus-visible:ring-1 focus-visible:ring-[#82132C] rounded-sm"
+              >
+                <ChevronRight className="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.2]" aria-hidden="true" />
+              </button>
+            </div>
           </div>
 
-          {/* Bottom Product Details & Action Button: Responsive font size */}
-          <div className="w-full max-w-sm sm:max-w-md flex flex-col items-center text-center z-10 shrink-0">
+          {/* Bottom Product Details & Progress Indicators */}
+          <div className="w-full max-w-[230px] min-[375px]:max-w-[260px] sm:max-w-md flex flex-col items-center text-center z-10 shrink-0 mx-auto">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeMobileCard.id}
@@ -401,10 +468,10 @@ export const SectorShowcase: React.FC = () => {
                 transition={{ duration: 0.25 }}
                 className="mb-1.5"
               >
-                <h3 className="font-heading font-black text-2xl sm:text-[26px] text-charcoal-900 leading-snug">
+                <h3 className="font-heading font-black text-xl min-[375px]:text-2xl sm:text-[26px] text-charcoal-900 leading-snug">
                   {activeMobileCard.title}
                 </h3>
-                <p className="text-sm sm:text-base text-charcoal-700 font-semibold mt-1">
+                <p className="text-[13px] min-[375px]:text-sm sm:text-base text-charcoal-700 font-semibold mt-1">
                   {activeMobileCard.subtitle}
                 </p>
               </motion.div>
@@ -413,9 +480,15 @@ export const SectorShowcase: React.FC = () => {
             {/* Progress Indicators */}
             <div className="flex items-center justify-center gap-2 mt-2">
               {sectorCards.map((sector, idx) => (
-                <div
+                <button
                   key={sector.id}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                  type="button"
+                  onClick={() => {
+                    setScrollDir(idx >= mobileIndex ? 1 : -1);
+                    setMobileIndex(idx);
+                  }}
+                  aria-label={`View ${sector.title}`}
+                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                     idx === mobileIndex ? 'w-6 bg-[#82132C]' : 'w-1.5 bg-[#82132C]/30'
                   }`}
                 />

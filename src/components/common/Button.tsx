@@ -53,11 +53,11 @@ export const Button: React.FC<ButtonProps> = ({
   const content = (
     <>
       {isLoading ? (
-        <Loader2 className="w-4 h-4 animate-spin" />
+        <Loader2 className="w-4 h-4 animate-spin shrink-0" />
       ) : null}
       <span>{children}</span>
       {withArrow && !isLoading && (
-        <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+        <ArrowRight className="w-4 h-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
       )}
     </>
   );
