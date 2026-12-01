@@ -521,181 +521,151 @@ export const OurClients: React.FC<OurClientsProps> = ({ className }) => {
 
         {/* =====================================================================
             DESKTOP VIEW: Continuous Opposing Marquee Rows
-            - Larger, bolder logo sizing
-            - Pure transparent backgrounds (NO background color, border, or shadow)
-            - 100% genuine existing logo images
+            - Row 1: Left to Right
+            - Row 2: Right to Left (unchanged)
+            - Row 3: Left to Right (unchanged)
             ===================================================================== */}
         <div className="hidden md:flex flex-col space-y-7 w-full overflow-hidden py-2">
           
           {/* Row 1: Left to Right Motion */}
           <div className="w-full overflow-hidden flex [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
             <motion.div style={{ x: row1Nudge }} className="flex items-center shrink-0">
-              <motion.div
-                className="flex items-center gap-10 lg:gap-14 shrink-0"
-                animate={{ x: ['0%', '-50%'] }}
-                transition={{
-                  repeat: Infinity,
-                  ease: 'linear',
-                  duration: 45,
-                }}
-              >
+              <div className="animate-clients-ltr-desktop items-center shrink-0">
                 {[...dRow1, ...dRow1].map((client, index) => {
                   const isEmblem = ['c_srm', 'c_iit_madras', 'c_lawrence_school'].includes(client.id);
                   return (
                     <div
                       key={`drow1-${client.id}-${index}`}
-                      className="w-44 lg:w-52 h-22 lg:h-28 flex items-center justify-center p-2 shrink-0 select-none bg-transparent border-0 shadow-none group"
+                      className="pr-10 lg:pr-14 shrink-0"
                     >
-                      <img
-                        src={client.src}
-                        alt={client.name}
-                        className={cn(
-                          "w-auto h-auto object-contain select-none transition-transform duration-200 group-hover:scale-108",
-                          isEmblem
-                            ? "max-w-[135px] lg:max-w-[160px] max-h-[82px] lg:max-h-[96px] scale-120 drop-shadow-xs"
-                            : "max-w-[155px] lg:max-w-[185px] max-h-[64px] lg:max-h-[76px]"
-                        )}
-                        loading="lazy"
-                      />
+                      <div className="w-44 lg:w-52 h-24 lg:h-28 flex items-center justify-center p-2 select-none bg-transparent border-0 shadow-none group">
+                        <img
+                          src={client.src}
+                          alt={client.name}
+                          className={cn(
+                            "w-auto h-auto object-contain select-none transition-transform duration-200 group-hover:scale-108",
+                            isEmblem
+                              ? "max-w-[135px] lg:max-w-[160px] max-h-[82px] lg:max-h-[96px] scale-120 drop-shadow-xs"
+                              : "max-w-[155px] lg:max-w-[185px] max-h-[64px] lg:max-h-[76px]"
+                          )}
+                          loading="eager"
+                          decoding="async"
+                        />
+                      </div>
                     </div>
                   );
                 })}
-              </motion.div>
+              </div>
             </motion.div>
           </div>
 
-          {/* Row 2: Right to Left Motion */}
+          {/* Row 2: Right to Left Motion (Unchanged) */}
           <div className="w-full overflow-hidden flex [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
             <motion.div style={{ x: row2Nudge }} className="flex items-center shrink-0">
-              <motion.div
-                className="flex items-center gap-10 lg:gap-14 shrink-0"
-                animate={{ x: ['0%', '-50%'] }}
-                transition={{
-                  repeat: Infinity,
-                  ease: 'linear',
-                  duration: 45,
-                }}
-              >
+              <div className="animate-clients-rtl-desktop items-center shrink-0">
                 {[...dRow2, ...dRow2].map((client, index) => (
                   <div
                     key={`drow2-${client.id}-${index}`}
-                    className="w-44 lg:w-52 h-22 lg:h-26 flex items-center justify-center p-2 shrink-0 select-none bg-transparent border-0 shadow-none group"
+                    className="pr-10 lg:pr-14 shrink-0"
                   >
-                    <img
-                      src={client.src}
-                      alt={client.name}
-                      className="max-w-[155px] lg:max-w-[185px] max-h-[64px] lg:max-h-[76px] w-auto h-auto object-contain select-none transition-transform duration-200 group-hover:scale-108"
-                      loading="lazy"
-                    />
+                    <div className="w-44 lg:w-52 h-24 lg:h-28 flex items-center justify-center p-2 select-none bg-transparent border-0 shadow-none group">
+                      <img
+                        src={client.src}
+                        alt={client.name}
+                        className="max-w-[155px] lg:max-w-[185px] max-h-[64px] lg:max-h-[76px] w-auto h-auto object-contain select-none transition-transform duration-200 group-hover:scale-108"
+                        loading="eager"
+                        decoding="async"
+                      />
+                    </div>
                   </div>
                 ))}
-              </motion.div>
+              </div>
             </motion.div>
           </div>
 
-          {/* Row 3: Left to Right Motion */}
+          {/* Row 3: Left to Right Motion (Unchanged) */}
           <div className="w-full overflow-hidden flex [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
             <motion.div style={{ x: row3Nudge }} className="flex items-center shrink-0">
-              <motion.div
-                className="flex items-center gap-10 lg:gap-14 shrink-0"
-                animate={{ x: ['-50%', '0%'] }}
-                transition={{
-                  repeat: Infinity,
-                  ease: 'linear',
-                  duration: 45,
-                }}
-              >
+              <div className="animate-clients-ltr-desktop items-center shrink-0">
                 {[...dRow3, ...dRow3].map((client, index) => (
                   <div
                     key={`drow3-${client.id}-${index}`}
-                    className="w-44 lg:w-52 h-22 lg:h-26 flex items-center justify-center p-2 shrink-0 select-none bg-transparent border-0 shadow-none group"
+                    className="pr-10 lg:pr-14 shrink-0"
                   >
-                    <img
-                      src={client.src}
-                      alt={client.name}
-                      className="max-w-[155px] lg:max-w-[185px] max-h-[64px] lg:max-h-[76px] w-auto h-auto object-contain select-none transition-transform duration-200 group-hover:scale-108"
-                      loading="lazy"
-                    />
+                    <div className="w-44 lg:w-52 h-24 lg:h-28 flex items-center justify-center p-2 select-none bg-transparent border-0 shadow-none group">
+                      <img
+                        src={client.src}
+                        alt={client.name}
+                        className="max-w-[155px] lg:max-w-[185px] max-h-[64px] lg:max-h-[76px] w-auto h-auto object-contain select-none transition-transform duration-200 group-hover:scale-108"
+                        loading="eager"
+                        decoding="async"
+                      />
+                    </div>
                   </div>
                 ))}
-              </motion.div>
+              </div>
             </motion.div>
           </div>
 
         </div>
 
         {/* =====================================================================
-            MOBILE VIEW: 2 Opposing Auto-Scrolling Marquee Rows
-            - Larger, clearer logo images
-            - Pure transparent backgrounds
-            - 100% genuine existing logo images
+            MOBILE VIEW: Smooth GPU Compositor Continuous Auto-Scroll Rows
+            - Pure CSS translate3d marquee with zero main-thread stutter or pause
+            - Seamless -50% loop using consistent right-padding per logo item
             ===================================================================== */}
         <div className="md:hidden flex flex-col space-y-4 w-full overflow-hidden py-1">
           
           {/* Row 1: Left to Right Motion */}
           <div className="w-full overflow-hidden flex [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
-            <motion.div style={{ x: row1Nudge }} className="flex items-center shrink-0">
-              <motion.div
-                className="flex items-center gap-7 shrink-0"
-                animate={{ x: ['0%', '-50%'] }}
-                transition={{
-                  repeat: Infinity,
-                  ease: 'linear',
-                  duration: 36,
-                }}
-              >
-                {[...row1Logos, ...row1Logos].map((client, index) => {
-                  const isEmblem = ['c_srm', 'c_iit_madras', 'c_lawrence_school'].includes(client.id);
-                  return (
-                    <div
-                      key={`mob1-${client.id}-${index}`}
-                      className="w-34 xs:w-38 sm:w-42 h-18 xs:h-22 flex items-center justify-center p-1.5 shrink-0 select-none bg-transparent border-0 shadow-none"
-                    >
+            <div className="animate-clients-ltr-mobile items-center shrink-0">
+              {[...row1Logos, ...row1Logos].map((client, index) => {
+                const isEmblem = ['c_srm', 'c_iit_madras', 'c_lawrence_school'].includes(client.id);
+                return (
+                  <div
+                    key={`mob1-${client.id}-${index}`}
+                    className="pr-7 shrink-0"
+                  >
+                    <div className="w-36 min-[375px]:w-40 sm:w-44 h-20 min-[375px]:h-24 flex items-center justify-center p-1.5 select-none bg-transparent border-0 shadow-none">
                       <img
                         src={client.src}
                         alt={client.name}
                         className={cn(
                           "w-auto h-auto object-contain select-none",
                           isEmblem
-                            ? "max-w-[110px] xs:max-w-[125px] max-h-[64px] xs:max-h-[72px] scale-115 drop-shadow-xs"
-                            : "max-w-[125px] xs:max-w-[140px] max-h-[52px] xs:max-h-[58px]"
+                            ? "max-w-[110px] min-[375px]:max-w-[125px] max-h-[64px] min-[375px]:max-h-[72px] scale-115 drop-shadow-xs"
+                            : "max-w-[125px] min-[375px]:max-w-[140px] max-h-[52px] min-[375px]:max-h-[58px]"
                         )}
-                        loading="lazy"
+                        loading="eager"
+                        decoding="async"
                       />
                     </div>
-                  );
-                })}
-              </motion.div>
-            </motion.div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
           {/* Row 2: Right to Left Motion */}
           <div className="w-full overflow-hidden flex [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
-            <motion.div style={{ x: row2Nudge }} className="flex items-center shrink-0">
-              <motion.div
-                className="flex items-center gap-7 shrink-0"
-                animate={{ x: ['0%', '-50%'] }}
-                transition={{
-                  repeat: Infinity,
-                  ease: 'linear',
-                  duration: 36,
-                }}
-              >
-                {[...row2Logos, ...row2Logos].map((client, index) => (
-                  <div
-                    key={`mob2-${client.id}-${index}`}
-                    className="w-34 xs:w-38 sm:w-42 h-18 xs:h-20 flex items-center justify-center p-1.5 shrink-0 select-none bg-transparent border-0 shadow-none"
-                  >
+            <div className="animate-clients-rtl-mobile items-center shrink-0">
+              {[...row2Logos, ...row2Logos].map((client, index) => (
+                <div
+                  key={`mob2-${client.id}-${index}`}
+                  className="pr-7 shrink-0"
+                >
+                  <div className="w-36 min-[375px]:w-40 sm:w-44 h-20 min-[375px]:h-24 flex items-center justify-center p-1.5 select-none bg-transparent border-0 shadow-none">
                     <img
                       src={client.src}
                       alt={client.name}
-                      className="max-w-[125px] xs:max-w-[140px] max-h-[52px] xs:max-h-[58px] w-auto h-auto object-contain select-none"
-                      loading="lazy"
+                      className="max-w-[125px] min-[375px]:max-w-[140px] max-h-[52px] min-[375px]:max-h-[58px] w-auto h-auto object-contain select-none"
+                      loading="eager"
+                      decoding="async"
                     />
                   </div>
-                ))}
-              </motion.div>
-            </motion.div>
+                </div>
+              ))}
+            </div>
           </div>
 
         </div>

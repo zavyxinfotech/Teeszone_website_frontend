@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { motion } from 'framer-motion';
 import { Building2, Store, Factory, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface LocationItem {
@@ -81,7 +81,35 @@ const LOCATIONS: LocationItem[] = [
 export const ExpansionJourney: React.FC = () => {
   const [selectedId, setSelectedId] = useState<string>('erode');
   const [hoveredId, setHoveredId] = useState<string | null>(null);
-  
+  const leaveTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (leaveTimerRef.current !== null) {
+        window.clearTimeout(leaveTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleHoverEnter = useCallback((id: string, e?: React.PointerEvent) => {
+    if (e && e.pointerType === 'touch') return;
+    if (leaveTimerRef.current !== null) {
+      window.clearTimeout(leaveTimerRef.current);
+      leaveTimerRef.current = null;
+    }
+    setHoveredId((prev) => (prev === id ? prev : id));
+  }, []);
+
+  const handleHoverLeave = useCallback((e?: React.PointerEvent) => {
+    if (e && e.pointerType === 'touch') return;
+    if (leaveTimerRef.current !== null) {
+      window.clearTimeout(leaveTimerRef.current);
+    }
+    leaveTimerRef.current = window.setTimeout(() => {
+      setHoveredId(null);
+      leaveTimerRef.current = null;
+    }, 120);
+  }, []);
 
   const activeId = hoveredId || selectedId;
   const activeLocation = LOCATIONS.find((loc) => loc.id === activeId) || LOCATIONS[0];
@@ -230,15 +258,17 @@ export const ExpansionJourney: React.FC = () => {
                   return (
                     <div
                       key={loc.id}
-                      className="absolute z-20 cursor-pointer group"
+                      className={`absolute cursor-pointer group ${isSelected ? 'z-30' : 'z-20'}`}
                       style={{
                         left: `${loc.coords.x}%`,
                         top: `${loc.coords.y}%`,
                         transform: 'translate(-50%, -92.8%)',
                       }}
-                      onMouseEnter={() => setHoveredId(loc.id)}
-                      onMouseLeave={() => setHoveredId(null)}
-                      onClick={() => setSelectedId(loc.id)}
+                      onPointerEnter={(e) => handleHoverEnter(loc.id, e)}
+                      onPointerLeave={handleHoverLeave}
+                      onClick={() => {
+                        setSelectedId(loc.id);
+                      }}
                     >
                       {/* Floor Beacon Ring: Anchored to Pointed Bottom Tip */}
                       <div className="absolute left-1/2 top-[92.8%] -translate-x-1/2 -translate-y-1/2 pointer-events-none select-none">
@@ -258,9 +288,9 @@ export const ExpansionJourney: React.FC = () => {
                       </div>
 
                       {/* Continuous 360-Degree Vertically Rotating 3D Pin */}
-                      <div className="relative">
+                      <div className="relative pointer-events-none">
                         <div
-                          className={`pin-rotator transition-all duration-300 ${
+                          className={`pin-rotator transition-transform duration-300 ${
                             isSelected
                               ? 'scale-115 drop-shadow-[0_8px_16px_rgba(128,1,31,0.45)]'
                               : 'scale-95 group-hover:scale-105 drop-shadow-[0_4px_8px_rgba(128,1,31,0.25)]'
@@ -273,10 +303,10 @@ export const ExpansionJourney: React.FC = () => {
                         </div>
                       </div>
 
-                      {/* Location Name & Category Pill Label */}
+                      {/* Location Name & Category Pill Label (pl-2 keeps seamless hit region with no dead-zone gap) */}
                       <div
-                        className={`absolute left-full top-[25%] -translate-y-1/2 ml-2 transition-all duration-300 whitespace-nowrap pointer-events-auto ${
-                          isSelected ? 'z-30 scale-105' : 'z-20 group-hover:scale-102 opacity-95'
+                        className={`absolute left-full top-[25%] -translate-y-1/2 pl-2 transition-transform duration-200 whitespace-nowrap pointer-events-auto ${
+                          isSelected ? 'z-30 scale-105' : 'z-20 opacity-95'
                         }`}
                       >
                         {isSelected || (isErode && !hoveredId) ? (
@@ -294,7 +324,7 @@ export const ExpansionJourney: React.FC = () => {
                             </div>
                           </div>
                         ) : (
-                          <div className="flex items-center gap-2 bg-white/95 px-3 py-1 rounded-full shadow-none border-0 hover:bg-white transition-all">
+                          <div className="flex items-center gap-2 bg-white/95 px-3 py-1 rounded-full shadow-none border-0 hover:bg-white transition-colors">
                             {loc.type === 'factory' ? (
                               <div className="w-4 h-4 rounded-full bg-[#80011F]/10 flex items-center justify-center text-[#80011F]">
                                 <Factory className="w-2.5 h-2.5 stroke-[2]" />
@@ -328,50 +358,50 @@ export const ExpansionJourney: React.FC = () => {
                 
                 {/* Left Information Panel */}
                 <div className="col-span-5 p-6 xl:p-8 flex flex-col justify-center text-left relative z-20 text-white">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeLocation.id}
-                      initial={{ opacity: 0, x: -14 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: 14 }}
-                      transition={{ duration: 0.3, ease: 'easeOut' }}
-                      className="space-y-2"
-                    >
-                      {/* Outline Icon */}
-                      <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white mb-1 shadow-none border-0">
-                        {activeLocation.type === 'office' && <Building2 className="w-5 h-5 stroke-[2] text-white" />}
-                        {activeLocation.type === 'factory' && <Factory className="w-5 h-5 stroke-[2] text-white" />}
-                        {activeLocation.type === 'branch' && <Store className="w-5 h-5 stroke-[2] text-white" />}
-                      </div>
+                  <motion.div
+                    key={activeLocation.id}
+                    initial={{ opacity: 0.45, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.22, ease: 'easeOut' }}
+                    className="space-y-2"
+                  >
+                    {/* Outline Icon */}
+                    <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white mb-1 shadow-none border-0">
+                      {activeLocation.type === 'office' && <Building2 className="w-5 h-5 stroke-[2] text-white" />}
+                      {activeLocation.type === 'factory' && <Factory className="w-5 h-5 stroke-[2] text-white" />}
+                      {activeLocation.type === 'branch' && <Store className="w-5 h-5 stroke-[2] text-white" />}
+                    </div>
 
-                      {/* Small Uppercase Location Category */}
-                      <span className="text-[11px] xl:text-xs font-bold uppercase tracking-[0.2em] text-white/80 block">
-                        {activeLocation.category}
-                      </span>
+                    {/* Small Uppercase Location Category */}
+                    <span className="text-[11px] xl:text-xs font-bold uppercase tracking-[0.2em] text-white/80 block">
+                      {activeLocation.category}
+                    </span>
 
-                      {/* Location Name */}
-                      <h3 className="text-2xl xl:text-3xl font-black text-white tracking-tight leading-tight">
-                        {activeLocation.name}
-                      </h3>
-                    </motion.div>
-                  </AnimatePresence>
+                    {/* Location Name */}
+                    <h3 className="text-2xl xl:text-3xl font-black text-white tracking-tight leading-tight">
+                      {activeLocation.name}
+                    </h3>
+                  </motion.div>
                 </div>
 
-                {/* Right Location Image Frame: 60-65% width */}
+                {/* Right Location Image Frame: Persistent stacked crossfade layers (zero blinking/flash on hover) */}
                 <div className="col-span-7 relative overflow-hidden bg-[#570016]">
-                  <div className="w-full h-full">
-                    <AnimatePresence mode="wait">
-                      <motion.img
-                        key={activeLocation.id}
-                        src={activeLocation.image}
-                        alt={activeLocation.name}
-                        initial={{ opacity: 0, scale: 1.03 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.98 }}
-                        transition={{ duration: 0.4, ease: 'easeOut' }}
-                        className="w-full h-full object-cover object-center"
-                      />
-                    </AnimatePresence>
+                  <div className="relative w-full h-full">
+                    {LOCATIONS.map((loc) => {
+                      const isCurrent = activeLocation.id === loc.id;
+                      return (
+                        <img
+                          key={loc.id}
+                          src={loc.image}
+                          alt={loc.name}
+                          loading="eager"
+                          decoding="async"
+                          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ease-out ${
+                            isCurrent ? 'opacity-100 z-[2]' : 'opacity-0 z-[1] pointer-events-none'
+                          }`}
+                        />
+                      );
+                    })}
                   </div>
 
                   {/* Organic Wave Overlays */}
@@ -413,9 +443,9 @@ export const ExpansionJourney: React.FC = () => {
                           setSelectedId(loc.id);
                           setHoveredId(null);
                         }}
-                        onMouseEnter={() => setHoveredId(loc.id)}
-                        onMouseLeave={() => setHoveredId(null)}
-                        className={`flex items-center gap-2 px-3 py-1.5 rounded-full transition-all duration-200 cursor-pointer shrink-0 border-0 shadow-none ${
+                        onPointerEnter={(e) => handleHoverEnter(loc.id, e)}
+                        onPointerLeave={handleHoverLeave}
+                        className={`flex items-center gap-2 px-3 py-1.5 rounded-full transition-colors duration-200 cursor-pointer shrink-0 border-0 shadow-none ${
                           isActive
                             ? 'bg-[#80011F] text-white'
                             : 'hover:bg-[#80011F]/5 text-gray-700'
@@ -595,20 +625,23 @@ export const ExpansionJourney: React.FC = () => {
           {/* Mobile Showcase Card: Border & Shadow Removed, Descriptions Removed */}
           <div className="relative rounded-2xl overflow-hidden bg-[#80011F] border-0 shadow-none text-white">
             
-            {/* Top Photographic Frame */}
+            {/* Top Photographic Frame: Smooth stacked crossfade without flash */}
             <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#570016]">
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={activeLocation.id}
-                  src={activeLocation.image}
-                  alt={activeLocation.name}
-                  initial={{ opacity: 0, scale: 1.04 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.97 }}
-                  transition={{ duration: 0.35 }}
-                  className="w-full h-full object-cover object-center"
-                />
-              </AnimatePresence>
+              {LOCATIONS.map((loc) => {
+                const isCurrent = activeLocation.id === loc.id;
+                return (
+                  <img
+                    key={loc.id}
+                    src={loc.image}
+                    alt={loc.name}
+                    loading="eager"
+                    decoding="async"
+                    className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ease-out ${
+                      isCurrent ? 'opacity-100 z-[2]' : 'opacity-0 z-[1] pointer-events-none'
+                    }`}
+                  />
+                );
+              })}
 
               {/* Organic Curved SVG Borders */}
               <svg
@@ -681,15 +714,16 @@ export const ExpansionJourney: React.FC = () => {
             </button>
           </div>
 
-          {/* Mobile Horizontal Quick-Select Pill Dock: Border & Shadow Removed */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar px-1">
+          {/* Mobile Responsive Quick-Select Pill Dock: All 5 locations (incl. Kanchipuram) visible & accessible */}
+          <div className="flex flex-wrap items-center justify-center gap-1.5 min-[375px]:gap-2 pb-1 px-1">
             {LOCATIONS.map((loc) => {
               const isActive = activeId === loc.id;
               return (
                 <button
                   key={loc.id}
+                  type="button"
                   onClick={() => setSelectedId(loc.id)}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition-all cursor-pointer border-0 shadow-none ${
+                  className={`flex items-center gap-1.5 px-2.5 min-[375px]:px-3 py-1.5 rounded-full text-[11px] min-[375px]:text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer border-0 shadow-none ${
                     isActive
                       ? 'bg-[#80011F] text-white font-bold'
                       : 'bg-white text-gray-700 hover:bg-gray-50'

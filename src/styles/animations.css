@@ -83,6 +83,65 @@
   }
 }
 
+@keyframes clients-marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-clients-ltr-desktop {
+  display: flex;
+  width: max-content;
+  animation: reviews-marquee-ltr 45s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.animate-clients-rtl-desktop {
+  display: flex;
+  width: max-content;
+  animation: clients-marquee-rtl 45s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.animate-clients-ltr-mobile {
+  display: flex;
+  width: max-content;
+  animation: reviews-marquee-ltr 36s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.animate-clients-rtl-mobile {
+  display: flex;
+  width: max-content;
+  animation: clients-marquee-rtl 36s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-clients-ltr-desktop,
+  .animate-clients-rtl-desktop,
+  .animate-clients-ltr-mobile,
+  .animate-clients-rtl-mobile {
+    animation: none;
+    transform: none;
+  }
+}
+
 @keyframes travelingFlow {
   0% {
     stroke-dashoffset: 64;

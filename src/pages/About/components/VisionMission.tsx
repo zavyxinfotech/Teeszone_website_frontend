@@ -6,7 +6,7 @@ export const VisionMission: React.FC = () => {
 
   return (
     <section
-      className="relative w-full overflow-hidden bg-white py-12 sm:py-16 lg:py-20"
+      className="relative w-full overflow-hidden bg-white py-8 sm:py-12 lg:py-20 border-0"
       aria-label="TeesZone Vision and Mission"
     >
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -80,19 +80,18 @@ export const VisionMission: React.FC = () => {
         </div>
 
         {/* =====================================================================
-            2. MOBILE VIEW: CLEAN STACKED WITH THIN SEPARATOR LINE
-            - Increased font size without increasing boldness
-            - 3D Model Icons aligned near text content
-            - ZERO card backgrounds, ZERO card borders
+            2. MOBILE VIEW: Two-Column Clean Rows (No Horizontal Dividers)
+            - Our Vision: Icon Left, Text Right
+            - Our Mission: Text Left, Icon Right
             ===================================================================== */}
-        <div className="block lg:hidden space-y-8 sm:space-y-10">
+        <div className="block lg:hidden space-y-6 sm:space-y-8">
           
-          {/* MOBILE VISION */}
+          {/* MOBILE VISION: Image Left, Text Right */}
           <div className="flex items-center gap-4 sm:gap-6 text-left">
             <motion.div
               animate={{ y: shouldReduceMotion ? 0 : [-2, 2, -2] }}
               transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-              className="w-24 sm:w-28 shrink-0 pointer-events-none select-none"
+              className="w-20 min-[375px]:w-24 sm:w-28 shrink-0 pointer-events-none select-none"
             >
               <img
                 src="/assets/images/about/vision-binoculars.webp"
@@ -101,22 +100,30 @@ export const VisionMission: React.FC = () => {
                 loading="eager"
               />
             </motion.div>
-            <div className="space-y-1.5 flex-1">
+            <div className="space-y-1.5 flex-1 min-w-0">
               <h2 className="text-2xl sm:text-3xl font-heading font-black text-charcoal-900 leading-tight">
                 Our <span className="text-[#80011F]">Vision</span>
               </h2>
-              <p className="text-base sm:text-lg text-charcoal-600 font-normal leading-relaxed">
+              <p className="text-sm min-[375px]:text-base sm:text-lg text-charcoal-600 font-normal leading-relaxed">
                 Leading Apparel Manufacturing Partner for Quality &amp; Customization.
               </p>
             </div>
           </div>
 
-          {/* MOBILE MISSION */}
-          <div className="flex items-center gap-4 sm:gap-6 text-left">
+          {/* MOBILE MISSION: Text Left, Image Right */}
+          <div className="flex items-center justify-between gap-4 sm:gap-6 text-left">
+            <div className="space-y-1.5 flex-1 min-w-0 text-left">
+              <h2 className="text-2xl sm:text-3xl font-heading font-black text-charcoal-900 leading-tight">
+                Our <span className="text-[#80011F]">Mission</span>
+              </h2>
+              <p className="text-sm min-[375px]:text-base sm:text-lg text-charcoal-600 font-normal leading-relaxed">
+                Delivering premium, durable custom apparel that builds brand identity.
+              </p>
+            </div>
             <motion.div
               animate={{ y: shouldReduceMotion ? 0 : [2, -2, 2] }}
               transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-              className="w-24 sm:w-28 shrink-0 pointer-events-none select-none"
+              className="w-20 min-[375px]:w-24 sm:w-28 shrink-0 pointer-events-none select-none"
             >
               <img
                 src="/assets/images/about/mission-target.webp"
@@ -125,14 +132,6 @@ export const VisionMission: React.FC = () => {
                 loading="eager"
               />
             </motion.div>
-            <div className="space-y-1.5 flex-1">
-              <h2 className="text-2xl sm:text-3xl font-heading font-black text-charcoal-900 leading-tight">
-                Our <span className="text-[#80011F]">Mission</span>
-              </h2>
-              <p className="text-base sm:text-lg text-charcoal-600 font-normal leading-relaxed">
-                Delivering premium, durable custom apparel that builds brand identity.
-              </p>
-            </div>
           </div>
 
         </div>

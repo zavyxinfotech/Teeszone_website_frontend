@@ -54,33 +54,33 @@ export const AboutVideoSection: React.FC = () => {
 
       {/* =========================================================================
           MOBILE VIEW (Hidden on Desktop)
-          - Top wavy border added to cover top logo and match desktop wavy border
+          - Top wavy border cleanly flush with white section above (zero dark seam line)
           - Full width auto-height video so animation text is never cropped horizontally
           ========================================================================= */}
-      <div className="block md:hidden relative w-full -mt-[1px] overflow-hidden bg-[#6B0018]">
-        {/* Top Wavy Border covering top logo */}
-        <div className="absolute -top-[1px] left-0 w-full overflow-hidden leading-none z-20 pointer-events-none">
+      <div className="block md:hidden relative w-full overflow-hidden bg-white">
+        {/* Top Wavy Border covering top logo cleanly without exposing dark seam */}
+        <div className="relative w-full overflow-hidden leading-none z-20 pointer-events-none -mb-10 sm:-mb-12">
           <svg
             viewBox="0 0 1440 90"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            className="w-full h-10 xs:h-12 block text-white"
+            className="w-full h-11 sm:h-14 block text-white"
             preserveAspectRatio="none"
           >
             <path
-              d="M0,0 L1440,0 L1440,35 C1240,75 1020,10 780,45 C540,80 320,15 0,40 Z"
+              d="M0,-2 L1440,-2 L1440,35 C1240,75 1020,10 780,45 C540,80 320,15 0,40 Z"
               fill="currentColor"
             />
           </svg>
         </div>
 
-        {/* Mobile Video - Cropped slightly at top behind wavy border, full width visible */}
+        {/* Mobile Video - Full width, cleanly masked at top behind wavy border */}
         <video
           autoPlay
           loop
           muted
           playsInline
-          className="w-full h-auto -mt-6 xs:-mt-8 block"
+          className="w-full h-auto -mt-4 sm:-mt-5 block bg-[#6B0018]"
           src="/assets/videos/teeszone-text-animation-mobile.mp4"
         />
       </div>

@@ -306,8 +306,8 @@ export const TeamSection: React.FC = () => {
             }}
           />
 
-          {/* Top-Right Corner Soft Subtle Burgundy Wave Ribbon (Reduced darkness & height) */}
-          <div className="absolute top-0 right-0 w-44 sm:w-60 lg:w-72 h-20 sm:h-28 lg:h-36 opacity-25">
+          {/* Top-Right Corner Soft Subtle Burgundy Wave Ribbon (Desktop/Tablet ONLY - Hidden on Mobile) */}
+          <div className="hidden md:block absolute top-0 right-0 w-44 sm:w-60 lg:w-72 h-20 sm:h-28 lg:h-36 opacity-25">
             <svg viewBox="0 0 460 460" className="w-full h-full" fill="none">
               <defs>
                 <linearGradient id="waveTopRightGrad" x1="0%" y1="0%" x2="100%" y2="100%">

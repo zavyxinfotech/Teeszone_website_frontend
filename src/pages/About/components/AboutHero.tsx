@@ -13,15 +13,18 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
   const heroRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
 
-  // Carousel State (0 = Apparel Solutions / Polo, 1 = BNI Tycoon Erode, 2 = Crafting Custom Apparel / Partnerships)
+  // Carousel State (0 = Crafting Custom Apparel / Partnerships, 1 = BNI Tycoon Erode, 2 = Apparel Solutions / Polo)
   const [currentSlide, setCurrentSlide] = useState(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
       if (params.get('slide') === 'bni' || params.get('slide') === '1') {
         return 1;
       }
-      if (params.get('slide') === 'partnerships' || params.get('slide') === 'partnership' || params.get('slide') === '2') {
+      if (params.get('slide') === 'apparel' || params.get('slide') === '2') {
         return 2;
+      }
+      if (params.get('slide') === 'partnerships' || params.get('slide') === 'partnership' || params.get('slide') === '0') {
+        return 0;
       }
     }
     return 0;
@@ -182,7 +185,43 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
         <AnimatePresence initial={false} custom={direction} mode="wait">
           {currentSlide === 0 ? (
             /* ===================================================================
-               SLIDE 1: YOUR TRUSTED PARTNER IN BRANDED APPAREL SOLUTIONS
+               SLIDE 1: CRAFTING CUSTOM APPAREL WITH TRUST, QUALITY & PARTNERSHIPS
+               =================================================================== */
+            <motion.div
+              key="slide-partnership"
+              custom={direction}
+              variants={slideVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              className="w-full h-full flex flex-col justify-center"
+            >
+              <PartnershipSlide
+                onScrollToStory={handleScrollToStory}
+                onOpenQuote={onOpenQuote}
+              />
+            </motion.div>
+          ) : currentSlide === 1 ? (
+            /* ===================================================================
+               SLIDE 2: TEESZONE IS A PROUD MEMBER OF BNI TYCOON ERODE
+               =================================================================== */
+            <motion.div
+              key="slide-bni"
+              custom={direction}
+              variants={slideVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              className="w-full h-full flex flex-col justify-center"
+            >
+              <BNIMemberSlide
+                onScrollToStory={handleScrollToStory}
+                onOpenQuote={onOpenQuote}
+              />
+            </motion.div>
+          ) : (
+            /* ===================================================================
+               SLIDE 3: YOUR TRUSTED PARTNER IN BRANDED APPAREL SOLUTIONS
                =================================================================== */
             <motion.div
               key="slide-apparel"
@@ -193,21 +232,11 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
               exit="exit"
               className="w-full h-full flex flex-col justify-center"
             >
-              {/* DESKTOP T-SHIRT VISUAL */}
-              <div className="hidden lg:flex absolute right-4 xl:right-8 bottom-4 xl:bottom-8 z-10 w-[44vw] xl:w-[46vw] max-w-[660px] xl:max-w-[740px] justify-end items-end pointer-events-none">
-                <img
-                  src="/assets/images/about/about-hero-apparel-trio.webp"
-                  alt="TeesZone Branded Apparel Collection - Polo, Hoodie and Sports Tee"
-                  className="w-full h-auto max-h-[72svh] xl:max-h-[76svh] object-contain object-right-bottom drop-shadow-[0_22px_40px_rgba(70,0,20,0.22)]"
-                  loading="eager"
-                />
-              </div>
-
               {/* CONTENT CONTAINER */}
-              <div className="relative z-10 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-center pt-0 lg:pt-24 xl:pt-28 pb-0 lg:pb-16 h-full">
-                {/* 1. DESKTOP VIEW */}
-                <div className="hidden lg:grid lg:grid-cols-12 gap-8 items-center">
-                  <div className="lg:col-span-7 xl:col-span-7 space-y-4 xl:space-y-5 text-left">
+              <div className="relative z-10 w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-14 xl:px-16 flex-1 flex flex-col justify-center pt-0 lg:pt-24 xl:pt-28 pb-0 lg:pb-16 h-full">
+                {/* 1. DESKTOP VIEW: Connected 2-column grid with balanced spacing */}
+                <div className="hidden lg:grid lg:grid-cols-12 gap-6 xl:gap-8 items-center">
+                  <div className="lg:col-span-6 space-y-4 xl:space-y-5 text-left">
                     <motion.div
                       initial={{ opacity: 0, y: shouldReduceMotion ? 0 : -15 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -222,7 +251,7 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                       initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                      className="text-4xl sm:text-5xl lg:text-[56px] xl:text-[62px] font-heading font-bold text-charcoal-900 leading-[1.08] tracking-tight max-w-2xl"
+                      className="text-4xl sm:text-5xl lg:text-[48px] xl:text-[58px] font-heading font-bold text-charcoal-900 leading-[1.08] tracking-tight"
                     >
                       <span className="block text-charcoal-900">
                         Your Trusted Partner in
@@ -236,7 +265,7 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                       initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.75, delay: 0.25, ease: 'easeOut' }}
-                      className="text-lg sm:text-xl lg:text-[20px] text-charcoal-700 leading-relaxed font-normal max-w-xl"
+                      className="text-base sm:text-lg xl:text-[19px] text-charcoal-700 leading-relaxed font-normal max-w-lg"
                     >
                       Customised T-Shirts, Polo T-Shirts and<br />
                       Corporate Uniforms for Businesses.
@@ -247,7 +276,7 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                       initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.75, delay: 0.35, ease: 'easeOut' }}
-                      className="grid grid-cols-3 gap-4 sm:gap-6 pt-2 pb-1 max-w-md"
+                      className="grid grid-cols-3 gap-4 sm:gap-6 pt-1 pb-1 max-w-md"
                     >
                       {featureHighlights.map((feat) => {
                         const IconComp = feat.icon;
@@ -281,26 +310,31 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                       </a>
                     </motion.div>
                   </div>
-                  <div className="lg:col-span-5 xl:col-span-5" aria-hidden="true" />
+
+                  {/* DESKTOP T-SHIRT VISUAL: Connected right beside text */}
+                  <div className="lg:col-span-6 flex items-center justify-center pointer-events-none">
+                    <img
+                      src="/assets/images/about/about-hero-apparel-trio.webp"
+                      alt="TeesZone Branded Apparel Collection - Polo, Hoodie and Sports Tee"
+                      className="w-full max-w-[540px] xl:max-w-[600px] h-auto max-h-[64svh] xl:max-h-[68svh] object-contain object-center drop-shadow-[0_22px_40px_rgba(70,0,20,0.22)]"
+                      loading="eager"
+                    />
+                  </div>
                 </div>
 
-                {/* 2. MOBILE VIEW
-                    - Clear spacing below navbar (pt-[80px])
-                    - Reduced empty gaps between contents
-                    - Increased center image size with 4-side shaded effect
-                    ================================================================= */}
-                <div className="flex lg:hidden flex-col items-center justify-between text-center h-full w-full pt-[80px] xs:pt-[84px] pb-10 xs:pb-12 px-4 overflow-hidden relative">
+                {/* 2. MOBILE VIEW */}
+                <div className="flex lg:hidden flex-col items-center justify-center gap-3 min-[375px]:gap-4 text-center h-full w-full pt-20 pb-12 px-9 overflow-hidden relative">
 
                   {/* Top Block: Heading + Description */}
-                  <div className="flex flex-col items-center space-y-1 w-full shrink-0">
-                    <span className="text-xs sm:text-sm font-heading font-semibold uppercase tracking-wider text-burgundy-700 block mb-0.5">
+                  <div className="flex flex-col items-center space-y-1.5 w-full shrink-0">
+                    <span className="text-xs sm:text-sm font-heading font-semibold uppercase tracking-wider text-burgundy-700 block">
                       ABOUT TEESZONE
                     </span>
                     <motion.h1
                       initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.7, delay: 0.15 }}
-                      className="text-[24px] xs:text-[26px] sm:text-3xl font-heading font-bold text-charcoal-900 leading-[1.12] tracking-tight text-center max-w-[340px] xs:max-w-[370px] mx-auto"
+                      className="text-[22px] min-[375px]:text-[26px] sm:text-3xl font-heading font-bold text-charcoal-900 leading-[1.12] tracking-tight text-center max-w-[340px] sm:max-w-md mx-auto"
                     >
                       <span className="block text-charcoal-900">
                         Your Trusted Partner in
@@ -314,7 +348,7 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                       initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.65, delay: 0.22 }}
-                      className="text-xs xs:text-sm sm:text-base text-charcoal-700 font-normal leading-relaxed max-w-xs xs:max-w-sm text-center mx-auto"
+                      className="text-xs min-[375px]:text-sm sm:text-base text-charcoal-700 font-normal leading-relaxed max-w-xs sm:max-w-sm text-center mx-auto"
                     >
                       Customised T-Shirts, Polo T-Shirts and<br />
                       Corporate Uniforms for Businesses.
@@ -326,7 +360,7 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                     initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.75, delay: 0.28 }}
-                    className="w-full max-w-[400px] h-[32svh] xs:h-[35svh] max-h-[330px] min-h-[170px] xs:min-h-[200px] sm:min-h-[220px] my-1 shrink-0 flex items-center justify-center"
+                    className="w-full max-w-[360px] sm:max-w-[400px] h-[28svh] min-[375px]:h-[31svh] max-h-[290px] min-h-[160px] shrink-0 flex items-center justify-center"
                   >
                     <img
                       src="/assets/images/about/about-hero-apparel-trio.webp"
@@ -341,12 +375,12 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                     initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.65, delay: 0.34 }}
-                    className="my-0.5 shrink-0"
+                    className="shrink-0"
                   >
                     <a
                       href="#our-story"
                       onClick={handleScrollToStory}
-                      className="inline-flex items-center gap-2 px-5 py-2 xs:px-6 xs:py-2.5 rounded-full bg-burgundy-700 hover:bg-burgundy-800 text-white font-heading font-medium text-xs xs:text-sm shadow-soft transition-all active:scale-95 cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-2 min-[375px]:px-6 min-[375px]:py-2.5 rounded-full bg-burgundy-700 hover:bg-burgundy-800 text-white font-heading font-medium text-xs min-[375px]:text-sm shadow-soft transition-all active:scale-95 cursor-pointer"
                     >
                       <span>Know More About Us</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -358,7 +392,7 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                     initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.65, delay: 0.4 }}
-                    className="flex items-start justify-center gap-2 xs:gap-4 sm:gap-8 w-full max-w-[340px] xs:max-w-[360px] pt-1 pb-1 shrink-0"
+                    className="flex items-start justify-center gap-3 sm:gap-8 w-full max-w-[340px] sm:max-w-[360px] pt-1 shrink-0"
                   >
                     {featureHighlights.map((item) => {
                       const IconComponent = item.icon;
@@ -368,9 +402,9 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                           className="flex flex-col items-center justify-center text-center flex-1 max-w-[105px]"
                         >
                           <div className="text-burgundy-700">
-                            <IconComponent className="w-5 h-5 xs:w-[22px] xs:h-[22px] stroke-[1.8]" />
+                            <IconComponent className="w-5 h-5 min-[375px]:w-[22px] min-[375px]:h-[22px] stroke-[1.8]" />
                           </div>
-                          <span className="text-[10px] xs:text-[11px] font-heading font-medium text-charcoal-900 leading-tight mt-1 whitespace-pre-line text-center">
+                          <span className="text-[10px] min-[375px]:text-[11px] font-heading font-medium text-charcoal-900 leading-tight mt-1 whitespace-pre-line text-center">
                             {item.title}
                           </span>
                         </div>
@@ -380,42 +414,6 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
 
                 </div>
               </div>
-            </motion.div>
-          ) : currentSlide === 1 ? (
-            /* ===================================================================
-               SLIDE 2: TEESZONE IS A PROUD MEMBER OF BNI TYCOON ERODE
-               =================================================================== */
-            <motion.div
-              key="slide-bni"
-              custom={direction}
-              variants={slideVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              className="w-full h-full flex flex-col justify-center"
-            >
-              <BNIMemberSlide
-                onScrollToStory={handleScrollToStory}
-                onOpenQuote={onOpenQuote}
-              />
-            </motion.div>
-          ) : (
-            /* ===================================================================
-               SLIDE 3: CRAFTING CUSTOM APPAREL WITH TRUST, QUALITY & PARTNERSHIPS
-               =================================================================== */
-            <motion.div
-              key="slide-partnership"
-              custom={direction}
-              variants={slideVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              className="w-full h-full flex flex-col justify-center"
-            >
-              <PartnershipSlide
-                onScrollToStory={handleScrollToStory}
-                onOpenQuote={onOpenQuote}
-              />
             </motion.div>
           )}
         </AnimatePresence>
