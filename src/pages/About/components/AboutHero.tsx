@@ -233,10 +233,10 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
               className="w-full h-full flex flex-col justify-center"
             >
               {/* CONTENT CONTAINER */}
-              <div className="relative z-10 w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-14 xl:px-16 flex-1 flex flex-col justify-center pt-0 lg:pt-24 xl:pt-28 pb-0 lg:pb-16 h-full">
-                {/* 1. DESKTOP VIEW: Connected 2-column grid with balanced spacing */}
+              <div className="relative z-10 w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-14 xl:px-16 flex-1 flex flex-col justify-center pt-0 lg:pt-24 xl:pt-28 pb-0 lg:pb-16 h-full">
+                {/* 1. DESKTOP VIEW: Connected 2-column grid with prominent right-side image */}
                 <div className="hidden lg:grid lg:grid-cols-12 gap-6 xl:gap-8 items-center">
-                  <div className="lg:col-span-6 space-y-4 xl:space-y-5 text-left">
+                  <div className="lg:col-span-5 space-y-4 xl:space-y-5 text-left">
                     <motion.div
                       initial={{ opacity: 0, y: shouldReduceMotion ? 0 : -15 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -311,19 +311,19 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                     </motion.div>
                   </div>
 
-                  {/* DESKTOP T-SHIRT VISUAL: Connected right beside text */}
-                  <div className="lg:col-span-6 flex items-center justify-center pointer-events-none">
+                  {/* DESKTOP T-SHIRT VISUAL: Enlarged and balanced right beside text */}
+                  <div className="lg:col-span-7 flex items-center justify-center pointer-events-none">
                     <img
                       src="/assets/images/about/about-hero-apparel-trio.webp"
                       alt="TeesZone Branded Apparel Collection - Polo, Hoodie and Sports Tee"
-                      className="w-full max-w-[540px] xl:max-w-[600px] h-auto max-h-[64svh] xl:max-h-[68svh] object-contain object-center drop-shadow-[0_22px_40px_rgba(70,0,20,0.22)]"
+                      className="w-full max-w-[620px] xl:max-w-[700px] h-auto max-h-[68svh] xl:max-h-[74svh] object-contain object-center drop-shadow-[0_22px_40px_rgba(70,0,20,0.22)]"
                       loading="eager"
                     />
                   </div>
                 </div>
 
                 {/* 2. MOBILE VIEW */}
-                <div className="flex lg:hidden flex-col items-center justify-center gap-3 min-[375px]:gap-4 text-center h-full w-full pt-20 pb-12 px-9 overflow-hidden relative">
+                <div className="flex lg:hidden flex-col items-center justify-center gap-2.5 min-[375px]:gap-3.5 text-center h-full w-full pt-20 pb-12 px-8 min-[375px]:px-9 overflow-hidden relative">
 
                   {/* Top Block: Heading + Description */}
                   <div className="flex flex-col items-center space-y-1.5 w-full shrink-0">
@@ -355,12 +355,12 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                     </motion.p>
                   </div>
 
-                  {/* Hero Image: Transparent Apparel Trio */}
+                  {/* Hero Image: Enlarged Transparent Apparel Trio */}
                   <motion.div
                     initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.75, delay: 0.28 }}
-                    className="w-full max-w-[360px] sm:max-w-[400px] h-[28svh] min-[375px]:h-[31svh] max-h-[290px] min-h-[160px] shrink-0 flex items-center justify-center"
+                    className="w-full max-w-[380px] sm:max-w-[440px] h-[32svh] min-[375px]:h-[35svh] max-h-[340px] min-h-[190px] shrink-0 flex items-center justify-center"
                   >
                     <img
                       src="/assets/images/about/about-hero-apparel-trio.webp"

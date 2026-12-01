@@ -64,12 +64,12 @@ const AnimatedStat: React.FC<StatItemProps> = ({
 
       <div className="text-left select-none">
         {/* Main Value / Counter */}
-        <p className="text-2xl sm:text-4xl md:text-5xl lg:text-[52px] font-heading font-black text-charcoal-900 leading-none tracking-tight">
+        <p className="text-2xl sm:text-3xl md:text-4xl lg:text-[38px] xl:text-[42px] font-heading font-black text-charcoal-900 leading-none tracking-tight">
           {isTextOnly ? textVal : `${count}${suffix}`}
         </p>
 
         {/* Label Text */}
-        <p className="text-xs sm:text-base md:text-lg font-heading font-bold text-charcoal-700 tracking-wide mt-1 sm:mt-2 whitespace-nowrap">
+        <p className="text-xs sm:text-sm md:text-base lg:text-[17px] font-heading font-bold text-charcoal-700 tracking-wide mt-1 sm:mt-2 whitespace-nowrap">
           {label}
         </p>
       </div>

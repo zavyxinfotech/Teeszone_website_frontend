@@ -64,19 +64,19 @@ export const PartnershipSlide: React.FC<PartnershipSlideProps> = ({
       {/* =========================================================================
           MAIN CONTENT CONTAINER
           ========================================================================= */}
-      <div className="relative z-10 w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-14 xl:px-16 flex-1 flex flex-col justify-center pt-0 lg:pt-24 xl:pt-28 pb-0 lg:pb-16 h-full">
+      <div className="relative z-10 w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-14 xl:px-16 flex-1 flex flex-col justify-center pt-0 lg:pt-24 xl:pt-28 pb-0 lg:pb-16 h-full">
         
         {/* =====================================================================
-            1. DESKTOP VIEW: Connected 2-column layout without excessive gap
+            1. DESKTOP VIEW: Connected 2-column layout with enlarged hero image
             ===================================================================== */}
         <div className="hidden lg:grid lg:grid-cols-12 gap-6 xl:gap-8 items-center">
           
-          <div className="lg:col-span-6 space-y-4 xl:space-y-5 text-left">
+          <div className="lg:col-span-5 space-y-4 xl:space-y-5 text-left">
             <motion.h1
               initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-              className="text-4xl sm:text-5xl lg:text-[46px] xl:text-[54px] font-heading font-bold text-charcoal-900 leading-[1.08] tracking-tight"
+              className="text-4xl sm:text-5xl lg:text-[44px] xl:text-[52px] font-heading font-bold text-charcoal-900 leading-[1.08] tracking-tight"
             >
               <span className="text-charcoal-900">
                 Crafting Custom Apparel with{' '}
@@ -133,13 +133,13 @@ export const PartnershipSlide: React.FC<PartnershipSlideProps> = ({
             </motion.div>
           </div>
 
-          {/* DESKTOP RIGHT SIDE: Connected & Vertically Aligned Soft-Masked Event Photograph */}
-          <div className="lg:col-span-6 flex justify-center items-center pointer-events-none">
+          {/* DESKTOP RIGHT SIDE: Enlarged Connected Soft-Masked Event Photograph */}
+          <div className="lg:col-span-7 flex justify-center items-center pointer-events-none">
             <motion.div
               initial={{ opacity: 0, scale: 0.985 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.85, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-full h-[54svh] xl:h-[62svh] max-h-[560px] flex justify-center items-center overflow-hidden"
+              className="relative w-full max-w-[680px] xl:max-w-[760px] aspect-[16/10] max-h-[68svh] xl:max-h-[72svh] flex justify-center items-center overflow-hidden"
               style={{
                 maskImage: 'radial-gradient(ellipse 50% 49% at 50% 50%, black 52%, rgba(0,0,0,0.58) 78%, transparent 99%)',
                 WebkitMaskImage: 'radial-gradient(ellipse 50% 49% at 50% 50%, black 52%, rgba(0,0,0,0.58) 78%, transparent 99%)',
@@ -159,7 +159,7 @@ export const PartnershipSlide: React.FC<PartnershipSlideProps> = ({
         {/* =====================================================================
             2. MOBILE VIEW
             ===================================================================== */}
-        <div className="flex lg:hidden flex-col items-center justify-center gap-3 min-[375px]:gap-4 text-center h-full w-full pt-20 pb-12 px-9 overflow-hidden relative">
+        <div className="flex lg:hidden flex-col items-center justify-center gap-2.5 min-[375px]:gap-3.5 text-center h-full w-full pt-20 pb-12 px-8 min-[375px]:px-9 overflow-hidden relative">
           
           {/* 1. Heading (Badge Removed) */}
           <div className="flex flex-col items-center space-y-1.5 w-full shrink-0">
@@ -188,15 +188,15 @@ export const PartnershipSlide: React.FC<PartnershipSlideProps> = ({
             </motion.p>
           </div>
 
-          {/* 3. Hero Image: 4-Side Shaded Effect */}
+          {/* 3. Hero Image: Enlarged with 4-Side Shaded Effect */}
           <motion.div
             initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.28 }}
-            className="w-full max-w-[360px] sm:max-w-[390px] h-[23svh] min-[375px]:h-[26svh] max-h-[220px] min-h-[145px] overflow-hidden shrink-0 flex items-center justify-center"
+            className="w-full max-w-[380px] sm:max-w-[440px] h-[27svh] min-[375px]:h-[30svh] max-h-[260px] min-h-[175px] overflow-hidden shrink-0 flex items-center justify-center"
             style={{
-              maskImage: 'radial-gradient(ellipse 90% 86% at 50% 50%, black 50%, rgba(0,0,0,0.65) 74%, transparent 100%)',
-              WebkitMaskImage: 'radial-gradient(ellipse 90% 86% at 50% 50%, black 50%, rgba(0,0,0,0.65) 74%, transparent 100%)',
+              maskImage: 'radial-gradient(ellipse 50% 49% at 50% 50%, black 52%, rgba(0,0,0,0.58) 78%, transparent 99%)',
+              WebkitMaskImage: 'radial-gradient(ellipse 50% 49% at 50% 50%, black 52%, rgba(0,0,0,0.58) 78%, transparent 99%)',
             }}
           >
             <img

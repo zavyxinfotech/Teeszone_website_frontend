@@ -10,11 +10,11 @@ interface LocationItem {
   type: 'office' | 'branch' | 'factory';
   description: string;
   image: string;
-  coords: { x: number; y: number }; // Percentage relative to map container
-  labelOffset: { x: number; y: number };
+  coords: { x: number; y: number }; // Accurate geographical percentage on 1024x985 India 3D map
+  labelPosition: 'left' | 'top-right' | 'right' | 'bottom-right' | 'bottom-left';
 }
 
-// 5 Official Locations (Franchise replaced with Branch)
+// 5 Official Locations mapped to exact geographical coordinates on the 1024x985 India 3D map
 const LOCATIONS: LocationItem[] = [
   {
     id: 'erode',
@@ -25,8 +25,8 @@ const LOCATIONS: LocationItem[] = [
     description:
       'Our corporate headquarters at Erode Tex Valley, driving innovation, operations, and growth across all locations.',
     image: '/assets/images/locations/erode-tex-valley.webp',
-    coords: { x: 30.5, y: 67.5 },
-    labelOffset: { x: 18, y: -8 },
+    coords: { x: 34.0, y: 84.7 },
+    labelPosition: 'bottom-right',
   },
   {
     id: 'chennai',
@@ -37,8 +37,8 @@ const LOCATIONS: LocationItem[] = [
     description:
       'Serving metropolitan brands, IT parks, and corporate enterprises across Chennai with prompt turnaround and doorstep service.',
     image: '/assets/images/locations/chennai.webp',
-    coords: { x: 77.0, y: 19.5 },
-    labelOffset: { x: 18, y: -6 },
+    coords: { x: 41.8, y: 79.2 },
+    labelPosition: 'top-right',
   },
   {
     id: 'bengaluru',
@@ -49,8 +49,8 @@ const LOCATIONS: LocationItem[] = [
     description:
       'Delivering premium custom apparel, branded hoodies, and corporate uniforms to India’s leading tech hubs and startups.',
     image: '/assets/images/locations/bengaluru.webp',
-    coords: { x: 26.5, y: 23.5 },
-    labelOffset: { x: 18, y: -6 },
+    coords: { x: 33.2, y: 79.5 },
+    labelPosition: 'left',
   },
   {
     id: 'kanchipuram',
@@ -61,8 +61,8 @@ const LOCATIONS: LocationItem[] = [
     description:
       'Expanding our dedicated presence into Kanchipuram, offering bulk customized T-shirts and institutional apparel.',
     image: '/assets/images/locations/kanchipuram.webp',
-    coords: { x: 59.0, y: 44.0 },
-    labelOffset: { x: 18, y: -6 },
+    coords: { x: 39.8, y: 80.8 },
+    labelPosition: 'right',
   },
   {
     id: 'tiruppur',
@@ -73,10 +73,42 @@ const LOCATIONS: LocationItem[] = [
     description:
       'Our state-of-the-art manufacturing powerhouse in Tiruppur featuring precision knitting, bio-washing, and high-capacity screen printing.',
     image: '/assets/images/locations/tiruppur.webp',
-    coords: { x: 57.0, y: 79.5 },
-    labelOffset: { x: 18, y: -6 },
+    coords: { x: 32.5, y: 85.9 },
+    labelPosition: 'bottom-left',
   },
 ];
+
+const getDesktopLabelPosClass = (pos: LocationItem['labelPosition']) => {
+  switch (pos) {
+    case 'left':
+      return 'right-full bottom-[45%] pr-2.5';
+    case 'bottom-left':
+      return 'right-full top-[55%] pr-2.5';
+    case 'top-right':
+      return 'left-full bottom-[120%] pl-2';
+    case 'bottom-right':
+      return 'left-full top-[110%] pl-3.5';
+    case 'right':
+    default:
+      return 'left-full top-[45%] -translate-y-1/2 pl-3';
+  }
+};
+
+const getMobileLabelPosClass = (pos: LocationItem['labelPosition']) => {
+  switch (pos) {
+    case 'left':
+      return 'right-full bottom-[40%] pr-1.5';
+    case 'bottom-left':
+      return 'right-full top-[45%] pr-1.5';
+    case 'top-right':
+      return 'left-full bottom-[115%] pl-1.5';
+    case 'bottom-right':
+      return 'left-full top-[100%] pl-2';
+    case 'right':
+    default:
+      return 'left-full top-[45%] -translate-y-1/2 pl-2';
+  }
+};
 
 export const ExpansionJourney: React.FC = () => {
   const [selectedId, setSelectedId] = useState<string>('erode');
@@ -129,7 +161,7 @@ export const ExpansionJourney: React.FC = () => {
   return (
     <section
       id="locations"
-      className="relative w-full overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FAF6F4] to-[#FFFDF9] py-8 sm:py-10 lg:py-12 select-none"
+      className="relative w-full overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FAF6F4] to-[#FFFDF9] py-10 sm:py-12 lg:pt-20 lg:pb-12 select-none"
       aria-label="TeesZone Locations and Network Across India"
     >
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -195,9 +227,9 @@ export const ExpansionJourney: React.FC = () => {
               </div>
             </div>
 
-            {/* Right Column: Prominent 3D India Map Model with 5 Pins & Labels */}
+            {/* Right Column: Prominent 3D India Map Model (1024x985) with Accurate Pins & Fan-out Labels */}
             <div className="col-span-7 relative">
-              <div className="relative w-full max-w-[620px] mx-auto aspect-[1024/540]">
+              <div className="relative w-full max-w-[400px] xl:max-w-[440px] mx-auto aspect-[1024/985]">
                 
                 {/* 3D Map Base Model */}
                 <motion.img
@@ -217,36 +249,36 @@ export const ExpansionJourney: React.FC = () => {
                   preserveAspectRatio="none"
                 >
                   <path
-                    d="M 27 25 Q 26 48 30.5 67.5"
+                    d="M 33.2 79.5 Q 33.4 82.0 34.0 84.7"
                     fill="none"
                     stroke="#80011F"
-                    strokeWidth="0.45"
-                    strokeDasharray="1.2 1.2"
-                    strokeOpacity="0.45"
+                    strokeWidth="0.35"
+                    strokeDasharray="0.9 0.9"
+                    strokeOpacity="0.55"
                   />
                   <path
-                    d="M 30.5 67.5 Q 43 76 57 79.5"
+                    d="M 34.0 84.7 Q 33.2 85.4 32.5 85.9"
                     fill="none"
                     stroke="#80011F"
-                    strokeWidth="0.45"
-                    strokeDasharray="1.2 1.2"
-                    strokeOpacity="0.45"
+                    strokeWidth="0.35"
+                    strokeDasharray="0.9 0.9"
+                    strokeOpacity="0.55"
                   />
                   <path
-                    d="M 30.5 67.5 Q 44 54 59 44"
+                    d="M 34.0 84.7 Q 37.2 82.6 39.8 80.8"
                     fill="none"
                     stroke="#80011F"
-                    strokeWidth="0.45"
-                    strokeDasharray="1.2 1.2"
-                    strokeOpacity="0.45"
+                    strokeWidth="0.35"
+                    strokeDasharray="0.9 0.9"
+                    strokeOpacity="0.55"
                   />
                   <path
-                    d="M 59 44 Q 68 31 77 19.5"
+                    d="M 39.8 80.8 Q 40.9 80.0 41.8 79.2"
                     fill="none"
                     stroke="#80011F"
-                    strokeWidth="0.45"
-                    strokeDasharray="1.2 1.2"
-                    strokeOpacity="0.45"
+                    strokeWidth="0.35"
+                    strokeDasharray="0.9 0.9"
+                    strokeOpacity="0.55"
                   />
                 </svg>
 
@@ -274,15 +306,15 @@ export const ExpansionJourney: React.FC = () => {
                       <div className="absolute left-1/2 top-[92.8%] -translate-x-1/2 -translate-y-1/2 pointer-events-none select-none">
                         <img loading="lazy" decoding="async" src="/assets/images/locations/pin-beacon-ring.webp"
                           alt=""
-                          className={`w-10 h-4 object-contain -translate-y-1/2 transition-opacity duration-300 ${
+                          className={`w-6 h-2.5 object-contain -translate-y-1/2 transition-opacity duration-300 ${
                             isSelected ? 'opacity-100 scale-110' : 'opacity-70'
                           }`}
                         />
 
                         {isSelected && (
                           <>
-                            <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-3.5 rounded-full bg-amber-400/35 border border-amber-400/90 animate-ping" />
-                            <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-6 rounded-full bg-[#80011F]/20 border border-[#80011F]/70 animate-pulse" />
+                            <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-2.5 rounded-full bg-amber-400/35 border border-amber-400/90 animate-ping" />
+                            <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-4 rounded-full bg-[#80011F]/20 border border-[#80011F]/70 animate-pulse" />
                           </>
                         )}
                       </div>
@@ -292,20 +324,20 @@ export const ExpansionJourney: React.FC = () => {
                         <div
                           className={`pin-rotator transition-transform duration-300 ${
                             isSelected
-                              ? 'scale-115 drop-shadow-[0_8px_16px_rgba(128,1,31,0.45)]'
-                              : 'scale-95 group-hover:scale-105 drop-shadow-[0_4px_8px_rgba(128,1,31,0.25)]'
+                              ? 'scale-115 drop-shadow-[0_6px_12px_rgba(128,1,31,0.45)]'
+                              : 'scale-95 group-hover:scale-105 drop-shadow-[0_3px_6px_rgba(128,1,31,0.25)]'
                           }`}
                         >
                           <img loading="lazy" decoding="async" src="/assets/images/locations/pin-3d-front.webp"
                             alt={`${loc.name} pin`}
-                            className="w-7 xl:w-8 h-auto object-contain pointer-events-none select-none"
+                            className="w-4 xl:w-[18px] h-auto object-contain pointer-events-none select-none"
                           />
                         </div>
                       </div>
 
-                      {/* Location Name & Category Pill Label (pl-2 keeps seamless hit region with no dead-zone gap) */}
+                      {/* Location Name & Category Pill Label (Fanned cleanly with no overlap) */}
                       <div
-                        className={`absolute left-full top-[25%] -translate-y-1/2 pl-2 transition-transform duration-200 whitespace-nowrap pointer-events-auto ${
+                        className={`absolute ${getDesktopLabelPosClass(loc.labelPosition)} transition-transform duration-200 whitespace-nowrap pointer-events-auto ${
                           isSelected ? 'z-30 scale-105' : 'z-20 opacity-95'
                         }`}
                       >
@@ -504,8 +536,8 @@ export const ExpansionJourney: React.FC = () => {
             </p>
           </div>
 
-          {/* Mobile 3D Map Container: Compact height */}
-          <div className="relative w-full max-w-[390px] mx-auto aspect-[1024/520] my-1">
+          {/* Mobile 3D Map Container: Matches exact 1024x985 proportions */}
+          <div className="relative w-full max-w-[340px] sm:max-w-[410px] mx-auto aspect-[1024/985] my-1">
             
             {/* 3D Map Base */}
             <img loading="lazy" decoding="async" src="/assets/images/locations/map-3d-model.webp"
@@ -520,36 +552,36 @@ export const ExpansionJourney: React.FC = () => {
               preserveAspectRatio="none"
             >
               <path
-                d="M 27 25 Q 26 48 30.5 67.5"
+                d="M 33.2 79.5 Q 33.4 82.0 34.0 84.7"
                 fill="none"
                 stroke="#80011F"
-                strokeWidth="0.6"
-                strokeDasharray="1.2 1.2"
-                strokeOpacity="0.45"
+                strokeWidth="0.45"
+                strokeDasharray="1.0 1.0"
+                strokeOpacity="0.55"
               />
               <path
-                d="M 30.5 67.5 Q 43 76 57 79.5"
+                d="M 34.0 84.7 Q 33.2 85.4 32.5 85.9"
                 fill="none"
                 stroke="#80011F"
-                strokeWidth="0.6"
-                strokeDasharray="1.2 1.2"
-                strokeOpacity="0.45"
+                strokeWidth="0.45"
+                strokeDasharray="1.0 1.0"
+                strokeOpacity="0.55"
               />
               <path
-                d="M 30.5 67.5 Q 44 54 59 44"
+                d="M 34.0 84.7 Q 37.2 82.6 39.8 80.8"
                 fill="none"
                 stroke="#80011F"
-                strokeWidth="0.6"
-                strokeDasharray="1.2 1.2"
-                strokeOpacity="0.45"
+                strokeWidth="0.45"
+                strokeDasharray="1.0 1.0"
+                strokeOpacity="0.55"
               />
               <path
-                d="M 59 44 Q 68 31 77 19.5"
+                d="M 39.8 80.8 Q 40.9 80.0 41.8 79.2"
                 fill="none"
                 stroke="#80011F"
-                strokeWidth="0.6"
-                strokeDasharray="1.2 1.2"
-                strokeOpacity="0.45"
+                strokeWidth="0.45"
+                strokeDasharray="1.0 1.0"
+                strokeOpacity="0.55"
               />
             </svg>
 
@@ -561,7 +593,7 @@ export const ExpansionJourney: React.FC = () => {
               return (
                 <div
                   key={loc.id}
-                  className="absolute z-20 cursor-pointer"
+                  className={`absolute cursor-pointer ${isSelected ? 'z-30' : 'z-20'}`}
                   style={{
                     left: `${loc.coords.x}%`,
                     top: `${loc.coords.y}%`,
@@ -573,38 +605,38 @@ export const ExpansionJourney: React.FC = () => {
                   <div className="absolute left-1/2 top-[92.8%] -translate-x-1/2 -translate-y-1/2 pointer-events-none select-none">
                     <img loading="lazy" decoding="async" src="/assets/images/locations/pin-beacon-ring.webp"
                       alt=""
-                      className={`w-7 h-3.5 object-contain -translate-y-1/2 ${
-                        isSelected ? 'opacity-100 scale-125' : 'opacity-70'
+                      className={`w-5 h-2 object-contain -translate-y-1/2 ${
+                        isSelected ? 'opacity-100 scale-115' : 'opacity-70'
                       }`}
                     />
                     {isSelected && (
                       <>
-                        <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-7 h-3.5 rounded-full bg-amber-400/40 border border-amber-400 animate-ping" />
-                        <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-5 rounded-full bg-[#80011F]/20 border border-[#80011F]/60 animate-pulse" />
+                        <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-2 rounded-full bg-amber-400/40 border border-amber-400 animate-ping" />
+                        <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-7 h-3.5 rounded-full bg-[#80011F]/20 border border-[#80011F]/60 animate-pulse" />
                       </>
                     )}
                   </div>
 
                   {/* Rotating 3D Pin */}
-                  <div className="relative">
+                  <div className="relative pointer-events-none">
                     <div
-                      className={`pin-rotator transition-all duration-300 ${
+                      className={`pin-rotator transition-transform duration-300 ${
                         isSelected
-                          ? 'scale-115 drop-shadow-[0_6px_12px_rgba(128,1,31,0.4)]'
-                          : 'scale-90 drop-shadow-[0_3px_6px_rgba(128,1,31,0.2)]'
+                          ? 'scale-115 drop-shadow-[0_4px_8px_rgba(128,1,31,0.4)]'
+                          : 'scale-95 drop-shadow-[0_2px_4px_rgba(128,1,31,0.2)]'
                       }`}
                     >
                       <img loading="lazy" decoding="async" src="/assets/images/locations/pin-3d-front.webp"
                         alt={`${loc.name} pin`}
-                        className="w-5 sm:w-6 h-auto object-contain pointer-events-none select-none"
+                        className="w-3.5 sm:w-4 h-auto object-contain pointer-events-none select-none"
                       />
                     </div>
                   </div>
 
-                  {/* Mobile Compact Label */}
+                  {/* Mobile Compact Label (Fanned cleanly with no overlap) */}
                   <div
-                    className={`absolute left-full top-[25%] -translate-y-1/2 ml-1 whitespace-nowrap transition-all duration-300 ${
-                      isSelected ? 'z-30 scale-105' : 'z-20 opacity-90'
+                    className={`absolute ${getMobileLabelPosClass(loc.labelPosition)} whitespace-nowrap transition-transform duration-300 ${
+                      isSelected ? 'z-30 scale-105' : 'z-20 opacity-95'
                     }`}
                   >
                     {isSelected || isErode ? (
@@ -714,8 +746,8 @@ export const ExpansionJourney: React.FC = () => {
             </button>
           </div>
 
-          {/* Mobile Responsive Quick-Select Pill Dock: All 5 locations (incl. Kanchipuram) visible & accessible */}
-          <div className="flex flex-wrap items-center justify-center gap-1.5 min-[375px]:gap-2 pb-1 px-1">
+          {/* Tablet-Only Quick-Select Pill Dock (Hidden on Mobile < 768px as requested) */}
+          <div className="hidden md:flex flex-wrap items-center justify-center gap-2 pb-1 px-1">
             {LOCATIONS.map((loc) => {
               const isActive = activeId === loc.id;
               return (
