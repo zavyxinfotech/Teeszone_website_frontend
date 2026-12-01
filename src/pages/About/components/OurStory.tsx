@@ -87,18 +87,6 @@ const MILESTONES: Milestone[] = [
     cardImage: '/assets/images/about/milestones/m6_kanchipuram-card.webp',
     mobilePosition: '84% 12%',
   },
-  {
-    id: 'kochi',
-    indexStr: '07',
-    yearOrDate: 'Upcoming',
-    location: 'Kochi (Cochin)',
-    title: 'Kochi (Cochin)',
-    description:
-      'Our expansion journey continues. We are preparing to establish our presence in Kochi, extending our reach into Kerala and creating new opportunities to serve businesses across the region.',
-    bgImage: '/assets/images/about/milestones/m7_kochi-bg.webp',
-    cardImage: '/assets/images/about/milestones/m7_kochi-card.webp',
-    mobilePosition: '82% 22%',
-  },
 ];
 
 export const OurStory: React.FC = () => {
@@ -186,8 +174,8 @@ export const OurStory: React.FC = () => {
       {/* =========================================================================
           SCROLL-PINNED CINEMATIC MILESTONE SECTION (Mobile & Desktop)
           - Runway height (280vh-320vh) matching TeamSection: Zero excessive blank space
-          - Sticky top-0 stage: Each scroll advances through cards 1 -> 7
-          - Only moves to next section after card 7 completes
+          - Sticky top-0 stage: Each scroll advances through cards 1 -> 6
+          - Only moves to next section after card 6 completes
           ========================================================================= */}
       <section
         ref={sectionRef}
