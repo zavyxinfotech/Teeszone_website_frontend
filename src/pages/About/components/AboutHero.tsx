@@ -65,9 +65,11 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
 
   const handleScrollToStory = (e: React.MouseEvent) => {
     e.preventDefault();
-    const storySection = document.getElementById('our-story');
-    if (storySection) {
-      storySection.scrollIntoView({ behavior: 'smooth' });
+    const targetSection =
+      document.getElementById('our-story') ||
+      document.querySelector('section[aria-label="TeesZone Vision and Mission"]');
+    if (targetSection) {
+      targetSection.scrollIntoView({ behavior: 'smooth' });
     } else if (onOpenQuote) {
       onOpenQuote();
     }
