@@ -225,7 +225,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
                   onClick={handleQuoteClick}
                   className="group inline-flex items-center justify-center gap-2.5 px-8 py-3.5 sm:py-4 rounded-full bg-burgundy-700 hover:bg-burgundy-800 text-white font-heading font-semibold text-sm sm:text-base shadow-soft hover:shadow-soft-lg transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
                 >
-                  <span>Get a Bulk Price Quote</span>
+                  <span>{slug === 'corporate' ? 'Get a Bulk Uniform Quote' : 'Get a Bulk Price Quote'}</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </button>
 
@@ -233,7 +233,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
                   to="/contact?mode=inquiry"
                   className="inline-flex items-center justify-center px-7 py-3.5 sm:py-4 rounded-full bg-white/90 hover:bg-white text-burgundy-700 border border-burgundy-700/50 hover:border-burgundy-700 font-heading font-semibold text-sm sm:text-base shadow-2xs hover:shadow-soft transition-all duration-300 cursor-pointer"
                 >
-                  Schedule Fabric Swatch
+                  {slug === 'corporate' ? 'Enquire About Customization' : 'Schedule Fabric Swatch'}
                 </Link>
               </div>
             </div>
@@ -295,7 +295,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
                   onClick={handleQuoteClick}
                   className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-burgundy-700 hover:bg-burgundy-800 text-white font-heading font-semibold text-sm shadow-soft transition-all cursor-pointer"
                 >
-                  <span>Get a Bulk Price Quote</span>
+                  <span>{slug === 'corporate' ? 'Get a Bulk Uniform Quote' : 'Get a Bulk Price Quote'}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
@@ -303,7 +303,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
                   to="/contact?mode=inquiry"
                   className="w-full inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-white text-burgundy-700 border border-burgundy-700/50 font-heading font-semibold text-sm shadow-2xs transition-all cursor-pointer text-center"
                 >
-                  Schedule Fabric Swatch
+                  {slug === 'corporate' ? 'Enquire About Customization' : 'Schedule Fabric Swatch'}
                 </Link>
               </div>
             </div>
@@ -349,14 +349,17 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
             <div className="lg:col-span-7 space-y-6">
               <div>
                 <span className="text-xs font-heading font-bold uppercase tracking-wider text-burgundy-700 bg-burgundy-50 px-3.5 py-1 rounded-full inline-block">
-                  Customization
+                  {slug === 'corporate' ? 'CORPORATE APPAREL CUSTOMIZATION' : 'Customization'}
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-heading font-bold text-charcoal-900 mt-2">
-                  Branding &amp; Embellishment Options
+                  {slug === 'corporate'
+                    ? 'Custom Logo Printing & Embroidery'
+                    : 'Branding & Embellishment Options'}
                 </h2>
                 <p className="text-sm sm:text-base text-charcoal-600 mt-1">
-                  Every garment is customized to exact brand standards using automated printing and
-                  embroidery machinery.
+                  {slug === 'corporate'
+                    ? "Personalize corporate uniforms with branding options designed to complement your organization's identity."
+                    : 'Every garment is customized to exact brand standards using automated printing and embroidery machinery.'}
                 </p>
               </div>
 
@@ -370,9 +373,9 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
                       <Sparkles className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="font-heading font-bold text-base text-charcoal-900">
+                      <h3 className="font-heading font-bold text-base text-charcoal-900">
                         {tech.name}
-                      </h4>
+                      </h3>
                       <p className="text-xs sm:text-sm text-charcoal-600 mt-1 leading-relaxed">
                         {tech.description}
                       </p>
@@ -385,7 +388,9 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
             {/* Right: Technical Specs Card */}
             <div className="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-7 border border-burgundy-100 shadow-soft">
               <h3 className="font-heading font-bold text-xl text-charcoal-900 mb-4 pb-3 border-b border-burgundy-100">
-                Manufacturing Specifications
+                {slug === 'corporate'
+                  ? 'Corporate Uniform Specifications'
+                  : 'Manufacturing Specifications'}
               </h3>
               <div className="space-y-4">
                 {category.specs.map((spec, idx) => (
@@ -407,7 +412,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
                   onClick={handleQuoteClick}
                   className="w-full justify-center rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-white font-medium py-3 text-sm"
                 >
-                  Start Custom Order
+                  {slug === 'corporate' ? 'Enquire About Custom Uniforms' : 'Start Custom Order'}
                 </Button>
               </div>
             </div>
@@ -433,10 +438,12 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
             <div className="lg:col-span-7 space-y-6">
               <div>
                 <span className="text-xs font-heading font-bold uppercase tracking-wider text-burgundy-700 bg-burgundy-50 px-3.5 py-1 rounded-full inline-block">
-                  Got Questions?
+                  {slug === 'corporate' ? 'CORPORATE UNIFORM FAQs' : 'Got Questions?'}
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-heading font-bold text-charcoal-900 mt-2">
-                  Frequently Asked Questions About {category.title}
+                  {slug === 'corporate'
+                    ? 'Frequently Asked Questions About Custom Corporate Uniforms'
+                    : `Frequently Asked Questions About ${category.title}`}
                 </h2>
               </div>
 

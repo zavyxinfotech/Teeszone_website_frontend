@@ -11,6 +11,13 @@ const HOMEPAGE_CARD_TITLES: Record<ProductCategory, string> = {
   corporate: 'Corporate Uniforms & Branded Polo T-Shirts',
 };
 
+const HOMEPAGE_CARD_IMAGES: Partial<Record<ProductCategory, string>> = {
+  corporate: '/assets/images/home/collection-corporate.webp',
+  blank: '/assets/images/home/collection-blank.webp',
+  'promotional-events': '/assets/images/home/collection-promotional.webp',
+  'sports-academics': '/assets/images/home/collection-sports.webp',
+};
+
 export const ProductCategories: React.FC = () => {
   // Quadruple array to provide a seamless, rich infinite loop across all desktop screens
   const marqueeItems = [...productsData, ...productsData, ...productsData, ...productsData];
@@ -102,7 +109,7 @@ export const ProductCategories: React.FC = () => {
               >
                 <div className="relative aspect-square h-[160px] sm:h-[180px] md:h-[200px] lg:h-[210px] w-full flex items-center justify-center mb-3 overflow-hidden rounded-2xl bg-warm-50/60 p-3 border border-burgundy-50/50 group-hover:border-burgundy-200 transition-colors">
                   <img
-                    src={item.image}
+                    src={HOMEPAGE_CARD_IMAGES[item.category] ?? item.image}
                     alt={HOMEPAGE_CARD_TITLES[item.category] ?? item.name}
                     className="w-full h-full object-contain group-hover:scale-106 transition-transform duration-500 pointer-events-none"
                     loading="lazy"

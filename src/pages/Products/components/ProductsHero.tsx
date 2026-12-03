@@ -182,20 +182,21 @@ export const ProductsHero: React.FC<ProductsHeroProps> = ({ onExploreClick }) =>
             {/* Eyebrow Tag matching Home Page */}
             <div>
               <span className="text-sm sm:text-base font-heading font-semibold uppercase tracking-wider text-burgundy-700 block">
-                OUR APPAREL COLLECTION
+                CUSTOM APPAREL COLLECTION
               </span>
             </div>
 
             {/* Main Headline matching Home Page */}
             <h1 className="text-4xl sm:text-5xl lg:text-[56px] xl:text-[62px] font-heading font-bold text-charcoal-900 leading-[1.08] tracking-tight">
-              Apparel Crafted <br />
-              <span className="text-burgundy-700">for Every Purpose</span>
+              Custom Apparel Manufacturing <br />
+              <span className="text-burgundy-700">for Every Business</span>
             </h1>
 
             {/* Subtitle Description matching Home Page */}
             <p className="text-lg sm:text-xl lg:text-[20px] text-charcoal-700 leading-relaxed max-w-xl font-normal">
-              Custom-made apparel for businesses, institutions, events, and teams. Premium
-              quality, scalable production, and complete customization.
+              Explore custom T-shirts, corporate uniforms, hoodies and branded apparel for
+              businesses, institutions, events and teams. Personalize your apparel with
+              professional printing and embroidery.
             </p>
 
             {/* CTA Button matching Home Page */}
@@ -204,7 +205,7 @@ export const ProductsHero: React.FC<ProductsHeroProps> = ({ onExploreClick }) =>
                 onClick={scrollToProducts}
                 className="group inline-flex items-center justify-center gap-3 px-8 py-3.5 sm:py-4 rounded-full bg-burgundy-700 hover:bg-burgundy-800 text-white font-heading font-medium text-base sm:text-lg shadow-soft hover:shadow-soft-lg transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
               >
-                <span>Explore Products</span>
+                <span>Explore Our Apparel</span>
                 <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
               </button>
             </div>

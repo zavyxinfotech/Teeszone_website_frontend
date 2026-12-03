@@ -5,23 +5,23 @@ import { Sparkles, Layers, Palette, Truck } from 'lucide-react';
 const ADVANTAGES = [
   {
     icon: Sparkles,
-    title: 'Premium Fabric Quality',
-    description: 'High-quality fabrics and refined finishing.',
+    title: 'Quality Apparel & Fabric',
+    description: 'Comfortable fabrics with carefully finished garments.',
   },
   {
     icon: Layers,
-    title: 'Bulk Production Ready',
-    description: 'Scalable production for large orders.',
+    title: 'Bulk Apparel Production',
+    description: 'Custom apparel solutions for bulk business requirements.',
   },
   {
     icon: Palette,
-    title: 'Complete Customization',
-    description: 'Printing, embroidery and branding solutions.',
+    title: 'Custom Branding Solutions',
+    description: 'Logo printing, embroidery and personalized apparel.',
   },
   {
     icon: Truck,
-    title: 'Pan India Delivery',
-    description: 'Reliable delivery across India.',
+    title: 'Pan India Apparel Supply',
+    description: 'Apparel sourcing and delivery support across India.',
   },
 ];
 
@@ -47,9 +47,9 @@ export const ProductAdvantages: React.FC = () => {
                     <Icon className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2]" />
                   </div>
                   <div>
-                    <h3 className="text-sm sm:text-base font-heading font-bold text-charcoal-900 group-hover:text-burgundy-700 transition-colors leading-tight">
+                    <h2 className="text-sm sm:text-base font-heading font-bold text-charcoal-900 group-hover:text-burgundy-700 transition-colors leading-tight">
                       {item.title}
-                    </h3>
+                    </h2>
                     <p className="text-xs sm:text-[13px] text-charcoal-600 font-normal leading-relaxed pt-0.5">
                       {item.description}
                     </p>

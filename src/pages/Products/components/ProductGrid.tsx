@@ -6,40 +6,40 @@ import { ProductCategoryCard, CategoryCardData } from './ProductCategoryCard';
 const CATEGORIES: CategoryCardData[] = [
   {
     id: 'corporate',
-    title: 'Corporate Wear',
-    description: 'Polos, T-Shirts & Office Apparel',
+    title: 'Corporate Uniforms',
+    description: 'Custom polo T-shirts, office wear and branded uniforms.',
     image: '/assets/images/products/model-corporate.webp',
     icon: Shirt,
     link: '/category/corporate',
   },
   {
     id: 'blank',
-    title: 'Blank Apparel',
-    description: 'T-Shirts, Polos, Hoodies & More',
+    title: 'Custom T-Shirts & Blank Apparel',
+    description: 'Bulk T-shirts, polos, hoodies and customizable clothing.',
     image: '/assets/images/products/model-blank.webp',
     icon: Layers,
     link: '/category/blank',
   },
   {
     id: 'school',
-    title: 'School & Institutional',
-    description: 'Uniforms, T-Shirts & House Kits',
+    title: 'School & Institutional Uniforms',
+    description: 'Uniforms, school T-shirts and institutional apparel.',
     image: '/assets/images/products/model-school.webp',
     icon: GraduationCap,
     link: '/category/school',
   },
   {
     id: 'promotional',
-    title: 'Promotional & Events',
-    description: 'Event Tees, Merchandise & Campaign Apparel',
+    title: 'Promotional & Event Apparel',
+    description: 'Custom event T-shirts, promotional clothing and branded merchandise.',
     image: '/assets/images/products/model-promotional.webp',
     icon: Calendar,
     link: '/category/promotional',
   },
   {
     id: 'sports',
-    title: 'Sports for Academics',
-    description: 'Jerseys, Sports Tees & Team Kits',
+    title: 'Sportswear & Team Apparel',
+    description: 'Custom sports jerseys, team T-shirts and athletic apparel.',
     image: '/assets/images/products/model-sports.webp',
     icon: Trophy,
     link: '/category/sports',
@@ -83,20 +83,20 @@ export const ProductGrid: React.FC<ProductGridProps> = ({ onRequestQuote }) => {
           <div className="flex items-center justify-center gap-3">
             <span className="w-8 h-[1.5px] bg-burgundy-700/35 rounded-full" />
             <span className="text-xs sm:text-sm font-heading font-extrabold uppercase tracking-widest text-burgundy-700 block">
-              OUR PRODUCTS
+              OUR APPAREL COLLECTION
             </span>
             <span className="w-8 h-[1.5px] bg-burgundy-700/35 rounded-full" />
           </div>
 
           {/* Main Headline matching Home Page */}
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[48px] font-heading font-black tracking-tight text-charcoal-900 leading-[1.12]">
-            Explore Our <span className="text-burgundy-700">Product Range</span>
+            Explore Custom Apparel <span className="text-burgundy-700">for Every Need</span>
           </h2>
 
           {/* Subtitle Description matching Home Page */}
           <p className="text-base sm:text-lg text-charcoal-600 leading-relaxed max-w-xl mx-auto font-normal">
-            A versatile collection of custom apparel, designed for corporates, schools, events,
-            and sports.
+            Discover branded apparel and custom clothing for corporate teams, institutions,
+            promotional campaigns and sports.
           </p>
         </motion.div>
 

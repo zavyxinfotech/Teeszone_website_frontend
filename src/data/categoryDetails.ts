@@ -25,18 +25,18 @@ export const categoryDetails: Record<ProductCategory, CategoryDetail> = {
   corporate: {
     slug: 'corporate',
     title: 'Corporate Uniforms & Executive Polos',
-    badge: 'Enterprise & Workplace Apparel',
-    h1: 'Custom Corporate Uniforms & Executive Polo Shirts',
+    badge: 'CORPORATE & WORKPLACE APPAREL',
+    h1: 'Custom Corporate Uniforms & Branded Polo T-Shirts',
     tagline: 'Refined pique knit with tailored collars for elite workplace branding & professional teams',
     metaDescription:
-      'Direct Tiruppur manufacturer for corporate uniforms, executive polo t-shirts, and company workwear. High thread-count combed cotton, custom embroidery, and pan-India bulk delivery.',
+      'Custom corporate polo T-shirts with fabric, colour and branding options for businesses. Share your quantity and specifications for a quotation.',
     heroImage: '/assets/products/polo-cream.webp',
     gsmRange: '220 - 260 GSM',
     moq: '50 Pieces per colorway',
     samplingTime: '24 - 48 Hours',
     productionTime: '5 - 7 Business Days',
     overview:
-      'TeesZone crafts premium corporate uniforms and collared polo t-shirts engineered specifically for modern enterprises, corporate offices, sales executives, and hospitality staff. Manufactured in Tiruppur with color-fast mercerized and combed pique cotton, our garments maintain crisp collars and pristine color through hundreds of washes.',
+      'TeesZone provides custom corporate uniforms, branded polo T-shirts and employee apparel for businesses, offices, hospitality teams and organizations. Choose suitable fabrics, colors and logo customization to create a consistent professional identity.',
     fabrics: [
       {
         name: '100% Combed Cotton Pique',
@@ -53,16 +53,16 @@ export const categoryDetails: Record<ProductCategory, CategoryDetail> = {
     ],
     brandingTechniques: [
       {
-        name: 'Precision Computerized Embroidery',
-        description: 'High-density German Madeira thread embroidery for sharp chest monograms and corporate crests.',
+        name: 'Custom Logo Embroidery',
+        description: 'Professional embroidered logos for corporate uniforms and branded polo shirts.',
       },
       {
-        name: 'Laser-Engraved Branded Buttons',
-        description: 'Custom molded poly or horn buttons subtly etched with your company brand identity.',
+        name: 'Branded Apparel Details',
+        description: 'Explore customized garment details and branding options for your business apparel.',
       },
       {
-        name: 'Contrast Collar & Cuff Tipping',
-        description: 'Custom dyed rib collars featuring 1, 2, or 3 accent color bands to match brand guidelines.',
+        name: 'Custom Colors & Finishing',
+        description: 'Create coordinated corporate apparel with suitable colors and finishing options.',
       },
     ],
     keyHighlights: [
@@ -79,25 +79,25 @@ export const categoryDetails: Record<ProductCategory, CategoryDetail> = {
     ],
     specs: [
       { label: 'Available Sizes', value: 'XS to 5XL (Regular, Slim, and Plus Fit)' },
-      { label: 'Standard GSM', value: '220 GSM / 240 GSM / 260 GSM Heavyweight' },
-      { label: 'Neckline Style', value: '2-Button or 3-Button Placket with Interlining' },
-      { label: 'Packaging', value: 'Individual polybagged with silica gel & custom carton' },
+      { label: 'Fabric GSM Options', value: '220 GSM / 240 GSM / 260 GSM Heavyweight' },
+      { label: 'Collar & Placket Style', value: '2-Button or 3-Button Placket with Interlining' },
+      { label: 'Packaging Details', value: 'Individual polybagged with silica gel & custom carton' },
     ],
     faqs: [
       {
-        question: 'Can you match our exact corporate Pantone brand colors?',
+        question: 'Can you customize corporate uniforms with our company logo?',
         answer:
-          'Yes. For orders starting at 100 pieces, our Tiruppur dye house does precision lab-dip Pantone shade matching with guaranteed color fastness.',
+          'Yes. Corporate apparel can be customized with logo branding through suitable printing and embroidery options, subject to product and order requirements.',
       },
       {
-        question: 'Do you provide pre-production samples before starting bulk order?',
+        question: 'Can we order corporate polo shirts in bulk?',
         answer:
-          'Absolutely. We generate 3D digital mockups within 24 hours and can dispatch physical fabric swatches or stitched samples for management sign-off.',
+          'TeesZone caters to bulk corporate apparel requirements. Contact our team to discuss your quantities, garment preferences and customization needs.',
       },
       {
-        question: 'What is the minimum order quantity for corporate embroidery?',
+        question: 'What customization options are available for corporate uniforms?',
         answer:
-          'Our standard MOQ is 50 pieces per order, with flexible size splits across XS to 5XL.',
+          'Customization may include logo placement, printing, embroidery, garment colors and selected design details, depending on the product.',
       },
     ],
   },

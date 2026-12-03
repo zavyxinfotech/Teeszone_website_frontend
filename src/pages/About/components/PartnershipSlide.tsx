@@ -62,21 +62,21 @@ export const PartnershipSlide: React.FC<PartnershipSlideProps> = ({
   return (
     <div className="relative w-full h-full flex flex-col justify-center">
       {/* =========================================================================
-          MAIN CONTENT CONTAINER
+          MAIN CONTENT CONTAINER - max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 aligns straight with Navbar logo
           ========================================================================= */}
-      <div className="relative z-10 w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-14 xl:px-16 flex-1 flex flex-col justify-center pt-0 lg:pt-24 xl:pt-28 pb-0 lg:pb-16 h-full">
+      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-center pt-0 lg:pt-24 xl:pt-28 pb-0 lg:pb-16 h-full">
         
         {/* =====================================================================
-            1. DESKTOP VIEW: Connected 2-column layout with enlarged hero image
+            1. DESKTOP VIEW: Balanced 2-column layout with generous space for left content & right image
             ===================================================================== */}
-        <div className="hidden lg:grid lg:grid-cols-12 gap-6 xl:gap-8 items-center">
+        <div className="hidden lg:grid lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-10 items-center">
           
-          <div className="lg:col-span-5 space-y-4 xl:space-y-5 text-left">
+          <div className="lg:col-span-6 space-y-4 xl:space-y-5 text-left">
             <motion.h1
               initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-              className="text-4xl sm:text-5xl lg:text-[42px] xl:text-[50px] font-heading font-bold text-charcoal-900 leading-[1.08] tracking-tight"
+              className="text-4xl sm:text-5xl lg:text-[40px] xl:text-[46px] font-heading font-bold text-charcoal-900 leading-[1.1] tracking-tight"
             >
               <span className="text-charcoal-900">
                 Custom Apparel Manufacturing with{' '}
@@ -90,7 +90,7 @@ export const PartnershipSlide: React.FC<PartnershipSlideProps> = ({
               initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.25, ease: 'easeOut' }}
-              className="text-base sm:text-lg xl:text-[19px] text-charcoal-700 leading-relaxed font-normal max-w-lg"
+              className="text-base sm:text-lg xl:text-[18px] text-charcoal-700 leading-relaxed font-normal max-w-xl"
             >
               At TeesZone, we specialize in custom T-shirt manufacturing, corporate uniforms and branded apparel, delivering quality-driven production and tailored clothing solutions for businesses, institutions and brands.
             </motion.p>
@@ -99,7 +99,7 @@ export const PartnershipSlide: React.FC<PartnershipSlideProps> = ({
               initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.35, ease: 'easeOut' }}
-              className="grid grid-cols-3 gap-4 sm:gap-6 pt-1 pb-1 max-w-md"
+              className="grid grid-cols-3 gap-6 sm:gap-8 pt-1 pb-1 max-w-lg"
             >
               {featureHighlights.map((feat) => {
                 const IconComp = feat.icon;
@@ -134,12 +134,12 @@ export const PartnershipSlide: React.FC<PartnershipSlideProps> = ({
           </div>
 
           {/* DESKTOP RIGHT SIDE: Enlarged Connected Soft-Masked Event Photograph */}
-          <div className="lg:col-span-7 flex justify-center items-center pointer-events-none">
+          <div className="lg:col-span-6 flex justify-center items-center pointer-events-none">
             <motion.div
               initial={{ opacity: 0, scale: 0.985 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.85, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-full max-w-[740px] xl:max-w-[820px] aspect-[16/10] max-h-[72svh] xl:max-h-[76svh] flex justify-center items-center overflow-hidden"
+              className="relative w-full max-w-[680px] xl:max-w-[740px] aspect-[16/10] max-h-[68svh] xl:max-h-[74svh] flex justify-center items-center overflow-hidden"
               style={{
                 maskImage: 'radial-gradient(ellipse 48% 47% at 50% 50%, black 46%, rgba(0,0,0,0.52) 72%, transparent 96%)',
                 WebkitMaskImage: 'radial-gradient(ellipse 48% 47% at 50% 50%, black 46%, rgba(0,0,0,0.52) 72%, transparent 96%)',

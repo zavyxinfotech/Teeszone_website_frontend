@@ -290,7 +290,7 @@ export const TeamSection: React.FC = () => {
       `}</style>
 
       {/* Sticky Full-Viewport Stage */}
-      <div className="sticky top-0 h-screen w-full flex flex-col justify-between overflow-hidden px-4 sm:px-6 lg:px-12 py-6 sm:py-8 lg:py-10">
+      <div className="sticky top-0 h-screen w-full flex flex-col justify-between md:justify-center overflow-hidden px-4 sm:px-6 lg:px-12 py-6 sm:py-8 md:pt-[76px] lg:pt-[84px] md:pb-6">
         
         {/* ========================================================================= */}
         {/* BACKGROUND DECORATIVE ELEMENTS (Exact Match of Reference Image 1)         */}
@@ -305,27 +305,6 @@ export const TeamSection: React.FC = () => {
                 'radial-gradient(circle at 50% 55%, rgba(255,255,255,0.85) 0%, rgba(255,248,245,0.6) 50%, rgba(247,236,231,0.3) 100%)',
             }}
           />
-
-          {/* Top-Right Corner Soft Subtle Burgundy Wave Ribbon (Desktop/Tablet ONLY - Hidden on Mobile) */}
-          <div className="hidden md:block absolute top-0 right-0 w-44 sm:w-60 lg:w-72 h-20 sm:h-28 lg:h-36 opacity-25">
-            <svg viewBox="0 0 460 460" className="w-full h-full" fill="none">
-              <defs>
-                <linearGradient id="waveTopRightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#80011F" stopOpacity="0.75" />
-                  <stop offset="100%" stopColor="#A82845" stopOpacity="0.85" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M100 0C190 140 310 210 460 160V0H100Z"
-                fill="url(#waveTopRightGrad)"
-              />
-              <path
-                d="M200 0C270 95 360 145 460 110V0H200Z"
-                fill="#C44B68"
-                fillOpacity="0.35"
-              />
-            </svg>
-          </div>
 
           {/* Bottom-Left Corner Soft Subtle Burgundy Wave Ribbon (Reduced darkness & height) */}
           <div className="absolute bottom-0 left-0 w-44 sm:w-60 lg:w-72 h-14 sm:h-20 lg:h-24 opacity-25">
@@ -353,7 +332,7 @@ export const TeamSection: React.FC = () => {
         {/* ========================================================================= */}
         {/* 1. SECTION HEADER (Exact Match of Reference Image 1)                      */}
         {/* ========================================================================= */}
-        <div className="relative z-20 text-center max-w-3xl mx-auto pt-2 sm:pt-4">
+        <div className="relative z-20 text-center max-w-3xl mx-auto pt-2 sm:pt-4 md:pt-0">
           
           {/* Eyebrow Label matching OUR LOCATIONS design: Horizontal accent lines with burgundy text */}
           <div className="flex items-center justify-center gap-2.5 sm:gap-3 mb-2 sm:mb-2.5">
@@ -396,7 +375,7 @@ export const TeamSection: React.FC = () => {
         {/* ========================================================================= */}
         {/* 2. TEAM MEMBERS PORTRAITS (DESKTOP: 1 ROW, MOBILE: 2 ROWS)                */}
         {/* ========================================================================= */}
-        <div className="relative z-20 w-full max-w-7xl mx-auto flex-1 flex items-center justify-center my-auto py-2">
+        <div className="relative z-20 w-full max-w-7xl mx-auto flex-1 md:flex-none flex items-center justify-center my-auto md:my-0 md:mt-5 lg:mt-6 py-2 md:py-0">
           
           {/* DESKTOP / TABLET: All 5 Members in One Horizontal Line */}
           <div className="hidden md:grid md:grid-cols-5 gap-3 lg:gap-5 xl:gap-8 items-end justify-center w-full">
@@ -452,7 +431,7 @@ export const TeamSection: React.FC = () => {
         {/* ========================================================================= */}
         {/* 3. BOTTOM INDICATOR DOTS (Exact Reference 1 Interaction)                  */}
         {/* ========================================================================= */}
-        <div className="relative z-20 w-full max-w-7xl mx-auto flex items-center justify-center gap-2 pb-2">
+        <div className="relative z-20 w-full max-w-7xl mx-auto flex items-center justify-center gap-2 pb-2 md:pb-0 md:mt-4 lg:mt-5">
           {TEAM_MEMBERS.map((member, idx) => (
             <button
               key={member.id}

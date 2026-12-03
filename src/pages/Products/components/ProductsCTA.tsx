@@ -56,17 +56,17 @@ export const ProductsCTA: React.FC<ProductsCTAProps> = ({ onOpenQuote }) => {
           {/* Right Content: Headline, Description & Quote CTA Button - Matching Home Page Typography */}
           <div className="lg:col-span-6 text-center lg:text-left space-y-4 sm:space-y-6">
             <span className="text-xs sm:text-sm font-heading font-extrabold uppercase tracking-widest text-[#FFC1D0] block">
-              ELEVATE YOUR BRAND
+              CUSTOM APPAREL FOR YOUR BRAND
             </span>
 
             <h2 className="text-3xl sm:text-4xl lg:text-[46px] xl:text-[52px] font-heading font-black text-white tracking-tight leading-[1.12]">
-              Need Custom Apparel <br className="hidden sm:inline" />
-              for Your Organization?
+              Looking for a Reliable <br className="hidden sm:inline" />
+              Custom Apparel Manufacturer?
             </h2>
 
             <p className="text-base sm:text-lg text-white/90 leading-relaxed max-w-xl mx-auto lg:mx-0 font-normal">
-              Get high-quality, branded apparel tailored to your team, event or institution.
-              Fast turnaround, transparent pricing, and complete Tiruppur factory direct production.
+              Get customized clothing for your organization, event or team with professional
+              branding and bulk apparel solutions from TeesZone.
             </p>
 
             <div className="pt-2">
@@ -74,7 +74,7 @@ export const ProductsCTA: React.FC<ProductsCTAProps> = ({ onOpenQuote }) => {
                 onClick={onOpenQuote}
                 className="group inline-flex items-center gap-3 px-8 sm:px-9 py-3.5 sm:py-4 rounded-full bg-white hover:bg-warm-50 text-burgundy-700 hover:text-burgundy-900 font-heading font-bold text-base sm:text-lg shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
               >
-                <span>Get a Quote</span>
+                <span>Request a Bulk Apparel Quote</span>
                 <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
               </button>
             </div>

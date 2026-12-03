@@ -76,10 +76,10 @@ export const ProductCategoryCard: React.FC<ProductCategoryCardProps> = ({
       {/* 3. Bottom Content Row: Title, Description, and Circular Cream/Ivory Arrow Button */}
       <div className="relative z-20 flex items-center justify-between gap-3 pt-3.5">
         <div className="text-left space-y-0.5 max-w-[calc(100%-54px)]">
-          <h3 className="text-lg sm:text-xl font-heading font-bold text-charcoal-900 tracking-tight group-hover:text-burgundy-700 transition-colors duration-200 truncate">
+          <h3 className="text-base sm:text-lg font-heading font-bold text-charcoal-900 tracking-tight leading-snug group-hover:text-burgundy-700 transition-colors duration-200">
             {card.title}
           </h3>
-          <p className="text-xs sm:text-sm text-charcoal-600 leading-relaxed font-normal truncate">
+          <p className="text-xs sm:text-sm text-charcoal-600 leading-snug font-normal line-clamp-2">
             {card.description}
           </p>
         </div>

@@ -738,7 +738,7 @@ export const ClientUniformShowcase: React.FC<ClientUniformShowcaseProps> = ({
         ? 'Event & Merchandise Showcase'
         : isSchool
           ? 'Campus Uniform Showcase'
-          : 'Client Uniform Showcase';
+          : 'CUSTOM CORPORATE UNIFORM SHOWCASE';
 
   const headingText = isBlank ? (
     <>
@@ -762,8 +762,8 @@ export const ClientUniformShowcase: React.FC<ClientUniformShowcaseProps> = ({
     </>
   ) : (
     <>
-      Uniforms, Made for{' '}
-      <span className="font-heading font-black italic text-[#82132C]">Your Brand</span>
+      Branded Corporate Uniforms{' '}
+      <span className="font-heading font-black italic text-[#82132C]">Made for Your Business</span>
     </>
   );
 
@@ -775,7 +775,7 @@ export const ClientUniformShowcase: React.FC<ClientUniformShowcaseProps> = ({
         ? 'From music concerts to sports leagues and marathon merchandise, see how vibrant all-over prints, custom sponsor branding and performance fabrics bring every event to life.'
         : isSchool
           ? 'From institutional polos to school house uniforms, see how custom school crests, emblem printing and durable fabric finishes bring each campus to life.'
-          : 'From branded polos to team uniforms, see how custom embroidery, print placement and garment finishes bring each brand to life.';
+          : 'Explore custom polo uniforms, employee T-shirts and branded workwear featuring personalized logo placement, printing and embroidery.';
 
   return (
     <section

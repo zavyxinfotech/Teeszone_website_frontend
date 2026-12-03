@@ -33,16 +33,16 @@ export const BNIMemberSlide: React.FC<BNIMemberSlideProps> = ({
   return (
     <div className="relative w-full h-full flex flex-col justify-center">
       {/* =========================================================================
-          MAIN CONTENT CONTAINER
+          MAIN CONTENT CONTAINER - max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 aligns straight with Navbar logo
           ========================================================================= */}
-      <div className="relative z-10 w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-14 xl:px-16 flex-1 flex flex-col justify-center pt-0 lg:pt-24 xl:pt-28 pb-0 lg:pb-16 h-full">
+      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-center pt-0 lg:pt-24 xl:pt-28 pb-0 lg:pb-16 h-full">
 
         {/* =====================================================================
-            1. DESKTOP VIEW: Connected 2-column layout with enlarged hero image
+            1. DESKTOP VIEW: Balanced 2-column layout with generous space for left content & right image
             ===================================================================== */}
-        <div className="hidden lg:grid lg:grid-cols-12 gap-6 xl:gap-8 items-center">
+        <div className="hidden lg:grid lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-10 items-center">
 
-          <div className="lg:col-span-5 space-y-4 xl:space-y-5 text-left">
+          <div className="lg:col-span-6 space-y-4 xl:space-y-5 text-left">
 
             <motion.div
               initial={{ opacity: 0, y: shouldReduceMotion ? 0 : -14 }}
@@ -90,7 +90,7 @@ export const BNIMemberSlide: React.FC<BNIMemberSlideProps> = ({
               initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.25, ease: 'easeOut' }}
-              className="text-base sm:text-lg xl:text-[19px] text-charcoal-700 leading-relaxed font-normal max-w-lg"
+              className="text-base sm:text-lg xl:text-[18px] text-charcoal-700 leading-relaxed font-normal max-w-xl"
             >
               As part of the global BNI business network, we build meaningful partnerships and connect with businesses to deliver trusted custom apparel and corporate clothing solutions.
             </motion.p>
@@ -99,7 +99,7 @@ export const BNIMemberSlide: React.FC<BNIMemberSlideProps> = ({
               initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.35, ease: 'easeOut' }}
-              className="grid grid-cols-3 gap-4 sm:gap-6 pt-1 pb-1 max-w-md"
+              className="grid grid-cols-3 gap-6 sm:gap-8 pt-1 pb-1 max-w-lg"
             >
               {bniFeatures.map((item) => {
                 const IconComponent = item.icon;
@@ -135,12 +135,12 @@ export const BNIMemberSlide: React.FC<BNIMemberSlideProps> = ({
           </div>
 
           {/* DESKTOP RIGHT SIDE: Enlarged Connected Soft-Masked Photograph */}
-          <div className="lg:col-span-7 flex justify-center items-center pointer-events-none">
+          <div className="lg:col-span-6 flex justify-center items-center pointer-events-none">
             <motion.div
               initial={{ opacity: 0, scale: 0.985 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.85, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-full max-w-[740px] xl:max-w-[820px] aspect-[16/10] max-h-[72svh] xl:max-h-[76svh] flex justify-center items-center overflow-hidden"
+              className="relative w-full max-w-[680px] xl:max-w-[740px] aspect-[16/10] max-h-[68svh] xl:max-h-[74svh] flex justify-center items-center overflow-hidden"
               style={{
                 maskImage: 'radial-gradient(ellipse 48% 47% at 50% 50%, black 46%, rgba(0,0,0,0.52) 72%, transparent 96%)',
                 WebkitMaskImage: 'radial-gradient(ellipse 48% 47% at 50% 50%, black 46%, rgba(0,0,0,0.52) 72%, transparent 96%)',

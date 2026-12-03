@@ -232,26 +232,16 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
               exit="exit"
               className="w-full h-full flex flex-col justify-center"
             >
-              {/* CONTENT CONTAINER */}
-              <div className="relative z-10 w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-14 xl:px-16 flex-1 flex flex-col justify-center pt-0 lg:pt-24 xl:pt-28 pb-0 lg:pb-16 h-full">
-                {/* 1. DESKTOP VIEW: Connected 2-column grid with prominent right-side image */}
-                <div className="hidden lg:grid lg:grid-cols-12 gap-6 xl:gap-8 items-center">
-                  <div className="lg:col-span-5 space-y-4 xl:space-y-5 text-left">
-                    <motion.div
-                      initial={{ opacity: 0, y: shouldReduceMotion ? 0 : -15 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.5, ease: 'easeOut' }}
-                    >
-                      <span className="text-sm sm:text-base font-heading font-semibold uppercase tracking-wider text-burgundy-700 block">
-                        ABOUT TEESZONE
-                      </span>
-                    </motion.div>
-
+              {/* CONTENT CONTAINER - max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 aligns straight with Navbar logo */}
+              <div className="relative z-10 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-center pt-0 lg:pt-24 xl:pt-28 pb-0 lg:pb-16 h-full">
+                {/* 1. DESKTOP VIEW: Balanced 2-column grid with generous space for left content & right image */}
+                <div className="hidden lg:grid lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-10 items-center">
+                  <div className="lg:col-span-6 space-y-4 xl:space-y-5 text-left">
                     <motion.h1
                       initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                      className="text-4xl sm:text-5xl lg:text-[44px] xl:text-[52px] font-heading font-bold text-charcoal-900 leading-[1.08] tracking-tight"
+                      className="text-4xl sm:text-5xl lg:text-[40px] xl:text-[46px] font-heading font-bold text-charcoal-900 leading-[1.1] tracking-tight"
                     >
                       <span className="block text-charcoal-900">
                         Your Trusted Partner in
@@ -265,7 +255,7 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                       initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.75, delay: 0.25, ease: 'easeOut' }}
-                      className="text-sm sm:text-base xl:text-[17px] text-charcoal-700 leading-relaxed font-normal max-w-lg"
+                      className="text-sm sm:text-base xl:text-[17px] text-charcoal-700 leading-relaxed font-normal max-w-xl"
                     >
                       TeesZone Clothing Private Limited is an apparel manufacturing and supply business focused on customised corporate polo T-shirts, uniforms and branded apparel. We work with businesses and institutions to develop apparel that reflects their identity, from fabric and colour selection to branding and bulk-order coordination. Our corporate office is located at Texvalley, Erode, Tamil Nadu.
                     </motion.p>
@@ -275,7 +265,7 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                       initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.75, delay: 0.35, ease: 'easeOut' }}
-                      className="grid grid-cols-3 gap-4 sm:gap-6 pt-1 pb-1 max-w-md"
+                      className="grid grid-cols-3 gap-6 sm:gap-8 pt-1 pb-1 max-w-lg"
                     >
                       {featureHighlights.map((feat) => {
                         const IconComp = feat.icon;
@@ -311,11 +301,11 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                   </div>
 
                   {/* DESKTOP T-SHIRT VISUAL: Enlarged and balanced right beside text */}
-                  <div className="lg:col-span-7 flex items-center justify-center pointer-events-none">
+                  <div className="lg:col-span-6 flex items-center justify-center pointer-events-none">
                     <img
                       src="/assets/images/about/about-hero-apparel-trio.webp"
                       alt="TeesZone Branded Apparel Collection - Polo, Hoodie and Sports Tee"
-                      className="w-full max-w-[660px] xl:max-w-[760px] h-auto max-h-[72svh] xl:max-h-[78svh] object-contain object-center drop-shadow-[0_10px_18px_rgba(70,0,20,0.10)]"
+                      className="w-full max-w-[600px] xl:max-w-[680px] h-auto max-h-[72svh] xl:max-h-[78svh] object-contain object-center drop-shadow-[0_10px_18px_rgba(70,0,20,0.10)]"
                       loading="eager"
                     />
                   </div>
@@ -326,9 +316,6 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
 
                   {/* Top Block: Heading + Description */}
                   <div className="flex flex-col items-center space-y-1.5 w-full shrink-0">
-                    <span className="text-xs sm:text-sm font-heading font-semibold uppercase tracking-wider text-burgundy-700 block">
-                      ABOUT TEESZONE
-                    </span>
                     <motion.h1
                       initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -425,9 +412,9 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
         type="button"
         onClick={prevSlide}
         aria-label="Previous slide"
-        className="absolute left-1 sm:left-3 lg:left-5 top-[52%] sm:top-1/2 -translate-y-1/2 z-30 p-2 sm:p-2.5 text-[#80011F] hover:text-[#570018] flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-90 cursor-pointer group"
+        className="absolute left-0.5 sm:left-1.5 xl:left-2 top-[52%] sm:top-1/2 -translate-y-1/2 z-30 p-1 sm:p-1.5 text-[#80011F] hover:text-[#570018] flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-90 cursor-pointer group"
       >
-        <ChevronLeft className="w-7 h-7 sm:w-9 sm:h-9 xl:w-10 xl:h-10 stroke-[1.2] transition-transform group-hover:-translate-x-1" />
+        <ChevronLeft className="w-6 h-6 sm:w-7 sm:h-7 xl:w-8 xl:h-8 stroke-[1.3] transition-transform group-hover:-translate-x-1" />
       </button>
 
       {/* Right Navigation Arrow */}
@@ -435,9 +422,9 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
         type="button"
         onClick={nextSlide}
         aria-label="Next slide"
-        className="absolute right-1 sm:right-3 lg:right-5 top-[52%] sm:top-1/2 -translate-y-1/2 z-30 p-2 sm:p-2.5 text-[#80011F] hover:text-[#570018] flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-90 cursor-pointer group"
+        className="absolute right-0.5 sm:right-1.5 xl:right-2 top-[52%] sm:top-1/2 -translate-y-1/2 z-30 p-1 sm:p-1.5 text-[#80011F] hover:text-[#570018] flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-90 cursor-pointer group"
       >
-        <ChevronRight className="w-7 h-7 sm:w-9 sm:h-9 xl:w-10 xl:h-10 stroke-[1.2] transition-transform group-hover:translate-x-1" />
+        <ChevronRight className="w-6 h-6 sm:w-7 sm:h-7 xl:w-8 xl:h-8 stroke-[1.3] transition-transform group-hover:translate-x-1" />
       </button>
 
       {/* Bottom Center Carousel Indicators */}
