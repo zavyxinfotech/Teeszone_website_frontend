@@ -77,7 +77,7 @@ export const companyStrengths: StrengthItem[] = [
     id: 'complete-customization',
     title: 'Complete Customization',
     subtitle: 'Printing, embroidery & branding',
-    description: 'Screen print, puff print, computerized Japanese embroidery, silicone badges, and custom neck labels.',
+    description: 'Screen print, puff print, computerized multi-head embroidery, silicone badges, and custom neck labels.',
     iconName: 'Sparkles',
   },
   {

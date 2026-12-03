@@ -1,10 +1,27 @@
 import React from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { usePageSEO } from '@/hooks/usePageSEO';
 import { ContactHero } from './components/ContactHero';
 import { ContactInfo } from './components/ContactInfo';
 import { ContactForm } from './components/ContactForm';
 import { LocationMap } from './components/LocationMap';
+
 export const Contact: React.FC = () => {
+  usePageSEO({
+    title: 'Contact TeesZone | Corporate Apparel Enquiries',
+    description:
+      'Contact TeesZone for customised corporate polo T-shirts, uniforms and bulk apparel enquiries. Submit your requirement or connect with our team.',
+    canonicalPath: '/contact',
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.teeszone.in/' },
+        { '@type': 'ListItem', position: 2, name: 'Contact', item: 'https://www.teeszone.in/contact' },
+      ],
+    },
+  });
+
   const [searchParams] = useSearchParams();
   const productParam = searchParams.get('product') || '';
   const sectorParam = searchParams.get('sector') || '';

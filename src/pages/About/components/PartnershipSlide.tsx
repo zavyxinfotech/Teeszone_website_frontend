@@ -76,10 +76,10 @@ export const PartnershipSlide: React.FC<PartnershipSlideProps> = ({
               initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-              className="text-4xl sm:text-5xl lg:text-[44px] xl:text-[52px] font-heading font-bold text-charcoal-900 leading-[1.08] tracking-tight"
+              className="text-4xl sm:text-5xl lg:text-[42px] xl:text-[50px] font-heading font-bold text-charcoal-900 leading-[1.08] tracking-tight"
             >
               <span className="text-charcoal-900">
-                Crafting Custom Apparel with{' '}
+                Custom Apparel Manufacturing with{' '}
               </span>
               <span className="text-burgundy-700">
                 Trust, Quality &amp; Partnerships
@@ -92,7 +92,7 @@ export const PartnershipSlide: React.FC<PartnershipSlideProps> = ({
               transition={{ duration: 0.75, delay: 0.25, ease: 'easeOut' }}
               className="text-base sm:text-lg xl:text-[19px] text-charcoal-700 leading-relaxed font-normal max-w-lg"
             >
-              At TeesZone, we combine manufacturing expertise, customization, and long-term partnerships to deliver high-quality apparel solutions for businesses, events, and institutions.
+              At TeesZone, we specialize in custom T-shirt manufacturing, corporate uniforms and branded apparel, delivering quality-driven production and tailored clothing solutions for businesses, institutions and brands.
             </motion.p>
 
             <motion.div
@@ -139,19 +139,19 @@ export const PartnershipSlide: React.FC<PartnershipSlideProps> = ({
               initial={{ opacity: 0, scale: 0.985 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.85, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-full max-w-[680px] xl:max-w-[760px] aspect-[16/10] max-h-[68svh] xl:max-h-[72svh] flex justify-center items-center overflow-hidden"
+              className="relative w-full max-w-[740px] xl:max-w-[820px] aspect-[16/10] max-h-[72svh] xl:max-h-[76svh] flex justify-center items-center overflow-hidden"
               style={{
-                maskImage: 'radial-gradient(ellipse 50% 49% at 50% 50%, black 52%, rgba(0,0,0,0.58) 78%, transparent 99%)',
-                WebkitMaskImage: 'radial-gradient(ellipse 50% 49% at 50% 50%, black 52%, rgba(0,0,0,0.58) 78%, transparent 99%)',
+                maskImage: 'radial-gradient(ellipse 48% 47% at 50% 50%, black 46%, rgba(0,0,0,0.52) 72%, transparent 96%)',
+                WebkitMaskImage: 'radial-gradient(ellipse 48% 47% at 50% 50%, black 46%, rgba(0,0,0,0.52) 72%, transparent 96%)',
               }}
             >
               <img
                 src="/assets/images/about/event-partnership-stage.webp"
-                alt="TeesZone - Crafting Custom Apparel with Trust, Quality & Partnerships at 50 Years of Ilaiyaraaja Celebration"
+                alt="TeesZone - Custom Apparel Manufacturing with Trust, Quality & Partnerships at 50 Years of Ilaiyaraaja Celebration"
                 className="w-full h-full object-cover object-center filter saturate-[1.04] contrast-[1.03]"
                 loading="eager"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#FAF6F4]/20 via-transparent to-black/10 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#FAF6F4]/30 via-transparent to-[#FAF6F4]/25 pointer-events-none" />
             </motion.div>
           </div>
         </div>
@@ -167,10 +167,10 @@ export const PartnershipSlide: React.FC<PartnershipSlideProps> = ({
               initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.15 }}
-              className="text-[22px] min-[375px]:text-[25px] sm:text-3xl font-heading font-bold text-charcoal-900 leading-[1.12] tracking-tight text-center max-w-[340px] sm:max-w-md mx-auto"
+              className="text-[21px] min-[375px]:text-[24px] sm:text-3xl font-heading font-bold text-charcoal-900 leading-[1.12] tracking-tight text-center max-w-[340px] sm:max-w-md mx-auto"
             >
               <span className="text-charcoal-900">
-                Crafting Custom Apparel with{' '}
+                Custom Apparel Manufacturing with{' '}
               </span>
               <span className="text-burgundy-700">
                 Trust, Quality &amp; Partnerships
@@ -182,26 +182,26 @@ export const PartnershipSlide: React.FC<PartnershipSlideProps> = ({
               initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.22 }}
-              className="text-[12px] min-[375px]:text-[13px] sm:text-sm text-charcoal-700 font-normal leading-relaxed max-w-[300px] sm:max-w-sm text-center mx-auto"
+              className="text-[12px] min-[375px]:text-[13px] sm:text-sm text-charcoal-700 font-normal leading-relaxed max-w-[320px] sm:max-w-sm text-center mx-auto"
             >
-              At TeesZone, we combine manufacturing expertise, customization, and long-term partnerships to deliver high-quality apparel solutions for businesses, events, and institutions.
+              At TeesZone, we specialize in custom T-shirt manufacturing, corporate uniforms and branded apparel, delivering quality-driven production and tailored clothing solutions for businesses, institutions and brands.
             </motion.p>
           </div>
 
-          {/* 3. Hero Image: Enlarged with 4-Side Shaded Effect */}
+          {/* 3. Hero Image: Enlarged with subtle soft edge */}
           <motion.div
             initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.28 }}
-            className="w-full max-w-[380px] sm:max-w-[440px] h-[27svh] min-[375px]:h-[30svh] max-h-[260px] min-h-[175px] overflow-hidden shrink-0 flex items-center justify-center"
+            className="w-full max-w-[400px] sm:max-w-[460px] h-[29svh] min-[375px]:h-[32svh] max-h-[280px] min-h-[185px] overflow-hidden shrink-0 flex items-center justify-center"
             style={{
-              maskImage: 'radial-gradient(ellipse 50% 49% at 50% 50%, black 52%, rgba(0,0,0,0.58) 78%, transparent 99%)',
-              WebkitMaskImage: 'radial-gradient(ellipse 50% 49% at 50% 50%, black 52%, rgba(0,0,0,0.58) 78%, transparent 99%)',
+              maskImage: 'radial-gradient(ellipse 48% 47% at 50% 50%, black 46%, rgba(0,0,0,0.52) 72%, transparent 96%)',
+              WebkitMaskImage: 'radial-gradient(ellipse 48% 47% at 50% 50%, black 46%, rgba(0,0,0,0.52) 72%, transparent 96%)',
             }}
           >
             <img
               src="/assets/images/about/event-partnership-stage.webp"
-              alt="TeesZone Crafting Custom Apparel with Trust, Quality & Partnerships"
+              alt="TeesZone Custom Apparel Manufacturing with Trust, Quality & Partnerships"
               className="w-full h-full object-cover object-center filter saturate-[1.04] contrast-[1.03]"
               loading="eager"
             />

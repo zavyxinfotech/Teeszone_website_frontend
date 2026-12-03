@@ -1,5 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { usePageSEO } from '@/hooks/usePageSEO';
 import { useQuoteModal } from '@/app/providers';
 import { ProductsHero } from './components/ProductsHero';
 import { ProductAdvantages } from './components/ProductAdvantages';
@@ -11,6 +12,21 @@ interface ProductsProps {
 }
 
 export const Products: React.FC<ProductsProps> = ({ onOpenQuote }) => {
+  usePageSEO({
+    title: 'Custom Apparel Products | Polo, Uniforms & Blank Tees | TeesZone',
+    description:
+      'Explore TeesZone apparel solutions including corporate polos, uniforms, blank apparel, event T-shirts and sportswear. Enquire for bulk orders.',
+    canonicalPath: '/products',
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.teeszone.in/' },
+        { '@type': 'ListItem', position: 2, name: 'Products', item: 'https://www.teeszone.in/products' },
+      ],
+    },
+  });
+
   const navigate = useNavigate();
   const { openQuote } = useQuoteModal();
 

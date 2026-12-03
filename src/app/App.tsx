@@ -5,6 +5,7 @@ import { Footer } from '@/components/layout/Footer';
 import { PageTransition } from '@/components/layout/PageTransition';
 import { useQuoteModal } from './providers';
 import { companyContact } from '@/data/navigation';
+import { trackEvent, getUTMParams } from '@/utils/analytics';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { X, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/common/Button';
@@ -18,6 +19,8 @@ export const App: React.FC = () => {
     restDelta: 0.001,
   });
   const [modalSubmitted, setModalSubmitted] = useState(false);
+  const [modalError, setModalError] = useState<string | null>(null);
+  const [modalSubmitting, setModalSubmitting] = useState(false);
   const [modalData, setModalData] = useState({
     name: '',
     phone: '',
@@ -26,13 +29,42 @@ export const App: React.FC = () => {
     notes: '',
   });
 
-  const handleModalSubmit = (e: React.FormEvent) => {
+  const handleModalSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setModalSubmitted(true);
-    setTimeout(() => {
-      setModalSubmitted(false);
-      closeQuote();
-    }, 2500);
+    setModalError(null);
+    const endpoint = import.meta.env.VITE_ENQUIRY_ENDPOINT as string | undefined;
+    if (!endpoint) {
+      setModalError(
+        'Online form endpoint is not connected yet. Please use WhatsApp or the Contact page to send your requirement.'
+      );
+      return;
+    }
+
+    setModalSubmitting(true);
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...modalData,
+          productPrefill: productPrefill || undefined,
+          sourcePage: window.location.pathname,
+          ...getUTMParams(),
+          timestamp: new Date().toISOString(),
+        }),
+      });
+      if (!response.ok) throw new Error('Submission failed');
+      setModalSubmitted(true);
+      trackEvent('form_submit_success', { cta_location: 'quick_quote_modal' });
+      setTimeout(() => {
+        setModalSubmitted(false);
+        closeQuote();
+      }, 2500);
+    } catch {
+      setModalError('Unable to submit right now. Please retry or message us on WhatsApp.');
+    } finally {
+      setModalSubmitting(false);
+    }
   };
 
   return (
@@ -62,8 +94,10 @@ export const App: React.FC = () => {
           href={`https://wa.me/${companyContact.whatsapp}?text=Hi%20TeesZone,%20I%20would%20like%20to%20inquire%20about%20custom%20bulk%20t-shirts.`}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => trackEvent('whatsapp_click', { cta_location: 'floating_whatsapp' })}
           className="group flex items-center justify-center w-11 h-11 xs:w-12 xs:h-12 sm:w-14 sm:h-14 bg-[#25D366] hover:bg-[#20ba5a] text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 active:scale-95"
-          aria-label="Chat on WhatsApp"
+          aria-label="Chat with Our Apparel Team"
+          title="Chat with Our Apparel Team"
         >
           {/* Official WhatsApp SVG Logo */}
           <svg
@@ -138,7 +172,13 @@ export const App: React.FC = () => {
                     </p>
                   </div>
 
-                  <form onSubmit={handleModalSubmit} className="space-y-3.5">
+                  {modalError && (
+                    <div className="mb-3 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700">
+                      {modalError}
+                    </div>
+                  )}
+
+                  <form onSubmit={(e) => void handleModalSubmit(e)} className="space-y-3.5">
                     <div>
                       <label className="block text-xs font-heading font-bold text-charcoal-700 mb-1">
                         Your Name *
@@ -217,9 +257,10 @@ export const App: React.FC = () => {
                         variant="primary"
                         size="md"
                         className="w-full justify-center shadow-soft"
+                        isLoading={modalSubmitting}
                         withArrow
                       >
-                        Submit for 24h Free Quote
+                        Send My Requirement
                       </Button>
                     </div>
                   </form>

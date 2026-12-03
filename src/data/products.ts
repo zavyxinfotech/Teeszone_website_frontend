@@ -67,7 +67,7 @@ export const productsData: ProductItem[] = [
     category: 'school',
     categoryLabel: 'School & Institutional',
     tagline: 'Durable, colorfast uniforms and school house t-shirts built for daily student comfort',
-    description: 'Specially engineered for schools, universities, and training institutes. Built to withstand 100+ industrial washes while maintaining bright vibrant colors and structural integrity.',
+    description: 'Specially engineered for schools, universities, and training institutes. Built for durability and repeated institutional washing while maintaining vibrant colors and structural integrity.',
     image: '/assets/products/polo-maroon.webp',
     fabrics: ['Long-Staple Cotton-Poly Interlock', 'Heavy Bio-Washed Matty Pique', 'Breathable Combed Cotton'],
     gsmRange: '200 - 240 GSM',
@@ -88,7 +88,7 @@ export const productsData: ProductItem[] = [
     gsmRange: '160 - 320 GSM',
     moq: '50 Pieces per order',
     brandingTechniques: ['Full-Chest Vibrant DTF Printing', 'Plastisol Screen Printing', 'Reflective Metallic Transfers'],
-    features: ['Cost-effective bulk tiered pricing', 'Express 48-hour rush production available', 'Individually folded & polybagged', 'Pantone color matching'],
+    features: ['Cost-effective bulk tiered pricing', 'Priority dispatch available subject to stock and schedule', 'Individually folded & polybagged', 'Pantone color matching'],
     bestFor: 'Trade shows, college cultural fests, marathon running events, tech summits, NGO campaigns & brand launches',
   },
   {

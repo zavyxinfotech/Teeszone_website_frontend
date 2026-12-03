@@ -42,7 +42,7 @@ export const VisionMission: React.FC = () => {
                 Our <span className="text-[#80011F]">Vision</span>
               </h2>
               <p className="text-base xl:text-lg text-charcoal-600 font-normal leading-relaxed">
-                Leading Apparel Manufacturing Partner for Quality &amp; Customization.
+                Leading Custom Apparel Manufacturer for Quality, Innovation &amp; Customization.
               </p>
             </div>
           </div>
@@ -72,7 +72,7 @@ export const VisionMission: React.FC = () => {
                 Our <span className="text-[#80011F]">Mission</span>
               </h2>
               <p className="text-base xl:text-lg text-charcoal-600 font-normal leading-relaxed">
-                Delivering premium, durable custom apparel that builds brand identity.
+                Delivering Quality Custom Apparel that Strengthens Brands and Builds Lasting Identity.
               </p>
             </div>
           </div>
@@ -105,7 +105,7 @@ export const VisionMission: React.FC = () => {
                 Our <span className="text-[#80011F]">Vision</span>
               </h2>
               <p className="text-sm min-[375px]:text-base sm:text-lg text-charcoal-600 font-normal leading-relaxed">
-                Leading Apparel Manufacturing Partner for Quality &amp; Customization.
+                Leading Custom Apparel Manufacturer for Quality, Innovation &amp; Customization.
               </p>
             </div>
           </div>
@@ -117,7 +117,7 @@ export const VisionMission: React.FC = () => {
                 Our <span className="text-[#80011F]">Mission</span>
               </h2>
               <p className="text-sm min-[375px]:text-base sm:text-lg text-charcoal-600 font-normal leading-relaxed">
-                Delivering premium, durable custom apparel that builds brand identity.
+                Delivering Quality Custom Apparel that Strengthens Brands and Builds Lasting Identity.
               </p>
             </div>
             <motion.div

@@ -382,7 +382,7 @@ export const GalleryPortfolioGrid: React.FC<GalleryPortfolioGridProps> = ({ onOp
                         className="group relative inline-flex items-center justify-between gap-3 px-6 py-2.5 rounded-full bg-[#80011F] text-white text-xs sm:text-sm font-heading font-semibold shadow-md shadow-[#80011F]/25 hover:bg-[#6A0119] transition-all duration-300 cursor-pointer select-none active:scale-95"
                       >
                         <span className="transform transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 inline-block whitespace-nowrap">
-                          Inquire About This
+                          Discuss a Similar Project
                         </span>
                         <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-white/20 text-white transform transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                           <ArrowUpRight className="w-3.5 h-3.5" />

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { companyContact } from '@/data/navigation';
+import { trackEvent } from '@/utils/analytics';
 import { MapPin, Phone, Mail, ArrowUp, Heart, X, ShieldCheck, FileText, ChevronDown } from 'lucide-react';
 
 const footerQuickLinks = [
@@ -306,6 +307,7 @@ export const Footer: React.FC = () => {
                 <Phone className="w-4 h-4 text-[#80011F] shrink-0" />
                 <a
                   href={`tel:${companyContact.phone}`}
+                  onClick={() => trackEvent('phone_click', { cta_location: 'footer_phone' })}
                   className="hover:text-[#80011F] transition-colors font-normal"
                 >
                   {companyContact.phoneDisplay}

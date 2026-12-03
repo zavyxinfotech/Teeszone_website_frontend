@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import React, { Suspense, lazy } from 'react';
-import { createBrowserRouter } from 'react-router-dom';
+import { createBrowserRouter, Navigate, useParams } from 'react-router-dom';
 import { App } from './App';
 
 const Home = lazy(() => import('@/pages/Home/Home'));
@@ -20,6 +20,18 @@ const LoadingFallback = () => (
     <div className="w-10 h-10 border-4 border-burgundy-200 border-t-burgundy-700 rounded-full animate-spin" />
   </div>
 );
+
+const RedirectCategoryAlias: React.FC<{ toPrefix?: string }> = ({ toPrefix = '/category' }) => {
+  const { slug, category } = useParams<{ slug?: string; category?: string }>();
+  const raw = slug || category || 'corporate';
+  const target =
+    raw === 'promotional' || raw === 'promo'
+      ? 'promotional-events'
+      : raw === 'sports' || raw === 'academics'
+        ? 'sports-academics'
+        : raw;
+  return <Navigate to={`${toPrefix}/${target}`} replace />;
+};
 
 export const router = createBrowserRouter([
   {
@@ -68,11 +80,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'categories/:slug',
-        element: (
-          <Suspense fallback={<LoadingFallback />}>
-            <CategoryPage />
-          </Suspense>
-        ),
+        element: <RedirectCategoryAlias />,
       },
       {
         path: 'category/corporate',
@@ -108,19 +116,11 @@ export const router = createBrowserRouter([
       },
       {
         path: 'category/promotional',
-        element: (
-          <Suspense fallback={<LoadingFallback />}>
-            <PromotionalEventsCategoryPage />
-          </Suspense>
-        ),
+        element: <Navigate to="/category/promotional-events" replace />,
       },
       {
         path: 'category/promo',
-        element: (
-          <Suspense fallback={<LoadingFallback />}>
-            <PromotionalEventsCategoryPage />
-          </Suspense>
-        ),
+        element: <Navigate to="/category/promotional-events" replace />,
       },
       {
         path: 'category/sports-academics',
@@ -132,27 +132,15 @@ export const router = createBrowserRouter([
       },
       {
         path: 'category/sports',
-        element: (
-          <Suspense fallback={<LoadingFallback />}>
-            <SportsAcademicsCategoryPage />
-          </Suspense>
-        ),
+        element: <Navigate to="/category/sports-academics" replace />,
       },
       {
         path: 'category/academics',
-        element: (
-          <Suspense fallback={<LoadingFallback />}>
-            <SportsAcademicsCategoryPage />
-          </Suspense>
-        ),
+        element: <Navigate to="/category/sports-academics" replace />,
       },
       {
         path: 'products/:category',
-        element: (
-          <Suspense fallback={<LoadingFallback />}>
-            <CategoryPage />
-          </Suspense>
-        ),
+        element: <RedirectCategoryAlias />,
       },
       {
         path: 'contact',

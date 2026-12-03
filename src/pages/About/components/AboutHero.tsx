@@ -251,13 +251,13 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                       initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                      className="text-4xl sm:text-5xl lg:text-[48px] xl:text-[58px] font-heading font-bold text-charcoal-900 leading-[1.08] tracking-tight"
+                      className="text-4xl sm:text-5xl lg:text-[44px] xl:text-[52px] font-heading font-bold text-charcoal-900 leading-[1.08] tracking-tight"
                     >
                       <span className="block text-charcoal-900">
                         Your Trusted Partner in
                       </span>
                       <span className="block text-burgundy-700 mt-1">
-                        Branded Apparel Solutions
+                        Custom Branded Apparel Solutions
                       </span>
                     </motion.h1>
 
@@ -265,10 +265,9 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                       initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.75, delay: 0.25, ease: 'easeOut' }}
-                      className="text-base sm:text-lg xl:text-[19px] text-charcoal-700 leading-relaxed font-normal max-w-lg"
+                      className="text-sm sm:text-base xl:text-[17px] text-charcoal-700 leading-relaxed font-normal max-w-lg"
                     >
-                      Customised T-Shirts, Polo T-Shirts and<br />
-                      Corporate Uniforms for Businesses.
+                      TeesZone Clothing Private Limited is an apparel manufacturing and supply business focused on customised corporate polo T-shirts, uniforms and branded apparel. We work with businesses and institutions to develop apparel that reflects their identity, from fabric and colour selection to branding and bulk-order coordination. Our corporate office is located at Texvalley, Erode, Tamil Nadu.
                     </motion.p>
 
                     {/* 3 Options with Professional Outline Icons */}
@@ -316,7 +315,7 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                     <img
                       src="/assets/images/about/about-hero-apparel-trio.webp"
                       alt="TeesZone Branded Apparel Collection - Polo, Hoodie and Sports Tee"
-                      className="w-full max-w-[620px] xl:max-w-[700px] h-auto max-h-[68svh] xl:max-h-[74svh] object-contain object-center drop-shadow-[0_22px_40px_rgba(70,0,20,0.22)]"
+                      className="w-full max-w-[660px] xl:max-w-[760px] h-auto max-h-[72svh] xl:max-h-[78svh] object-contain object-center drop-shadow-[0_10px_18px_rgba(70,0,20,0.10)]"
                       loading="eager"
                     />
                   </div>
@@ -334,13 +333,13 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                       initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.7, delay: 0.15 }}
-                      className="text-[22px] min-[375px]:text-[26px] sm:text-3xl font-heading font-bold text-charcoal-900 leading-[1.12] tracking-tight text-center max-w-[340px] sm:max-w-md mx-auto"
+                      className="text-[22px] min-[375px]:text-[25px] sm:text-3xl font-heading font-bold text-charcoal-900 leading-[1.12] tracking-tight text-center max-w-[340px] sm:max-w-md mx-auto"
                     >
                       <span className="block text-charcoal-900">
                         Your Trusted Partner in
                       </span>
                       <span className="block text-burgundy-700 mt-0.5">
-                        Branded Apparel Solutions
+                        Custom Branded Apparel Solutions
                       </span>
                     </motion.h1>
 
@@ -348,10 +347,9 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                       initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.65, delay: 0.22 }}
-                      className="text-xs min-[375px]:text-sm sm:text-base text-charcoal-700 font-normal leading-relaxed max-w-xs sm:max-w-sm text-center mx-auto"
+                      className="text-[11.5px] min-[375px]:text-xs sm:text-sm text-charcoal-700 font-normal leading-relaxed max-w-sm text-center mx-auto"
                     >
-                      Customised T-Shirts, Polo T-Shirts and<br />
-                      Corporate Uniforms for Businesses.
+                      TeesZone Clothing Private Limited is an apparel manufacturing and supply business focused on customised corporate polo T-shirts, uniforms and branded apparel. We work with businesses and institutions to develop apparel that reflects their identity, from fabric and colour selection to branding and bulk-order coordination. Our corporate office is located at Texvalley, Erode, Tamil Nadu.
                     </motion.p>
                   </div>
 
@@ -360,12 +358,12 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                     initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.75, delay: 0.28 }}
-                    className="w-full max-w-[380px] sm:max-w-[440px] h-[32svh] min-[375px]:h-[35svh] max-h-[340px] min-h-[190px] shrink-0 flex items-center justify-center"
+                    className="w-full max-w-[400px] sm:max-w-[460px] h-[34svh] min-[375px]:h-[37svh] max-h-[360px] min-h-[200px] shrink-0 flex items-center justify-center"
                   >
                     <img
                       src="/assets/images/about/about-hero-apparel-trio.webp"
                       alt="TeesZone Branded Apparel Collection - Polo, Hoodie and Sports Tee"
-                      className="w-full h-full object-contain object-center drop-shadow-[0_18px_32px_rgba(70,0,20,0.22)]"
+                      className="w-full h-full object-contain object-center drop-shadow-[0_8px_16px_rgba(70,0,20,0.10)]"
                       loading="eager"
                     />
                   </motion.div>
@@ -451,8 +449,8 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
             onClick={() => goToSlide(idx)}
             aria-label={`Go to slide ${idx + 1}`}
             className={`transition-all duration-300 rounded-full cursor-pointer ${currentSlide === idx
-                ? 'w-6 xs:w-7 sm:w-8 h-1.5 xs:h-2 sm:h-2.5 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.35)]'
-                : 'w-1.5 xs:w-2 sm:w-2.5 h-1.5 xs:h-2 sm:h-2.5 bg-white/50 hover:bg-white/80'
+              ? 'w-6 xs:w-7 sm:w-8 h-1.5 xs:h-2 sm:h-2.5 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.35)]'
+              : 'w-1.5 xs:w-2 sm:w-2.5 h-1.5 xs:h-2 sm:h-2.5 bg-white/50 hover:bg-white/80'
               }`}
           />
         ))}

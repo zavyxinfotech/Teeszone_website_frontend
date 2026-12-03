@@ -76,13 +76,13 @@ export const BNIMemberSlide: React.FC<BNIMemberSlideProps> = ({
               initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-              className="text-4xl sm:text-5xl lg:text-[44px] xl:text-[52px] font-heading font-bold text-charcoal-900 leading-[1.08] tracking-tight"
+              className="text-4xl sm:text-5xl lg:text-[38px] xl:text-[46px] font-heading font-bold text-charcoal-900 leading-[1.1] tracking-tight"
             >
-              <span className="block text-charcoal-900">
-                TeesZone is a Proud Member of
+              <span className="block text-charcoal-900 lg:whitespace-nowrap">
+                TeesZone is a Proud
               </span>
-              <span className="block text-burgundy-700 mt-1">
-                BNI
+              <span className="block text-charcoal-900 mt-1 whitespace-nowrap">
+                Member of <span className="text-burgundy-700">BNI</span>
               </span>
             </motion.h1>
 
@@ -92,7 +92,7 @@ export const BNIMemberSlide: React.FC<BNIMemberSlideProps> = ({
               transition={{ duration: 0.75, delay: 0.25, ease: 'easeOut' }}
               className="text-base sm:text-lg xl:text-[19px] text-charcoal-700 leading-relaxed font-normal max-w-lg"
             >
-              Part of the global BNI network, we build strong business relationships and deliver trusted apparel solutions for growing businesses.
+              As part of the global BNI business network, we build meaningful partnerships and connect with businesses to deliver trusted custom apparel and corporate clothing solutions.
             </motion.p>
 
             <motion.div
@@ -140,10 +140,10 @@ export const BNIMemberSlide: React.FC<BNIMemberSlideProps> = ({
               initial={{ opacity: 0, scale: 0.985 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.85, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-full max-w-[680px] xl:max-w-[760px] aspect-[16/10] max-h-[68svh] xl:max-h-[72svh] flex justify-center items-center overflow-hidden"
+              className="relative w-full max-w-[740px] xl:max-w-[820px] aspect-[16/10] max-h-[72svh] xl:max-h-[76svh] flex justify-center items-center overflow-hidden"
               style={{
-                maskImage: 'radial-gradient(ellipse 50% 49% at 50% 50%, black 52%, rgba(0,0,0,0.58) 78%, transparent 99%)',
-                WebkitMaskImage: 'radial-gradient(ellipse 50% 49% at 50% 50%, black 52%, rgba(0,0,0,0.58) 78%, transparent 99%)',
+                maskImage: 'radial-gradient(ellipse 48% 47% at 50% 50%, black 46%, rgba(0,0,0,0.52) 72%, transparent 96%)',
+                WebkitMaskImage: 'radial-gradient(ellipse 48% 47% at 50% 50%, black 46%, rgba(0,0,0,0.52) 72%, transparent 96%)',
               }}
             >
               <img
@@ -152,7 +152,7 @@ export const BNIMemberSlide: React.FC<BNIMemberSlideProps> = ({
                 className="w-full h-full object-cover object-center filter saturate-[1.05] contrast-[1.03]"
                 loading="eager"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#FAF6F4]/20 via-transparent to-black/10 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#FAF6F4]/30 via-transparent to-[#FAF6F4]/25 pointer-events-none" />
             </motion.div>
           </div>
 
@@ -203,10 +203,10 @@ export const BNIMemberSlide: React.FC<BNIMemberSlideProps> = ({
               className="text-[22px] min-[375px]:text-[25px] sm:text-3xl font-heading font-bold leading-[1.12] tracking-tight text-center max-w-[340px] sm:max-w-md mx-auto"
             >
               <span className="block text-charcoal-900">
-                TeesZone is a Proud Member of
+                TeesZone is a Proud
               </span>
-              <span className="block text-burgundy-700 mt-0.5">
-                BNI
+              <span className="block text-charcoal-900 mt-0.5 whitespace-nowrap">
+                Member of <span className="text-burgundy-700">BNI</span>
               </span>
             </motion.h1>
 
@@ -217,19 +217,19 @@ export const BNIMemberSlide: React.FC<BNIMemberSlideProps> = ({
               transition={{ duration: 0.65, delay: 0.22 }}
               className="text-xs min-[375px]:text-sm sm:text-base text-charcoal-700 font-normal leading-relaxed max-w-xs sm:max-w-sm text-center mx-auto"
             >
-              Part of the global BNI network, we build strong business relationships and deliver trusted apparel solutions for growing businesses.
+              As part of the global BNI business network, we build meaningful partnerships and connect with businesses to deliver trusted custom apparel and corporate clothing solutions.
             </motion.p>
           </div>
 
-          {/* 4. Hero Image: Enlarged with 4-side shaded effect */}
+          {/* 4. Hero Image: Enlarged with subtle soft edge */}
           <motion.div
             initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.28 }}
-            className="w-full max-w-[380px] sm:max-w-[440px] h-[27svh] min-[375px]:h-[30svh] max-h-[260px] min-h-[175px] overflow-hidden shrink-0 flex items-center justify-center"
+            className="w-full max-w-[400px] sm:max-w-[460px] h-[29svh] min-[375px]:h-[32svh] max-h-[280px] min-h-[185px] overflow-hidden shrink-0 flex items-center justify-center"
             style={{
-              maskImage: 'radial-gradient(ellipse 50% 49% at 50% 50%, black 52%, rgba(0,0,0,0.58) 78%, transparent 99%)',
-              WebkitMaskImage: 'radial-gradient(ellipse 50% 49% at 50% 50%, black 52%, rgba(0,0,0,0.58) 78%, transparent 99%)',
+              maskImage: 'radial-gradient(ellipse 48% 47% at 50% 50%, black 46%, rgba(0,0,0,0.52) 72%, transparent 96%)',
+              WebkitMaskImage: 'radial-gradient(ellipse 48% 47% at 50% 50%, black 46%, rgba(0,0,0,0.52) 72%, transparent 96%)',
             }}
           >
             <img

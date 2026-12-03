@@ -5,6 +5,7 @@ import { Button } from '@/components/common/Button';
 import { MobileMenu } from './MobileMenu';
 import { Menu } from 'lucide-react';
 import { useScrollProgress } from '@/hooks/useScrollProgress';
+import { trackEvent } from '@/utils/analytics';
 
 interface NavbarProps {
   onOpenQuote?: () => void;
@@ -16,6 +17,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
   const navigate = useNavigate();
 
   const handleQuoteClick = () => {
+    trackEvent('quote_cta_click', { cta_location: 'navbar_header' });
     if (onOpenQuote) {
       onOpenQuote();
     } else {
@@ -68,9 +70,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
                 size="md"
                 onClick={handleQuoteClick}
                 withArrow
-                className="rounded-full px-4 md:px-5 lg:px-7 py-2 md:py-2.5 lg:py-3 text-[13.5px] md:text-[14px] lg:text-base font-heading font-medium bg-burgundy-700 hover:bg-burgundy-800 text-white shadow-soft hover:shadow-soft-lg transition-all whitespace-nowrap"
+                className="rounded-full px-4 md:px-5 lg:px-6 py-2 md:py-2.5 lg:py-3 text-[13px] md:text-[13.5px] lg:text-[15px] font-heading font-medium bg-burgundy-700 hover:bg-burgundy-800 text-white shadow-soft hover:shadow-soft-lg transition-all whitespace-nowrap"
               >
-                Get a Quote
+                Request a Corporate Uniform Quote
               </Button>
             </div>
 

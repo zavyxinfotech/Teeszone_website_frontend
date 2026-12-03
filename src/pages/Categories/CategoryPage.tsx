@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
+import { usePageSEO } from '@/hooks/usePageSEO';
+import { trackEvent } from '@/utils/analytics';
 import { categoryDetails, CategoryDetail } from '@/data/categoryDetails';
 import { ProductCategory } from '@/data/products';
 import { QuoteCTA } from '@/components/sections/QuoteCTA';
@@ -59,6 +61,70 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
   const slug = (normalizedSlug in categoryDetails ? normalizedSlug : 'corporate') as ProductCategory;
   const category: CategoryDetail = categoryDetails[slug];
 
+  const categorySeoMap: Record<ProductCategory, { title: string; description: string }> = {
+    corporate: {
+      title: 'Custom Corporate Polo T-Shirts Manufacturer | TeesZone',
+      description:
+        'Custom corporate polo T-shirts with fabric, colour and branding options for businesses. Share your quantity and specifications for a quotation.',
+    },
+    blank: {
+      title: 'Wholesale Blank T-Shirts & Apparel | TeesZone',
+      description:
+        'Explore wholesale blank T-shirts and apparel for resellers and brands. Check available styles, specifications and bulk-order requirements.',
+    },
+    school: {
+      title: 'School & Institutional Uniforms Manufacturer | TeesZone',
+      description:
+        'Durable custom school uniforms, house T-shirts and institutional apparel with embroidery and printing. Enquire for repeat bulk orders.',
+    },
+    'promotional-events': {
+      title: 'Promotional & Event T-Shirts Supplier | TeesZone',
+      description:
+        'Custom promotional and event T-shirts for corporate events, marathons and brand activations. Request a bulk quotation from TeesZone.',
+    },
+    'sports-academics': {
+      title: 'Custom Sportswear & Team Jerseys Manufacturer | TeesZone',
+      description:
+        'Performance dry-fit sportswear, team jerseys and athletic kits for schools, colleges and clubs. Share your requirement for bulk pricing.',
+    },
+  };
+
+  usePageSEO({
+    title: categorySeoMap[slug].title,
+    description: categorySeoMap[slug].description,
+    canonicalPath: `/category/${slug}`,
+    schema: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.teeszone.in/' },
+          { '@type': 'ListItem', position: 2, name: 'Products', item: 'https://www.teeszone.in/products' },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: category.title,
+            item: `https://www.teeszone.in/category/${slug}`,
+          },
+        ],
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: category.title,
+        description: category.overview,
+        brand: {
+          '@type': 'Brand',
+          name: 'TeesZone',
+        },
+      },
+    ],
+  });
+
+  useEffect(() => {
+    trackEvent('product_category_view', { category: slug });
+  }, [slug]);
+
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   const toggleFaq = (idx: number) => {
@@ -66,6 +132,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
   };
 
   const handleQuoteClick = () => {
+    trackEvent('quote_cta_click', { cta_location: `category_${slug}` });
     if (onOpenQuote) {
       onOpenQuote();
     } else {
@@ -158,7 +225,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
                   onClick={handleQuoteClick}
                   className="group inline-flex items-center justify-center gap-2.5 px-8 py-3.5 sm:py-4 rounded-full bg-burgundy-700 hover:bg-burgundy-800 text-white font-heading font-semibold text-sm sm:text-base shadow-soft hover:shadow-soft-lg transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
                 >
-                  <span>Request Bulk Quote</span>
+                  <span>Get a Bulk Price Quote</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </button>
 
@@ -184,7 +251,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
               <div className="mt-3 sm:mt-4 z-20">
                 <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/95 backdrop-blur-md text-burgundy-700 font-heading font-bold text-xs sm:text-sm shadow-soft border border-burgundy-100/90">
                   <Factory className="w-4 h-4 text-burgundy-700 shrink-0" />
-                  <span>Tiruppur Direct Manufacturing</span>
+                  <span>Tiruppur Partner Hub &amp; Erode Office</span>
                 </div>
               </div>
             </div>
@@ -228,7 +295,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
                   onClick={handleQuoteClick}
                   className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-burgundy-700 hover:bg-burgundy-800 text-white font-heading font-semibold text-sm shadow-soft transition-all cursor-pointer"
                 >
-                  <span>Request Bulk Quote</span>
+                  <span>Get a Bulk Price Quote</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 

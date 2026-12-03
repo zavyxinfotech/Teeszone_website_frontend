@@ -1,4 +1,5 @@
 import React from 'react';
+import { usePageSEO } from '@/hooks/usePageSEO';
 import { AboutHero } from './components/AboutHero';
 import { VisionMission } from './components/VisionMission';
 import { AboutVideoSection } from './components/AboutVideoSection';
@@ -14,6 +15,21 @@ interface AboutProps {
 }
 
 export const About: React.FC<AboutProps> = ({ onOpenQuote }) => {
+  usePageSEO({
+    title: 'About TeesZone | Corporate Apparel & Uniform Specialist',
+    description:
+      'Learn about TeesZone Clothing Private Limited, our customised corporate apparel focus, approach to bulk orders and Erode, Tamil Nadu office.',
+    canonicalPath: '/about',
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.teeszone.in/' },
+        { '@type': 'ListItem', position: 2, name: 'About', item: 'https://www.teeszone.in/about' },
+      ],
+    },
+  });
+
   return (
     <div className="flex flex-col min-h-screen">
       {/* 1. About Hero Carousel */}

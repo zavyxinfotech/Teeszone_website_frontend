@@ -67,11 +67,11 @@ const LOCATIONS: LocationItem[] = [
   {
     id: 'tiruppur',
     name: 'Tiruppur',
-    category: 'Manufacturing Factory',
-    shortLabel: 'Factory',
+    category: 'Manufacturing Partner Hub',
+    shortLabel: 'Partner Hub',
     type: 'factory',
     description:
-      'Our state-of-the-art manufacturing powerhouse in Tiruppur featuring precision knitting, bio-washing, and high-capacity screen printing.',
+      'Partner manufacturing hub in Tiruppur supporting precision knitting, bio-washing, and bulk screen printing.',
     image: '/assets/images/locations/tiruppur.webp',
     coords: { x: 32.5, y: 85.9 },
     labelPosition: 'bottom-left',
@@ -191,14 +191,13 @@ export const ExpansionJourney: React.FC = () => {
 
               {/* Main Heading */}
               <h2 className="text-3xl xl:text-4xl font-black text-[#1F1F1F] tracking-tight leading-[1.14]">
-                Our Presence <br />
+                Our Apparel Manufacturing &amp; Branch Network{' '}
                 <span className="text-[#80011F]">Across India</span>
               </h2>
 
               {/* Descriptive Subtitle (Franchisees replaced with Branches) */}
               <p className="text-sm xl:text-base text-gray-600 leading-relaxed max-w-md font-normal">
-                A growing network of branches and state-of-the-art facilities, bringing
-                TeesZone closer to you.
+                Delivering custom T-shirts, corporate uniforms and premium apparel solutions across India.
               </p>
 
               {/* Stat & Facility Highlights */}
@@ -527,12 +526,12 @@ export const ExpansionJourney: React.FC = () => {
             </div>
 
             <h2 className="text-2xl xs:text-[26px] font-black text-[#1F1F1F] tracking-tight leading-tight">
-              Our Presence <br />
+              Our Apparel Manufacturing &amp; Branch Network{' '}
               <span className="text-[#80011F]">Across India</span>
             </h2>
 
             <p className="text-xs text-gray-600 leading-relaxed px-4">
-              A growing network of branches and state-of-the-art facilities, bringing TeesZone closer to you.
+              Delivering custom T-shirts, corporate uniforms and premium apparel solutions across India.
             </p>
           </div>
 

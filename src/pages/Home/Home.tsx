@@ -1,4 +1,6 @@
 import React from 'react';
+import { usePageSEO } from '@/hooks/usePageSEO';
+import { companyContact } from '@/data/navigation';
 import { HeroSection } from './components/HeroSection';
 import { ProductCategories } from './components/ProductCategories';
 import { AboutPreview } from './components/AboutPreview';
@@ -12,6 +14,47 @@ interface HomeProps {
 }
 
 export const Home: React.FC<HomeProps> = ({ onOpenQuote }) => {
+  usePageSEO({
+    title: 'Custom Corporate Polo T-Shirts & Uniforms | TeesZone',
+    description:
+      'Custom corporate polo T-shirts, uniforms and branded apparel for businesses and institutions. Explore fabric options and request a bulk quotation from TeesZone.',
+    canonicalPath: '/',
+    schema: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        name: companyContact.legalEntity,
+        alternateName: 'TeesZone',
+        url: 'https://www.teeszone.in/',
+        logo: 'https://www.teeszone.in/assets/logo/teeszone-logo.webp',
+        email: companyContact.email,
+        telephone: companyContact.phone,
+        sameAs: [
+          companyContact.socials.instagram,
+          companyContact.socials.facebook,
+          companyContact.socials.youtube,
+          companyContact.socials.linkedin,
+        ],
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'LocalBusiness',
+        name: 'TeesZone Corporate Office',
+        url: 'https://www.teeszone.in/',
+        telephone: companyContact.phone,
+        email: companyContact.email,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: '#2155, Fortune City, Global Market – Texvalley, Chithode',
+          addressLocality: 'Erode',
+          addressRegion: 'Tamil Nadu',
+          postalCode: '638102',
+          addressCountry: 'IN',
+        },
+      },
+    ],
+  });
+
   return (
     <div className="flex flex-col min-h-screen">
       {/* 1. Hero with Factory & Workforce Collage */}

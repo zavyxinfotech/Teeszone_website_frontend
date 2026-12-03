@@ -19,7 +19,7 @@ const PRINTING_TYPES: PrintingType[] = [
     shortName: 'Stitching',
     title: 'Precision Stitching & Apparel Assembly',
     description:
-      'Engineered with reinforced dual-needle stitching and premium Tiruppur combed cotton. Ensures maximum seam durability through 100+ commercial wash cycles.',
+      'Engineered with reinforced dual-needle stitching and combed cotton fabrics for durable seams and repeated commercial washing.',
     image: '/assets/images/gallery/manufacturing-stitching.webp',
     alt: 'TeesZone precision stitching and customized apparel manufacturing in Tiruppur',
   },

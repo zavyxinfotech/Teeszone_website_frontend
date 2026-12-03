@@ -156,7 +156,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote }) => {
                 <div className="inline-flex items-center gap-2 sm:gap-2.5">
                   <span className="w-4 sm:w-5 h-[1.5px] bg-burgundy-700 rounded-full inline-block" />
                   <span className="text-xs sm:text-sm font-heading font-extrabold uppercase tracking-widest text-burgundy-700 block">
-                    CUSTOM APPAREL MANUFACTURER IN INDIA
+                    CORPORATE POLO &amp; UNIFORM SPECIALIST
                   </span>
                   <span className="w-4 sm:w-5 h-[1.5px] bg-burgundy-700 rounded-full inline-block" />
                 </div>
@@ -168,9 +168,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote }) => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
               >
-                <h1 className="text-3xl md:text-[36px] lg:text-[46px] xl:text-[56px] font-heading font-bold text-charcoal-900 leading-[1.08] tracking-tight">
-                  <span className="block">Custom Apparel</span>
-                  <span className="text-burgundy-700 block">For Brands, Teams &amp;&nbsp;Businesses</span>
+                <h1 className="text-3xl md:text-[34px] lg:text-[42px] xl:text-[50px] font-heading font-bold text-charcoal-900 leading-[1.1] tracking-tight">
+                  <span className="block">Custom Corporate Polo T-Shirts &amp;</span>
+                  <span className="text-burgundy-700 block">Uniforms, Made for Your Brand.</span>
                 </h1>
               </motion.div>
 
@@ -180,8 +180,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote }) => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
               >
-                <p className="text-sm md:text-[15px] lg:text-lg xl:text-[20px] text-charcoal-700 leading-relaxed font-normal max-w-xl">
-                  From custom T-shirts and corporate uniforms to school wear, sportswear and promotional merchandise, TeesZone delivers quality-driven apparel manufacturing with professional customization and reliable bulk production across India.
+                <p className="text-sm md:text-[15px] lg:text-[17px] xl:text-[18px] text-charcoal-700 leading-relaxed font-normal max-w-xl">
+                  TeesZone helps businesses and institutions create branded apparel with fabric options, custom colours, embroidery and printing, and bulk-order support. Share your requirement to receive a quotation tailored to your quantity and specification.
                 </p>
               </motion.div>
 
@@ -199,9 +199,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote }) => {
                     withArrow
                     onClick={onOpenQuote}
                     to={!onOpenQuote ? '/contact?mode=quote' : undefined}
-                    className="rounded-full shadow-soft hover:shadow-soft-lg text-sm md:text-[14.5px] lg:text-base py-2.5 md:py-3 px-5 md:px-6 lg:px-7 bg-burgundy-700 hover:bg-burgundy-800 text-white font-medium transition-all whitespace-nowrap inline-flex items-center justify-center border-2 border-transparent"
+                    className="rounded-full shadow-soft hover:shadow-soft-lg text-sm md:text-[14px] lg:text-[15px] py-2.5 md:py-3 px-5 md:px-6 lg:px-7 bg-burgundy-700 hover:bg-burgundy-800 text-white font-medium transition-all whitespace-nowrap inline-flex items-center justify-center border-2 border-transparent"
                   >
-                    Get a Custom Quote
+                    Request a Corporate Uniform Quote
                   </Button>
                 </MagneticButton>
 
@@ -211,9 +211,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote }) => {
                     size="md"
                     to="/products"
                     withArrow
-                    className="rounded-full bg-white hover:bg-burgundy-50 border-2 border-burgundy-700 text-burgundy-700 hover:!text-burgundy-900 hover:border-burgundy-800 text-sm md:text-[14.5px] lg:text-base py-2.5 md:py-3 px-5 md:px-6 lg:px-7 transition-all duration-200 font-semibold shadow-2xs whitespace-nowrap inline-flex items-center justify-center"
+                    className="rounded-full bg-white hover:bg-burgundy-50 border-2 border-burgundy-700 text-burgundy-700 hover:!text-burgundy-900 hover:border-burgundy-800 text-sm md:text-[14px] lg:text-[15px] py-2.5 md:py-3 px-5 md:px-6 lg:px-7 transition-all duration-200 font-semibold shadow-2xs whitespace-nowrap inline-flex items-center justify-center"
                   >
-                    Explore Our Collections
+                    Explore Products
                   </Button>
                 </MagneticButton>
               </motion.div>
@@ -306,22 +306,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote }) => {
           <div className="inline-flex items-center justify-center gap-2 mx-auto">
             <span className="w-3.5 h-[1.5px] bg-burgundy-700 rounded-full inline-block" />
             <span className="text-[10px] xs:text-[11px] sm:text-xs font-heading font-extrabold uppercase tracking-widest text-burgundy-700 block">
-              CUSTOM APPAREL MANUFACTURER IN INDIA
+              CORPORATE POLO &amp; UNIFORM SPECIALIST
             </span>
             <span className="w-3.5 h-[1.5px] bg-burgundy-700 rounded-full inline-block" />
           </div>
 
-          <h1 className="text-[22px] xs:text-[25px] sm:text-3xl font-heading font-bold text-charcoal-900 leading-[1.12] tracking-tight">
-            <span className="block">Custom Apparel</span>
-            <span className="text-burgundy-700 block">For Brands, Teams &amp;&nbsp;Businesses</span>
+          <h1 className="text-[20px] xs:text-[23px] sm:text-3xl font-heading font-bold text-charcoal-900 leading-[1.12] tracking-tight">
+            <span className="block">Custom Corporate Polo T-Shirts &amp;</span>
+            <span className="text-burgundy-700 block">Uniforms, Made for Your Brand.</span>
           </h1>
 
-          <p className="text-xs xs:text-[13px] sm:text-base text-charcoal-700 leading-snug font-normal max-w-xs mx-auto">
-            From custom T-shirts and corporate uniforms to school wear, sportswear and promotional merchandise, TeesZone delivers quality-driven apparel manufacturing with professional customization and reliable bulk production across India.
+          <p className="text-[11.5px] xs:text-[12.5px] sm:text-sm text-charcoal-700 leading-snug font-normal max-w-sm mx-auto">
+            TeesZone helps businesses and institutions create branded apparel with fabric options, custom colours, embroidery and printing, and bulk-order support. Share your requirement to receive a quotation tailored to your quantity and specification.
           </p>
 
           {/* Dual Action Buttons Centered Side-by-Side on Same Line */}
-          <div className="flex items-center justify-center gap-2 xs:gap-2.5 pt-0.5 flex-nowrap">
+          <div className="flex items-center justify-center gap-2 xs:gap-2.5 pt-0.5 flex-wrap">
             <Button
               variant="primary"
               size="sm"
@@ -330,7 +330,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote }) => {
               to={!onOpenQuote ? '/contact?mode=quote' : undefined}
               className="rounded-full shadow-soft text-[11px] xs:text-xs sm:text-[13px] py-2 px-3 xs:px-3.5 sm:px-4 bg-burgundy-700 hover:bg-burgundy-800 text-white font-medium whitespace-nowrap inline-flex items-center justify-center border-2 border-transparent"
             >
-              Get a Custom Quote
+              Request a Corporate Uniform Quote
             </Button>
 
             <Button
@@ -340,7 +340,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote }) => {
               withArrow
               className="rounded-full bg-white hover:bg-burgundy-50 border-2 border-burgundy-700 text-burgundy-700 hover:!text-burgundy-900 text-[11px] xs:text-xs sm:text-[13px] py-2 px-3 xs:px-3.5 sm:px-4 font-semibold whitespace-nowrap inline-flex items-center justify-center"
             >
-              Explore Our Collections
+              Explore Products
             </Button>
           </div>
         </div>

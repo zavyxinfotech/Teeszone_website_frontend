@@ -366,7 +366,7 @@ export const TeamSection: React.FC = () => {
 
           {/* Main Title with Burgundy Emphasis on "TeesZone" and Curved Underline */}
           <h2 className="text-2xl xs:text-3xl sm:text-4xl lg:text-[44px] font-heading font-black text-[#211D20] tracking-tight leading-[1.15]">
-            Meet the People Behind{' '}
+            Meet the Team Behind{' '}
             <span className="text-[#80011F] relative inline-block">
               TeesZone
               {/* Reference Image 1 Curved Burgundy Accent Underline */}
@@ -388,7 +388,7 @@ export const TeamSection: React.FC = () => {
 
           {/* Subtitle */}
           <p className="mt-2 text-xs sm:text-sm lg:text-base text-[#68616A] max-w-2xl mx-auto leading-relaxed">
-            A dedicated team driving precision manufacturing, technology, and customer trust across India.
+            Experts in custom apparel manufacturing, operations, technology and customer service.
           </p>
 
         </div>

@@ -504,7 +504,7 @@ export const OurClients: React.FC<OurClientsProps> = ({ className }) => {
             transition={{ duration: 0.35, delay: 0.05 }}
             className="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-heading font-black text-charcoal-900 leading-[1.18] tracking-tight"
           >
-            Custom Apparel Partner for{' '}
+            Trusted Custom Apparel Partner for{' '}
             <span className="text-[#80011F]">Leading Brands</span>
           </motion.h2>
         </div>

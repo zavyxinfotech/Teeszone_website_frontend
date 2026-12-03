@@ -1,17 +1,17 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence, useScroll, useReducedMotion } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import React, { useRef, useState, useEffect } from 'react';
+import { motion, useScroll, useReducedMotion } from 'framer-motion';
 
 export interface Milestone {
   id: string;
   indexStr: string;
   yearOrDate: string;
-  location: string;
   title: string;
   description: string;
-  bgImage: string;
-  cardImage: string;
-  mobilePosition?: string;
+  image: string;
+  leftPct: number;
+  curveYPct: number;
+  dateSizeClass: string;
+  imgSizeClass: string;
 }
 
 const MILESTONES: Milestone[] = [
@@ -19,377 +19,497 @@ const MILESTONES: Milestone[] = [
     id: 'chennai',
     indexStr: '01',
     yearOrDate: '2024',
-    location: 'Kolathur, Chennai',
     title: 'The Beginning in Chennai',
-    description:
-      'TeesZone started its journey as a proprietorship in Kolathur, Chennai, with a vision to provide customized T-shirts, corporate uniforms, and quality apparel solutions.',
-    bgImage: '/assets/images/about/milestones/m1_chennai-bg.webp',
-    cardImage: '/assets/images/about/milestones/m1_chennai-card.webp',
-    mobilePosition: '74% center',
+    description: 'Started our journey in Chennai with custom apparel solutions.',
+    image: '/assets/images/about/milestones/m1_chennai-card.webp',
+    leftPct: 6,
+    curveYPct: 86,
+    dateSizeClass: 'w-[44px] h-[44px] xl:w-[50px] xl:h-[50px] text-[9.5px] xl:text-[10.5px]',
+    imgSizeClass: 'w-[74px] h-[74px] xl:w-[88px] xl:h-[88px] 2xl:w-[98px] 2xl:h-[98px]',
   },
   {
     id: 'incorporation',
     indexStr: '02',
-    yearOrDate: '10 Nov 2025',
-    location: 'Incorporation',
+    yearOrDate: '10 NOV 2025',
     title: 'Official Incorporation',
-    description:
-      'A significant milestone in our growth journey. TeesZone was officially incorporated, marking a new chapter in our commitment to structured business operations and long-term expansion.',
-    bgImage: '/assets/images/about/milestones/m2_incorporation-bg.webp',
-    cardImage: '/assets/images/about/milestones/m2_incorporation-card.webp',
-    mobilePosition: '82% center',
+    description: 'Formally incorporated to scale our operations and reach.',
+    image: '/assets/images/about/milestones/m2_incorporation-card.webp',
+    leftPct: 18.5,
+    curveYPct: 82,
+    dateSizeClass: 'w-[48px] h-[48px] xl:w-[54px] xl:h-[54px] text-[9.5px] xl:text-[10.5px]',
+    imgSizeClass: 'w-[78px] h-[78px] xl:w-[92px] xl:h-[92px] 2xl:w-[102px] 2xl:h-[102px]',
   },
   {
     id: 'bengaluru',
     indexStr: '03',
     yearOrDate: '2025',
-    location: 'Banashankari, Bengaluru',
     title: 'First Branch in Bengaluru',
-    description:
-      'We expanded beyond Chennai by establishing our first branch in Banashankari, Bengaluru, strengthening our reach and customer accessibility.',
-    bgImage: '/assets/images/about/milestones/m3_bengaluru-bg.webp',
-    cardImage: '/assets/images/about/milestones/m3_bengaluru-card.webp',
-    mobilePosition: '76% center',
+    description: 'Expanded to Bengaluru to serve a wider customer base.',
+    image: '/assets/images/about/milestones/m3_bengaluru-card.webp',
+    leftPct: 31,
+    curveYPct: 77,
+    dateSizeClass: 'w-[52px] h-[52px] xl:w-[58px] xl:h-[58px] text-[10px] xl:text-[11px]',
+    imgSizeClass: 'w-[82px] h-[82px] xl:w-[96px] xl:h-[96px] 2xl:w-[106px] 2xl:h-[106px]',
   },
   {
     id: 'erode',
     indexStr: '04',
-    yearOrDate: 'Erode',
-    location: 'Texvalley Global Market',
+    yearOrDate: 'ERODE',
     title: 'Corporate Office at Texvalley',
-    description:
-      "We established our corporate office at Texvalley Global Market, Erode, strengthening our operational presence in one of Tamil Nadu's prominent textile business hubs.",
-    bgImage: '/assets/images/about/milestones/m4_texvalley-bg.webp',
-    cardImage: '/assets/images/about/milestones/m4_texvalley-card.webp',
-    mobilePosition: '72% center',
+    description: 'Set up our corporate office at Texvalley, Erode.',
+    image: '/assets/images/about/milestones/m4_texvalley-card.webp',
+    leftPct: 43.5,
+    curveYPct: 71,
+    dateSizeClass: 'w-[56px] h-[56px] xl:w-[62px] xl:h-[62px] text-[10.5px] xl:text-[11.5px]',
+    imgSizeClass: 'w-[86px] h-[86px] xl:w-[100px] xl:h-[100px] 2xl:w-[110px] 2xl:h-[110px]',
   },
   {
     id: 'puducherry',
     indexStr: '05',
-    yearOrDate: 'Aug 2026',
-    location: 'Puducherry',
+    yearOrDate: 'AUG 2026',
     title: 'Expansion to Puducherry',
-    description:
-      'Taking our customized apparel and corporate uniform solutions further, we expanded our branch network to Puducherry.',
-    bgImage: '/assets/images/about/milestones/m5_puducherry-bg.webp',
-    cardImage: '/assets/images/about/milestones/m5_puducherry-card.webp',
-    mobilePosition: '84% 18%',
+    description: 'Extended our services to Puducherry with more apparel solutions.',
+    image: '/assets/images/about/milestones/m5_puducherry-card.webp',
+    leftPct: 56,
+    curveYPct: 64,
+    dateSizeClass: 'w-[60px] h-[60px] xl:w-[68px] xl:h-[68px] text-[11px] xl:text-[12px]',
+    imgSizeClass: 'w-[90px] h-[90px] xl:w-[104px] xl:h-[104px] 2xl:w-[114px] 2xl:h-[114px]',
   },
   {
     id: 'kanchipuram',
     indexStr: '06',
-    yearOrDate: 'Sep 2026',
-    location: 'Kanchipuram',
+    yearOrDate: 'SEP 2026',
     title: 'Expansion to Kanchipuram',
+    description: 'Grew closer to customers with our branch in Kanchipuram.',
+    image: '/assets/images/about/milestones/m6_kanchipuram-card.webp',
+    leftPct: 68.5,
+    curveYPct: 57,
+    dateSizeClass: 'w-[64px] h-[64px] xl:w-[74px] xl:h-[74px] text-[11px] xl:text-[12.5px]',
+    imgSizeClass: 'w-[94px] h-[94px] xl:w-[108px] xl:h-[108px] 2xl:w-[118px] 2xl:h-[118px]',
+  },
+  {
+    id: 'ilaiyaraaja',
+    indexStr: '07',
+    yearOrDate: '01 NOV 2026',
+    title: 'Official Apparel Merchandise for Ilaiyaraaja Event',
     description:
-      'Continuing our regional growth, we expanded our presence to Kanchipuram, bringing TeesZone closer to more businesses and customers.',
-    bgImage: '/assets/images/about/milestones/m6_kanchipuram-bg.webp',
-    cardImage: '/assets/images/about/milestones/m6_kanchipuram-card.webp',
-    mobilePosition: '84% 12%',
+      'Proudly delivered the official event merchandise for the Ilaiyaraaja live event on Nov 1, 2026.',
+    image: '/assets/images/about/event-partnership-stage.webp',
+    leftPct: 80.5,
+    curveYPct: 49,
+    dateSizeClass: 'w-[70px] h-[70px] xl:w-[80px] xl:h-[80px] text-[11.5px] xl:text-[13px]',
+    imgSizeClass: 'w-[98px] h-[98px] xl:w-[114px] xl:h-[114px] 2xl:w-[124px] 2xl:h-[124px]',
   },
 ];
 
+/**
+ * Small burgundy mountain + flag upward-growth motif for "The Journey Continues..."
+ */
+const JourneyContinuesMotif: React.FC<{ className?: string }> = ({
+  className = 'w-8 h-8',
+}) => (
+  <svg
+    viewBox="0 0 40 36"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id="motifGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stopColor="#B8294B" />
+        <stop offset="100%" stopColor="#6D0019" />
+      </linearGradient>
+    </defs>
+    <path d="M21 15V4" stroke="#80011F" strokeWidth="1.8" strokeLinecap="round" />
+    <path d="M21 4.5L31 8L21 11.5V4.5Z" fill="#80011F" />
+    <path d="M4 31L14.5 17L21.5 25L27 19.5L36 31H4Z" fill="url(#motifGrad)" />
+    <path d="M14.5 17L17.5 21L14.5 22.5L12 20.5L14.5 17Z" fill="#FFF7F8" fillOpacity="0.85" />
+    <path d="M27 19.5L29.5 23L27 24L25 22L27 19.5Z" fill="#FFF7F8" fillOpacity="0.85" />
+  </svg>
+);
+
 export const OurStory: React.FC = () => {
-  const [activeIdx, setActiveIdx] = useState(0);
   const shouldReduceMotion = useReducedMotion();
-  const sectionRef = useRef<HTMLElement>(null);
-  const isAutoScrollingRef = useRef(false);
-  const autoScrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const desktopScrollRef = useRef<HTMLDivElement>(null);
+  const [activeMilestoneIdx, setActiveMilestoneIdx] = useState(0);
 
-  const total = MILESTONES.length;
-  const activeMilestone = MILESTONES[activeIdx];
-
-  const scrollToMilestone = useCallback(
-    (idx: number) => {
-      const targetIdx = Math.max(0, Math.min(idx, total - 1));
-      setActiveIdx(targetIdx);
-      if (sectionRef.current) {
-        isAutoScrollingRef.current = true;
-        if (autoScrollTimeoutRef.current) {
-          clearTimeout(autoScrollTimeoutRef.current);
-        }
-
-        const rect = sectionRef.current.getBoundingClientRect();
-        const currentScrollY = window.scrollY || window.pageYOffset;
-        const sectionTop = currentScrollY + rect.top;
-        const scrollableDistance = sectionRef.current.offsetHeight - window.innerHeight;
-
-        if (scrollableDistance > 0) {
-          const targetScroll = sectionTop + (targetIdx / (total - 1)) * scrollableDistance;
-          window.scrollTo({ top: targetScroll, behavior: 'smooth' });
-        }
-
-        autoScrollTimeoutRef.current = setTimeout(() => {
-          isAutoScrollingRef.current = false;
-        }, 700);
-      }
-    },
-    [total]
-  );
-
-  const handleNext = useCallback(() => {
-    scrollToMilestone(activeIdx + 1);
-  }, [activeIdx, scrollToMilestone]);
-
-  const handlePrev = useCallback(() => {
-    scrollToMilestone(activeIdx - 1);
-  }, [activeIdx, scrollToMilestone]);
-
-  // Framer Motion useScroll
   const { scrollYProgress } = useScroll({
-    target: sectionRef,
+    target: desktopScrollRef,
     offset: ['start start', 'end end'],
   });
 
-  // Dual Scroll Tracking (Window scroll + useScroll for 100% responsiveness)
   useEffect(() => {
-    const handleScroll = () => {
-      if (isAutoScrollingRef.current || !sectionRef.current) return;
-      const rect = sectionRef.current.getBoundingClientRect();
-      const scrollableDistance = sectionRef.current.offsetHeight - window.innerHeight;
-      if (scrollableDistance <= 0) return;
-
-      const scrolled = -rect.top;
-      const progress = Math.min(1, Math.max(0, scrolled / scrollableDistance));
-      const step = Math.min(total - 1, Math.max(0, Math.round(progress * (total - 1))));
-      setActiveIdx(step);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [total]);
-
-  useEffect(() => {
-    return scrollYProgress.on('change', (progress) => {
-      if (isAutoScrollingRef.current) return;
-      const step = Math.min(total - 1, Math.max(0, Math.round(progress * (total - 1))));
-      setActiveIdx(step);
+    return scrollYProgress.on('change', (latest) => {
+      const idx = Math.min(
+        MILESTONES.length - 1,
+        Math.max(0, Math.round(latest * (MILESTONES.length - 1)))
+      );
+      setActiveMilestoneIdx(idx);
     });
-  }, [scrollYProgress, total]);
+  }, [scrollYProgress]);
 
   return (
-    <div id="our-story" className="w-full bg-[#FAF5F2] select-none">
-      
+    <section
+      id="our-story"
+      className="relative w-full bg-gradient-to-b from-[#FAF6F4] via-[#FCF7F6] to-[#F9ECEF] select-none"
+      aria-label="TeesZone Our Story - From a Small Beginning to a Growing Apparel Brand"
+    >
       {/* =========================================================================
-          SCROLL-PINNED CINEMATIC MILESTONE SECTION (Mobile & Desktop)
-          - Runway height (280vh-320vh) matching TeamSection: Zero excessive blank space
-          - Sticky top-0 stage: Each scroll advances through cards 1 -> 6
-          - Only moves to next section after card 6 completes
+          1. DESKTOP VIEW (lg+): SCROLL-PINNED 100svh VIEWPORT
+          - Full width & height utilization with clean non-overlapping alignment
+          - Exact TeesZone emblem watermark in upper-right
           ========================================================================= */}
-      <section
-        ref={sectionRef}
-        className="relative w-full h-[280vh] sm:h-[320vh] bg-[#FAF5F2] select-none z-10"
-        aria-label="Interactive TeesZone Milestone Journey"
+      <div
+        ref={desktopScrollRef}
+        className="hidden lg:block relative w-full h-[220vh]"
       >
-        <div className="sticky top-0 h-screen h-[100dvh] max-h-[100dvh] w-full flex flex-col justify-between overflow-hidden outline-none pt-[72px] xs:pt-[80px] sm:pt-24 lg:pt-8 pb-3 sm:pb-6">
-          {/* 1. Desktop Cinematic Background Image Layer with Crossfade */}
-          <div className="hidden lg:block absolute inset-0 z-0 overflow-hidden pointer-events-none">
-            <div className="absolute inset-0 w-full h-full">
-              <AnimatePresence mode="popLayout">
-                <motion.img
-                  key={activeMilestone.id}
-                  src={activeMilestone.bgImage}
-                  alt={activeMilestone.title}
-                  initial={{ opacity: 0, scale: 1.04 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-                  className="w-full h-full object-cover object-center filter saturate-[1.08] contrast-[1.03]"
-                />
-              </AnimatePresence>
-            </div>
-
-            {/* Desktop Left-side Shaded Effect for Supreme Text Readability; Right side remains 100% crisp, clear and unblocked */}
-            <div className="absolute inset-y-0 left-0 w-[58%] xl:w-[52%] bg-gradient-to-r from-[#FAF5F2] via-[#FAF5F2]/95 sm:via-[#FAF5F2]/85 to-transparent pointer-events-none z-[1]" />
-            <div className="absolute top-0 left-0 w-[50%] h-20 bg-gradient-to-b from-[#FAF5F2] to-transparent pointer-events-none z-[1]" />
-            <div className="absolute bottom-0 left-0 w-[50%] h-24 bg-gradient-to-t from-[#FAF5F2] to-transparent pointer-events-none z-[1]" />
+        <div className="sticky top-0 h-[100svh] min-h-[680px] max-h-[1080px] w-full overflow-hidden flex flex-col justify-between">
+          {/* Exact TeesZone Emblem Watermark (Image Only, No Text) */}
+          <div
+            className="pointer-events-none absolute top-14 xl:top-16 right-[22%] xl:right-[24%] w-[180px] xl:w-[220px] opacity-[0.07] z-0"
+            aria-hidden="true"
+          >
+            <img
+              src="/assets/logo/teeszone-emblem.webp"
+              alt=""
+              className="w-full h-auto object-contain"
+              loading="lazy"
+            />
           </div>
 
-          {/* 2. Main Content Container */}
-          <div className="relative z-10 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-1 sm:pt-4 pb-1 lg:pb-6 flex-1 flex flex-col justify-start lg:justify-center">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-2 sm:gap-4 lg:gap-10 items-center">
-              
-              {/* =================================================================
-                  LEFT TEXT BLOCK: Correct mobile alignment & increased readable sizes
-                  - "OUR STORY" clearly visible below mobile navbar
-                  - Increased font sizes without increasing boldness
-                  ================================================================= */}
-              <div className="lg:col-span-7 xl:col-span-6 text-left space-y-2 sm:space-y-3.5 pt-0 max-w-2xl">
-                
-                {/* Clean "OUR STORY" Label - now fully visible below mobile navbar */}
-                <div className="flex items-center gap-2.5">
-                  <span className="w-6 sm:w-8 h-[2px] bg-[#80011F] rounded-full inline-block" />
-                  <span className="text-xs xs:text-sm uppercase font-heading font-bold tracking-[0.2em] text-[#80011F]">
-                    OUR STORY
-                  </span>
-                </div>
-
-                {/* Main Headline: Increased size without excessive boldness */}
-                <h2 className="text-[26px] xs:text-[30px] sm:text-4xl lg:text-[42px] xl:text-[48px] font-heading font-bold text-[#1A1D20] leading-[1.18] lg:leading-[1.22] xl:leading-[1.2] tracking-tight">
-                  From a Small<br className="hidden xs:inline" />{' '}
-                  Beginning to a<br className="hidden xs:inline" />{' '}
-                  <span className="text-[#80011F]">Growing Apparel Brand</span>
-                </h2>
-
-                {/* Burgundy Accent Bar */}
-                <div className="w-12 sm:w-14 h-[2.5px] sm:h-[3px] bg-[#80011F] rounded-full" />
-
-                {/* Subtitle: Increased font size, clean medium weight */}
-                <p className="text-[15px] xs:text-base lg:text-lg font-heading font-medium text-charcoal-700">
-                  Our Journey. Our Growth. Our Commitment.
-                </p>
-
-                {/* Dynamic Active Milestone Description: Prominent & Clean */}
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeMilestone.id}
-                    initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: shouldReduceMotion ? 0 : -8 }}
-                    transition={{ duration: 0.4, ease: 'easeOut' }}
-                    className="space-y-1 xs:space-y-1.5 sm:space-y-2.5 pt-0.5 sm:pt-1"
-                  >
-                    <div className="flex items-center gap-2 text-xs xs:text-sm sm:text-base uppercase font-heading font-semibold tracking-wider text-[#80011F]">
-                      <span>{activeMilestone.indexStr}</span>
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#80011F]" />
-                      <span>{activeMilestone.yearOrDate}</span>
-                    </div>
-                    <h3 className="text-lg xs:text-xl sm:text-2xl lg:text-2xl xl:text-3xl font-heading font-bold text-charcoal-900 leading-snug">
-                      {activeMilestone.title}
-                    </h3>
-                    <p className="text-[15px] xs:text-base sm:text-base lg:text-lg text-[#3A3D42] font-normal leading-relaxed max-w-xl">
-                      {activeMilestone.description}
-                    </p>
-                  </motion.div>
-                </AnimatePresence>
-
+          <div className="flex flex-col flex-1 min-h-0 relative z-10 w-full max-w-[1640px] mx-auto px-6 xl:px-10 pt-[88px] xl:pt-[96px] pb-6 xl:pb-10">
+            {/* A. UPPER-LEFT HEADING SECTION (clean 2-line layout matching home/about section scale) */}
+            <motion.div
+              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="relative z-20 max-w-[740px] space-y-1.5 shrink-0 pointer-events-none"
+            >
+              <div className="flex items-center gap-2.5">
+                <span className="w-8 h-[1.5px] bg-[#80011F] rounded-full inline-block" />
+                <span className="text-xs sm:text-sm uppercase font-heading font-bold tracking-[0.22em] text-[#80011F]">
+                  OUR STORY
+                </span>
               </div>
 
-              {/* Right area intentionally open to display the crystal-clear milestone imagery */}
-              <div className="hidden lg:block lg:col-span-5 xl:col-span-6 pointer-events-none" />
+              <h2 className="text-[32px] xl:text-[42px] 2xl:text-[46px] font-heading font-bold text-[#1A1D20] leading-[1.14] tracking-tight">
+                <span className="block whitespace-nowrap">
+                  From a Small Beginning to a
+                </span>
+                <span className="block text-[#80011F]">
+                  Growing Apparel Brand
+                </span>
+              </h2>
 
-            </div>
+              <p className="text-[15px] xl:text-[17px] 2xl:text-lg text-charcoal-700 font-normal leading-snug">
+                A journey of growth, expansion and trusted apparel solutions.
+              </p>
+            </motion.div>
 
-            {/* Mobile Milestone Image: Full-width enlarged image cleanly below text with top/bottom shaded fade */}
-            <div className="lg:hidden relative -mx-4 sm:-mx-6 w-[calc(100%+2rem)] sm:w-[calc(100%+3rem)] flex-1 min-h-[240px] max-h-[46vh] mt-4 flex items-center justify-center overflow-hidden pointer-events-none">
-              <AnimatePresence mode="popLayout">
-                <motion.img
-                  key={`mobile-${activeMilestone.id}`}
-                  src={activeMilestone.bgImage}
-                  alt={activeMilestone.title}
-                  initial={{ opacity: 0, scale: 1.02 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                  className="w-full h-full object-cover filter saturate-[1.08] contrast-[1.03]"
-                  style={{
-                    objectPosition: '94% center',
-                  }}
-                />
-              </AnimatePresence>
-              {/* Top & Bottom Shaded Effect */}
-              <div className="absolute top-0 inset-x-0 h-10 bg-gradient-to-b from-[#FAF5F2] via-[#FAF5F2]/70 to-transparent pointer-events-none z-[1]" />
-              <div className="absolute bottom-0 inset-x-0 h-12 bg-gradient-to-t from-[#FAF5F2] via-[#FAF5F2]/70 to-transparent pointer-events-none z-[1]" />
-            </div>
-          </div>
-
-          {/* 3. Bottom Controls Bar: Chevrons centered on mobile, right-aligned on desktop */}
-          <div className="relative z-20 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pb-3 sm:pb-4 flex items-center justify-center lg:justify-end">
-            <div className="flex items-center gap-1 sm:gap-2">
-              {/* Left Chevron Button: Zero border, zero background */}
-              <button
-                type="button"
-                onClick={handlePrev}
-                disabled={activeIdx === 0}
-                aria-label="Previous milestone"
-                className={`p-1 sm:p-1.5 text-[#80011F] hover:text-[#550015] bg-transparent border-0 shadow-none flex items-center justify-center active:scale-90 transition-all ${
-                  activeIdx === 0 ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'
-                }`}
+            {/* B. FULL-VIEWPORT RISING DIAGONAL TIMELINE STAGE */}
+            <div className="relative flex-1 min-h-0 w-full mt-1">
+              {/* Continuous Rising Tapered Burgundy Curve + Bold Arrowhead */}
+              <svg
+                viewBox="0 0 1400 600"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="absolute inset-0 w-full h-full pointer-events-none z-10"
+                preserveAspectRatio="none"
               >
-                <ChevronLeft className="w-6 h-6 sm:w-8 sm:h-8 stroke-[1.8]" />
-              </button>
+                <defs>
+                  <linearGradient id="timelineRibbonGrad" x1="0%" y1="90%" x2="100%" y2="35%">
+                    <stop offset="0%" stopColor="#DF7C90" stopOpacity="0.6" />
+                    <stop offset="22%" stopColor="#B82B4B" stopOpacity="0.92" />
+                    <stop offset="58%" stopColor="#930A2B" stopOpacity="0.98" />
+                    <stop offset="100%" stopColor="#660017" stopOpacity="1" />
+                  </linearGradient>
+                  <filter id="timelineShadow" x="-5%" y="-10%" width="110%" height="130%">
+                    <feDropShadow dx="0" dy="6" stdDeviation="6" floodColor="#5A0016" floodOpacity="0.2" />
+                  </filter>
+                  <clipPath id="timelineRevealClip">
+                    <motion.rect
+                      x="0"
+                      y="0"
+                      height="600"
+                      initial={{ width: shouldReduceMotion ? 1400 : 0 }}
+                      whileInView={{ width: 1400 }}
+                      viewport={{ once: true, amount: 0.1 }}
+                      transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1] }}
+                    />
+                  </clipPath>
+                </defs>
 
-              {/* Right Chevron Button: Zero border, zero background */}
-              <button
-                type="button"
-                onClick={handleNext}
-                disabled={activeIdx === total - 1}
-                aria-label="Next milestone"
-                className={`p-1 sm:p-1.5 text-[#80011F] hover:text-[#550015] bg-transparent border-0 shadow-none flex items-center justify-center active:scale-90 transition-all ${
-                  activeIdx === total - 1 ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'
-                }`}
+                <g clipPath="url(#timelineRevealClip)" filter="url(#timelineShadow)">
+                  {/* Tapered rising curve passing cleanly through all 7 date markers (y: 528 -> 264) */}
+                  <path
+                    d="
+                      M 0 532
+                      C 260 512, 620 452, 945 362
+                      C 1055 332, 1125 304, 1175 276
+                      L 1162 256
+                      L 1226 266
+                      L 1190 318
+                      L 1183 300
+                      C 1130 330, 1060 358, 955 390
+                      C 630 476, 260 520, 0 535.5
+                      Z
+                    "
+                    fill="url(#timelineRibbonGrad)"
+                  />
+                </g>
+              </svg>
+
+              {/* 7 STAGGERED MILESTONES ALONG THE RISING CURVE */}
+              {MILESTONES.map((m, idx) => {
+                const isLast = idx === MILESTONES.length - 1;
+                const isActive = idx === activeMilestoneIdx;
+
+                return (
+                  <div
+                    key={m.id}
+                    style={{
+                      left: `${m.leftPct}%`,
+                      top: `${m.curveYPct}%`,
+                    }}
+                    className={`absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center transition-[z-index] ${
+                      isActive ? 'z-30' : 'z-20'
+                    }`}
+                  >
+                    {/* Content Rising Above Each Date Marker */}
+                    <div className="absolute bottom-full left-1/2 -translate-x-1/2 flex flex-col items-center w-[148px] xl:w-[168px] 2xl:w-[184px] text-center">
+                      {/* Heading + Short Description */}
+                      <motion.div
+                        animate={{
+                          scale: shouldReduceMotion ? 1 : isActive ? 1.06 : 1,
+                          y: shouldReduceMotion ? 0 : isActive ? -5 : 0,
+                        }}
+                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                        className="mb-1.5 space-y-0.5"
+                      >
+                        <h3 className="text-[13.5px] xl:text-[15px] 2xl:text-[16.5px] font-heading font-bold text-[#80011F] leading-tight">
+                          {m.title}
+                        </h3>
+                        <p className="text-[11.5px] xl:text-[13px] 2xl:text-[14px] text-[#3A3D42] font-normal leading-snug">
+                          {m.description}
+                        </p>
+                      </motion.div>
+
+                      {/* Circular Milestone Image (enlarges smoothly on scroll) */}
+                      <motion.div
+                        animate={{
+                          scale: shouldReduceMotion ? 1 : isActive ? 1.16 : 1,
+                          y: shouldReduceMotion ? 0 : isActive ? -3 : 0,
+                        }}
+                        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                        className={`rounded-full p-[3px] bg-white transition-shadow duration-300 ${
+                          isActive
+                            ? 'shadow-[0_14px_30px_rgba(128,1,31,0.28)] ring-2 ring-[#80011F]/55'
+                            : isLast
+                              ? 'shadow-[0_8px_20px_rgba(90,0,22,0.16)] ring-1 ring-[#80011F]/35'
+                              : 'shadow-[0_8px_20px_rgba(90,0,22,0.16)] ring-1 ring-[#80011F]/15'
+                        } ${m.imgSizeClass} overflow-hidden shrink-0`}
+                      >
+                        <img
+                          src={m.image}
+                          alt={`${m.yearOrDate} - ${m.title}`}
+                          className="w-full h-full rounded-full object-cover object-center"
+                          loading="lazy"
+                        />
+                      </motion.div>
+
+                      {/* Thin Vertical Dotted Burgundy Connector */}
+                      <div
+                        className="w-[1.5px] h-3 xl:h-4 2xl:h-5 border-l-2 border-dotted border-[#80011F]/70 my-0.5"
+                        aria-hidden="true"
+                      />
+                    </div>
+
+                    {/* Circular Burgundy Date Marker (progressively larger + active enlarge) */}
+                    <motion.div
+                      animate={{
+                        scale: shouldReduceMotion ? 1 : isActive ? 1.12 : 1,
+                      }}
+                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      className={`${m.dateSizeClass} rounded-full bg-gradient-to-br from-[#9C1436] to-[#6E001A] text-white flex items-center justify-center text-center px-1 shadow-[0_6px_16px_rgba(128,1,31,0.3)] ring-[2.5px] ring-[#FAF6F4]`}
+                    >
+                      <span className="font-heading font-bold uppercase leading-tight tracking-wide">
+                        {m.yearOrDate}
+                      </span>
+                    </motion.div>
+                  </div>
+                );
+              })}
+
+              {/* D. FINAL ELEMENT: "THE JOURNEY CONTINUES..." CLEANLY TO THE RIGHT OF THE ARROWHEAD */}
+              <motion.div
+                initial={{ opacity: 0, x: shouldReduceMotion ? 0 : 12 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.6, delay: shouldReduceMotion ? 0 : 0.45 }}
+                className="absolute left-[88.5%] right-0 top-[40%] xl:top-[39%] z-30 text-left pr-2"
               >
-                <ChevronRight className="w-6 h-6 sm:w-8 sm:h-8 stroke-[1.8]" />
-              </button>
+                <div className="flex items-start gap-2">
+                  <JourneyContinuesMotif className="w-7 h-7 xl:w-8 xl:h-8 shrink-0 mt-0.5" />
+                  <div>
+                    <p className="text-[15px] xl:text-[17px] font-serif italic font-semibold text-[#80011F] leading-snug tracking-tight">
+                      The Journey
+                      <span className="block">Continues...</span>
+                    </p>
+                    <p className="text-[11px] xl:text-[12px] text-charcoal-700 font-serif italic mt-1 leading-snug">
+                      More milestones ahead in the coming years.
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* =========================================================================
-          SECTION: OUR VISION FOR THE FUTURE
+          2. MOBILE & TABLET VIEW (< lg): CLEAR, CRISP ALTERNATING MILESTONE JOURNEY
+          - Valid explicit image dimensions so every circular image is crisp & visible
+          - Guaranteed visibility without clipped or stuck opacity
           ========================================================================= */}
-      <section className="relative w-full bg-gradient-to-br from-[#80011F] via-[#570016] to-[#3D000F] text-white py-16 sm:py-20 lg:py-24 overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none opacity-20">
-          <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-white/10 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-white/10 rounded-full blur-3xl" />
+      <div className="block lg:hidden relative z-10 w-full max-w-xl mx-auto px-4 sm:px-6 pt-10 sm:pt-12 pb-14 sm:pb-16 overflow-hidden">
+        {/* Exact TeesZone Emblem Watermark on Mobile */}
+        <div
+          className="pointer-events-none absolute top-4 right-4 w-28 sm:w-36 opacity-[0.06] z-0"
+          aria-hidden="true"
+        >
+          <img
+            src="/assets/logo/teeszone-emblem.webp"
+            alt=""
+            className="w-full h-auto object-contain"
+            loading="lazy"
+          />
         </div>
 
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 sm:space-y-8">
-          
-          <motion.div
-            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6 }}
-            className="flex items-center justify-center gap-3"
-          >
-            <span className="w-8 sm:w-12 h-[1.5px] bg-rose-200/50 rounded-full" />
-            <span className="text-xs uppercase tracking-[0.25em] font-extrabold text-rose-200">
-              LOOKING AHEAD
+        {/* Mobile Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.45 }}
+          className="relative z-10 text-center space-y-1.5 mb-8"
+        >
+          <div className="flex items-center justify-center gap-2.5">
+            <span className="w-6 h-[1.5px] bg-[#80011F] rounded-full inline-block" />
+            <span className="text-[11px] uppercase font-heading font-bold tracking-[0.2em] text-[#80011F]">
+              OUR STORY
             </span>
-            <span className="w-8 sm:w-12 h-[1.5px] bg-rose-200/50 rounded-full" />
-          </motion.div>
+            <span className="w-6 h-[1.5px] bg-[#80011F] rounded-full inline-block" />
+          </div>
 
-          <motion.h3
-            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black text-white tracking-tight leading-tight"
-          >
-            Our Vision for the Future
-          </motion.h3>
+          <h2 className="text-[22px] min-[375px]:text-[25px] sm:text-3xl font-heading font-bold text-[#1A1D20] leading-[1.18] tracking-tight">
+            From a Small Beginning to a
+            <span className="block text-[#80011F]">Growing Apparel Brand</span>
+          </h2>
 
-          <motion.p
-            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.75, delay: 0.2 }}
-            className="text-base sm:text-lg lg:text-xl text-rose-100/90 font-normal leading-relaxed max-w-3xl mx-auto"
-          >
-            From our first steps in Chennai to our expanding presence across South India, TeesZone remains committed to delivering quality-driven custom apparel manufacturing, corporate uniforms, promotional T-shirts, and personalized clothing solutions.
-          </motion.p>
+          <p className="text-xs min-[375px]:text-sm text-charcoal-700 font-normal leading-relaxed max-w-sm mx-auto">
+            A journey of growth, expansion and trusted apparel solutions.
+          </p>
+        </motion.div>
 
+        {/* Mobile Milestones (Clear Alternating Layout) */}
+        <div className="relative z-10 space-y-5 sm:space-y-6">
+          {MILESTONES.map((m, idx) => {
+            const isImageLeft = idx % 2 === 0;
+            const hasConnector = idx < MILESTONES.length - 1;
+
+            return (
+              <div key={m.id} className="relative">
+                <motion.div
+                  initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.08 }}
+                  transition={{ duration: 0.45, ease: 'easeOut' }}
+                  className={`flex items-center gap-4 sm:gap-5 ${
+                    isImageLeft ? 'flex-row text-left' : 'flex-row-reverse text-right'
+                  }`}
+                >
+                  {/* Circular Milestone Image with explicit crisp sizing */}
+                  <div className="w-20 h-20 min-[375px]:w-24 min-[375px]:h-24 sm:w-28 sm:h-28 rounded-full p-[3px] bg-white shadow-[0_8px_20px_rgba(90,0,22,0.16)] ring-1 ring-[#80011F]/25 overflow-hidden shrink-0">
+                    <img
+                      src={m.image}
+                      alt={`${m.yearOrDate} - ${m.title}`}
+                      className="w-full h-full rounded-full object-cover object-center"
+                      loading="eager"
+                    />
+                  </div>
+
+                  {/* Date Pill + Heading + Description */}
+                  <div
+                    className={`flex-1 min-w-0 space-y-1 flex flex-col ${
+                      isImageLeft ? 'items-start' : 'items-end'
+                    }`}
+                  >
+                    <span className="inline-block px-3 py-0.5 rounded-full bg-gradient-to-r from-[#9C1436] to-[#6E001A] text-white text-[10px] min-[375px]:text-[11px] font-heading font-bold uppercase tracking-wider shadow-xs">
+                      {m.yearOrDate}
+                    </span>
+                    <h3 className="text-[15px] min-[375px]:text-base sm:text-lg font-heading font-bold text-[#80011F] leading-snug">
+                      {m.title}
+                    </h3>
+                    <p className="text-xs min-[375px]:text-[13px] sm:text-sm text-[#3A3D42] font-normal leading-relaxed">
+                      {m.description}
+                    </p>
+                  </div>
+                </motion.div>
+
+                {/* Subtle Curved Dotted Transition Between Milestones */}
+                {hasConnector && (
+                  <div
+                    className="flex justify-center pt-3 pointer-events-none"
+                    aria-hidden="true"
+                  >
+                    <svg
+                      viewBox="0 0 120 22"
+                      fill="none"
+                      className={`w-20 h-4 opacity-55 ${
+                        isImageLeft ? '' : '-scale-x-100'
+                      }`}
+                    >
+                      <path
+                        d="M14 4 C 44 19, 76 5, 106 18"
+                        stroke="#80011F"
+                        strokeWidth="1.5"
+                        strokeDasharray="3 4"
+                        strokeLinecap="round"
+                      />
+                      <circle cx="14" cy="4" r="2" fill="#80011F" />
+                      <circle cx="106" cy="18" r="2" fill="#80011F" />
+                    </svg>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+
+          {/* Mobile Final Continuation Element */}
           <motion.div
-            initial={{ opacity: 0, scale: shouldReduceMotion ? 1 : 0.98 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            className="pt-4 max-w-2xl mx-auto"
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.45 }}
+            className="pt-4 flex flex-col items-center text-center"
           >
-            <div className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-white/10 backdrop-blur-sm border border-white/15 shadow-xl">
-              <p className="text-base sm:text-lg lg:text-xl font-heading font-bold text-white italic leading-relaxed">
-                &ldquo;We are not just expanding our locations. We are building lasting partnerships, empowering brands, and elevating the way businesses experience customized apparel.&rdquo;
-              </p>
+            <div className="inline-flex items-center gap-3">
+              <JourneyContinuesMotif className="w-7 h-7 shrink-0" />
+              <div className="text-left">
+                <p className="text-base font-serif italic font-semibold text-[#80011F] leading-tight">
+                  The Journey Continues...
+                </p>
+                <p className="text-xs text-charcoal-700 font-serif italic">
+                  More milestones ahead in the coming years.
+                </p>
+              </div>
             </div>
           </motion.div>
-
         </div>
-      </section>
-
-    </div>
+      </div>
+    </section>
   );
 };
 

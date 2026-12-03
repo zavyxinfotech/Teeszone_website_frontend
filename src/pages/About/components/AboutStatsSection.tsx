@@ -22,17 +22,17 @@ const AnimatedStat: React.FC<StatItemProps> = ({
   isTextOnly = false,
   textVal = '',
 }) => {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(endVal);
+  const hasAnimatedRef = useRef(false);
 
   useEffect(() => {
     if (!trigger) {
-      setCount(0);
       return;
     }
 
-    if (isTextOnly) return;
+    if (isTextOnly || hasAnimatedRef.current) return;
+    hasAnimatedRef.current = true;
 
-    
     const duration = 1600; // ms
     const startTime = performance.now();
 
@@ -69,7 +69,7 @@ const AnimatedStat: React.FC<StatItemProps> = ({
         </p>
 
         {/* Label Text */}
-        <p className="text-xs sm:text-sm md:text-base lg:text-[17px] font-heading font-bold text-charcoal-700 tracking-wide mt-1 sm:mt-2 whitespace-nowrap">
+        <p className="text-xs sm:text-sm md:text-[15px] xl:text-base font-heading font-bold text-charcoal-700 tracking-wide leading-snug mt-1 sm:mt-2">
           {label}
         </p>
       </div>
@@ -79,10 +79,17 @@ const AnimatedStat: React.FC<StatItemProps> = ({
 
 const statsList = [
   {
-    id: 'garments',
-    endVal: 10,
-    suffix: ' Lakhs+',
-    label: 'Garments Delivered',
+    id: 'clients',
+    endVal: 400,
+    suffix: '+',
+    label: 'Clients',
+    icon: <Users className="w-6 h-6 sm:w-10 sm:h-10 text-[#80011F] stroke-[2.2]" />,
+  },
+  {
+    id: 'output',
+    endVal: 100,
+    suffix: 'K+',
+    label: 'Monthly Production Output',
     icon: (
       <svg
         className="w-6 h-6 sm:w-10 sm:h-10 text-[#80011F] stroke-[2.2]"
@@ -98,26 +105,19 @@ const statsList = [
     ),
   },
   {
-    id: 'clients',
-    endVal: 500,
-    suffix: '+',
-    label: 'Happy Clients',
-    icon: <Users className="w-6 h-6 sm:w-10 sm:h-10 text-[#80011F] stroke-[2.2]" />,
-  },
-  {
-    id: 'variants',
-    endVal: 20,
-    suffix: '+',
-    label: 'Product Variants',
+    id: 'sampling',
+    isTextOnly: true,
+    textVal: '48-Hour',
+    endVal: 48,
+    suffix: '',
+    label: 'Sampling',
     icon: <Layers className="w-6 h-6 sm:w-10 sm:h-10 text-[#80011F] stroke-[2.2]" />,
   },
   {
-    id: 'delivery',
-    isTextOnly: true,
-    textVal: 'Pan-India',
-    endVal: 1,
-    suffix: '',
-    label: 'Delivery Across India',
+    id: 'wash-cycles',
+    endVal: 100,
+    suffix: '+',
+    label: 'Commercial Wash Cycles',
     icon: <MapPin className="w-6 h-6 sm:w-10 sm:h-10 text-[#80011F] stroke-[2.2]" />,
   },
 ];

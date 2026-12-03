@@ -119,35 +119,35 @@ export const GalleryHeroCinematic: React.FC = () => {
 
         {/* Description matching Home Page */}
         <p className="mt-4 sm:mt-5 text-lg sm:text-xl lg:text-[20px] text-charcoal-700 max-w-2xl mx-auto leading-relaxed font-normal">
-          Take an inside look at our state-of-the-art Tiruppur manufacturing plant, high-precision
-          branding techniques, and bespoke apparel delivered for 500+ businesses across India.
+          Explore our customised corporate polo T-shirts, corporate uniforms, branding techniques
+          and bulk apparel projects tailored for businesses and institutions across India.
         </p>
 
-        {/* Quick Metrics Bar - Clean Cards with Home Page Styling */}
+        {/* Quick Capabilities Bar - Verified Value Highlights */}
         <div className="mt-6 sm:mt-8 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 max-w-3xl mx-auto">
           <div className="bg-white/90 backdrop-blur-md rounded-2xl p-3 sm:p-4 text-center border border-charcoal-200/50 shadow-soft">
-            <span className="block text-2xl sm:text-3xl font-heading font-bold text-burgundy-700">
-              100K+
+            <span className="block text-base sm:text-lg font-heading font-bold text-burgundy-700">
+              Corporate Polos
             </span>
-            <span className="text-[11px] sm:text-xs text-charcoal-700 font-medium">Monthly Output</span>
+            <span className="text-[11px] sm:text-xs text-charcoal-700 font-medium">Custom Fabrics &amp; Fits</span>
           </div>
           <div className="bg-white/90 backdrop-blur-md rounded-2xl p-3 sm:p-4 text-center border border-charcoal-200/50 shadow-soft">
-            <span className="block text-2xl sm:text-3xl font-heading font-bold text-burgundy-700">
-              500+
+            <span className="block text-base sm:text-lg font-heading font-bold text-burgundy-700">
+              Uniforms
             </span>
-            <span className="text-[11px] sm:text-xs text-charcoal-700 font-medium">Trusted Clients</span>
+            <span className="text-[11px] sm:text-xs text-charcoal-700 font-medium">Embroidery &amp; Print</span>
           </div>
           <div className="bg-white/90 backdrop-blur-md rounded-2xl p-3 sm:p-4 text-center border border-charcoal-200/50 shadow-soft">
-            <span className="block text-2xl sm:text-3xl font-heading font-bold text-burgundy-700">
-              100%
+            <span className="block text-base sm:text-lg font-heading font-bold text-burgundy-700">
+              Bulk Orders
             </span>
-            <span className="text-[11px] sm:text-xs text-charcoal-700 font-medium">Tiruppur Hub</span>
+            <span className="text-[11px] sm:text-xs text-charcoal-700 font-medium">Structured Sizing</span>
           </div>
           <div className="bg-white/90 backdrop-blur-md rounded-2xl p-3 sm:p-4 text-center border border-charcoal-200/50 shadow-soft">
-            <span className="block text-2xl sm:text-3xl font-heading font-bold text-burgundy-700">
-              48h
+            <span className="block text-base sm:text-lg font-heading font-bold text-burgundy-700">
+              Quality Checks
             </span>
-            <span className="text-[11px] sm:text-xs text-charcoal-700 font-medium">Fast Sampling</span>
+            <span className="text-[11px] sm:text-xs text-charcoal-700 font-medium">Sample Approval</span>
           </div>
         </div>
       </motion.div>
