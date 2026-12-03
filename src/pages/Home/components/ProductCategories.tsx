@@ -14,6 +14,7 @@ const HOMEPAGE_CARD_TITLES: Record<ProductCategory, string> = {
 const HOMEPAGE_CARD_IMAGES: Partial<Record<ProductCategory, string>> = {
   corporate: '/assets/images/home/collection-corporate.webp',
   blank: '/assets/images/home/collection-blank.webp',
+  school: '/assets/images/home/collection-school.webp',
   'promotional-events': '/assets/images/home/collection-promotional.webp',
   'sports-academics': '/assets/images/home/collection-sports.webp',
 };
@@ -105,9 +106,9 @@ export const ProductCategories: React.FC = () => {
             >
               <Link
                 to={`/category/${item.category}`}
-                className="group block p-2.5 sm:p-3 hover:-translate-y-1.5 transition-all duration-300"
+                className="group block p-2 sm:p-2.5 hover:-translate-y-1.5 transition-all duration-300"
               >
-                <div className="relative aspect-square h-[160px] sm:h-[180px] md:h-[200px] lg:h-[210px] w-full flex items-center justify-center mb-3 overflow-hidden rounded-2xl bg-warm-50/60 p-3 border border-burgundy-50/50 group-hover:border-burgundy-200 transition-colors">
+                <div className="relative h-[200px] sm:h-[220px] md:h-[245px] lg:h-[265px] w-full flex items-center justify-center mb-3 overflow-hidden bg-transparent">
                   <img
                     src={HOMEPAGE_CARD_IMAGES[item.category] ?? item.image}
                     alt={HOMEPAGE_CARD_TITLES[item.category] ?? item.name}

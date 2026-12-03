@@ -144,10 +144,10 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
     <div className="flex flex-col min-h-screen bg-[#FFFDF9]">
       {/* 1. HERO WITH LUXURY SATIN BACKDROP (Exact Layout from Reference Image 2) */}
       <section className="relative w-full pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24 overflow-hidden bg-[#FAF6F4] select-none">
-        {/* Full-width Luxury Flowing Satin Background (Image 1) */}
+        {/* Full-width Category Hero Background */}
         <div className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden">
-          <img loading="lazy" decoding="async" src="/assets/images/products/product-details-hero-bg.webp"
-            alt="Products Details Hero Background"
+          <img loading="lazy" decoding="async" src={category.heroBg}
+            alt={`${category.title} Hero Background`}
             className="w-full h-full object-cover object-[72%_center] lg:object-center pointer-events-none select-none"
           />
           {/* Subtle ambient light gradient for optimal text contrast on left */}

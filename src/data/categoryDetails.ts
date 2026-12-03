@@ -8,6 +8,7 @@ export interface CategoryDetail {
   tagline: string;
   metaDescription: string;
   heroImage: string;
+  heroBg: string;
   gsmRange: string;
   moq: string;
   samplingTime: string;
@@ -31,6 +32,7 @@ export const categoryDetails: Record<ProductCategory, CategoryDetail> = {
     metaDescription:
       'Custom corporate polo T-shirts with fabric, colour and branding options for businesses. Share your quantity and specifications for a quotation.',
     heroImage: '/assets/products/polo-cream.webp',
+    heroBg: '/assets/images/products/bg-corporate.webp',
     gsmRange: '220 - 260 GSM',
     moq: '50 Pieces per colorway',
     samplingTime: '24 - 48 Hours',
@@ -111,6 +113,7 @@ export const categoryDetails: Record<ProductCategory, CategoryDetail> = {
     metaDescription:
       'Buy wholesale blank t-shirts in Tiruppur. 180-240 GSM 100% combed cotton, drop shoulder oversized cuts, tear-away tags, ready for screen printing & DTF.',
     heroImage: '/assets/products/oversized-maroon.webp',
+    heroBg: '/assets/images/products/bg-blank.webp',
     gsmRange: '180 - 240 GSM',
     moq: '50 Pieces per colorway',
     samplingTime: 'Immediate Dispatch',
@@ -191,6 +194,7 @@ export const categoryDetails: Record<ProductCategory, CategoryDetail> = {
     metaDescription:
       'Direct factory school uniform manufacturer in Tiruppur. Premium school polos, PE sports t-shirts, house tees, and university merchandise with embroidered school crests.',
     heroImage: '/assets/products/polo-maroon.webp',
+    heroBg: '/assets/images/products/bg-school.webp',
     gsmRange: '200 - 240 GSM',
     moq: '50 Pieces per colorway',
     samplingTime: '24 - 48 Hours',
@@ -271,6 +275,7 @@ export const categoryDetails: Record<ProductCategory, CategoryDetail> = {
     metaDescription:
       'Bulk promotional t-shirts and event merchandise manufacturer in Tiruppur. Express rush delivery, vibrant screen printing, and DTF graphics for corporate campaigns.',
     heroImage: '/assets/products/hoodie-white.webp',
+    heroBg: '/assets/images/products/bg-promotional.webp',
     gsmRange: '160 - 320 GSM',
     moq: '50 Pieces per order',
     samplingTime: '24 Hours',
@@ -351,6 +356,7 @@ export const categoryDetails: Record<ProductCategory, CategoryDetail> = {
     metaDescription:
       'Manufacturer of custom sports jerseys, athletic apparel, and sublimation kits in Tiruppur. Moisture-wicking dry-fit polyester for schools, colleges & varsity squads.',
     heroImage: '/assets/products/sportswear-jersey.webp',
+    heroBg: '/assets/images/products/bg-sports.webp',
     gsmRange: '150 - 190 GSM',
     moq: '50 Pieces per colorway',
     samplingTime: '24 - 48 Hours',
