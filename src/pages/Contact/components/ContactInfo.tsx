@@ -221,12 +221,14 @@ export const ContactInfo: React.FC = () => {
                 >
                   {companyContact.phoneDisplay}
                 </a>
-                <a
-                  href={`tel:${companyContact.phoneSecondary.replace(/\s+/g, '')}`}
-                  className="block text-base sm:text-lg lg:text-xl font-heading font-bold text-white hover:text-[#FFC1D0] transition-colors leading-tight"
-                >
-                  {companyContact.phoneSecondary}
-                </a>
+                {companyContact.phoneSecondary && companyContact.phoneSecondary !== companyContact.phoneDisplay && (
+                  <a
+                    href={`tel:${companyContact.phoneSecondary.replace(/\s+/g, '')}`}
+                    className="block text-base sm:text-lg lg:text-xl font-heading font-bold text-white hover:text-[#FFC1D0] transition-colors leading-tight"
+                  >
+                    {companyContact.phoneSecondary}
+                  </a>
+                )}
               </div>
               <div className="text-xs text-rose-100/90 font-normal pt-1 flex items-center justify-center gap-1.5 leading-snug">
                 <Clock className="w-3.5 h-3.5 text-[#FFC1D0] shrink-0" />
@@ -310,12 +312,14 @@ export const ContactInfo: React.FC = () => {
                 >
                   {companyContact.phoneDisplay}
                 </a>
-                <a
-                  href={`tel:${companyContact.phoneSecondary.replace(/\s+/g, '')}`}
-                  className="block text-sm sm:text-base font-heading font-bold text-white hover:text-[#FFC1D0] transition-colors leading-tight"
-                >
-                  {companyContact.phoneSecondary}
-                </a>
+                {companyContact.phoneSecondary && companyContact.phoneSecondary !== companyContact.phoneDisplay && (
+                  <a
+                    href={`tel:${companyContact.phoneSecondary.replace(/\s+/g, '')}`}
+                    className="block text-sm sm:text-base font-heading font-bold text-white hover:text-[#FFC1D0] transition-colors leading-tight"
+                  >
+                    {companyContact.phoneSecondary}
+                  </a>
+                )}
               </div>
               <div className="text-[10.5px] text-rose-100/90 font-normal pt-1 flex items-start gap-1 leading-snug">
                 <Clock className="w-3 h-3 text-[#FFC1D0] shrink-0 mt-0.5" />

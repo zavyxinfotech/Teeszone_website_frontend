@@ -217,12 +217,8 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
 
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left Content Column matching Reference Image 2 */}
-            <div
-              className={`${
-                slug === 'blank' ? 'lg:col-span-8' : 'lg:col-span-7'
-              } space-y-4 sm:space-y-5 text-left`}
-            >
+            {/* Left Content Column */}
+            <div className="lg:col-span-8 space-y-4 sm:space-y-5 text-left">
               {/* Badge Pill with Sparkle (Positioned at Top) */}
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FCECEF]/90 border border-[#80011F]/20 text-burgundy-700 text-xs sm:text-sm font-heading font-bold tracking-wider uppercase shadow-2xs">
                 <Sparkles className="w-3.5 h-3.5 text-burgundy-700" />
@@ -288,17 +284,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
               </div>
             </div>
 
-            {/* Right Hero Image Column: Garment Cutout (Removed on Blank Apparel; Badge Removed Across All Pages) */}
-            {slug !== 'blank' && (
-              <div className="lg:col-span-5 flex flex-col items-center justify-center relative">
-                <div className="relative w-full max-w-[340px] xs:max-w-[400px] sm:max-w-[460px] lg:max-w-[500px] xl:max-w-[540px] flex items-center justify-center">
-                  <img loading="lazy" decoding="async" src={category.heroImage}
-                    alt={category.title}
-                    className="w-full h-auto max-h-[380px] xs:max-h-[440px] sm:max-h-[500px] lg:max-h-[540px] object-contain relative z-10 transition-transform duration-700 hover:scale-105 drop-shadow-[0_22px_36px_rgba(88,8,25,0.24)]"
-                  />
-                </div>
-              </div>
-            )}
+            {/* T-shirt hero cutout removed across all product details pages */}
 
             {/* Mobile View: Vertical Metrics & Full-Width Action Buttons */}
             <div className="sm:hidden col-span-1 space-y-4 pt-2">

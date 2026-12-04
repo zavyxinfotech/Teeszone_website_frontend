@@ -300,12 +300,12 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                     </motion.div>
                   </div>
 
-                  {/* DESKTOP T-SHIRT VISUAL: Enlarged and balanced right beside text */}
+                  {/* DESKTOP VISUAL: Team Apparel Quartet */}
                   <div className="lg:col-span-6 flex items-center justify-center pointer-events-none">
                     <img
-                      src="/assets/images/about/about-hero-apparel-trio.webp"
-                      alt="TeesZone Branded Apparel Collection - Polo, Hoodie and Sports Tee"
-                      className="w-full max-w-[600px] xl:max-w-[680px] h-auto max-h-[72svh] xl:max-h-[78svh] object-contain object-center drop-shadow-[0_10px_18px_rgba(70,0,20,0.10)]"
+                      src="/assets/images/about/about-hero-team-quartet.webp"
+                      alt="TeesZone Branded Apparel Collection - Polo, Hoodie, Sports Jersey and Blank Tee"
+                      className="w-full max-w-[600px] xl:max-w-[680px] h-auto max-h-[72svh] xl:max-h-[78svh] object-contain object-center rounded-3xl drop-shadow-[0_10px_18px_rgba(70,0,20,0.12)]"
                       loading="eager"
                     />
                   </div>
@@ -340,7 +340,7 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                     </motion.p>
                   </div>
 
-                  {/* Hero Image: Enlarged Transparent Apparel Trio */}
+                  {/* Hero Image: Team Apparel Quartet */}
                   <motion.div
                     initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -348,9 +348,9 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                     className="w-full max-w-[400px] sm:max-w-[460px] h-[34svh] min-[375px]:h-[37svh] max-h-[360px] min-h-[200px] shrink-0 flex items-center justify-center"
                   >
                     <img
-                      src="/assets/images/about/about-hero-apparel-trio.webp"
-                      alt="TeesZone Branded Apparel Collection - Polo, Hoodie and Sports Tee"
-                      className="w-full h-full object-contain object-center drop-shadow-[0_8px_16px_rgba(70,0,20,0.10)]"
+                      src="/assets/images/about/about-hero-team-quartet.webp"
+                      alt="TeesZone Branded Apparel Collection - Polo, Hoodie, Sports Jersey and Blank Tee"
+                      className="w-full h-full object-contain object-center rounded-2xl drop-shadow-[0_8px_16px_rgba(70,0,20,0.12)]"
                       loading="eager"
                     />
                   </motion.div>

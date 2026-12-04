@@ -12,11 +12,11 @@ export const navigationLinks: NavItem[] = [
 ];
 
 export const companyContact = {
-  phone: '+91 99446 87485',
-  phoneDisplay: '+91 99446 87485',
-  phoneSecondary: '+91 75500 67704',
-  whatsapp: '919944687485',
-  whatsappDisplay: '+91 99446 87485',
+  phone: '+91 77500 67704',
+  phoneDisplay: '+91 77500 67704',
+  phoneSecondary: '+91 77500 67704',
+  whatsapp: '917750067704',
+  whatsappDisplay: '+91 77500 67704',
   email: 'info@teeszone.in',
   legalEntity: 'TEESZONE CLOTHING PRIVATE LIMITED',
   gstin: '33AAMCT4535C1ZI',

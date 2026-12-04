@@ -61,14 +61,14 @@ export const ProductCategoryCard: React.FC<ProductCategoryCardProps> = ({
         loading="lazy"
       />
 
-      {/* 2. Main Central Visual: Fashion Model on Top of Wave */}
-      <div className="relative z-10 w-full flex-1 flex items-end justify-center overflow-hidden pt-2 sm:pt-6 pb-1 sm:pb-2">
+      {/* 2. Main Central Visual: Product Showcase Image */}
+      <div className="relative z-10 w-full flex-1 flex items-center justify-center overflow-hidden pt-1 sm:pt-2 pb-1 sm:pb-2">
         <motion.img
           src={card.image}
-          alt={`TeesZone ${card.title} custom apparel worn by model`}
+          alt={`TeesZone ${card.title} custom apparel`}
           whileHover={shouldReduceMotion ? {} : { scale: 1.04 }}
           transition={{ duration: 0.4, ease: 'easeOut' }}
-          className="w-full h-full max-h-[160px] xs:max-h-[180px] sm:max-h-[340px] lg:max-h-[370px] object-contain object-bottom pointer-events-none select-none drop-shadow-[0_12px_22px_rgba(0,0,0,0.09)]"
+          className="w-full h-full max-h-[165px] xs:max-h-[185px] sm:max-h-[330px] lg:max-h-[360px] object-cover object-top rounded-2xl pointer-events-none select-none drop-shadow-[0_12px_22px_rgba(0,0,0,0.09)]"
           loading="lazy"
         />
       </div>

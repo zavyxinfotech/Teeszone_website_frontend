@@ -2,12 +2,15 @@ import React from 'react';
 import { MapPin, ExternalLink } from 'lucide-react';
 
 export const LocationMap: React.FC = () => {
-  const googleMapsUrl = 'https://www.google.com/maps/search/?api=1&query=TeesZone+Texvalley+Erode';
+  const googleMapsUrl =
+    'https://www.google.com/maps/search/?api=1&query=TeesZone+Clothing+Private+Limited,+Texvalley,+Chithode,+Erode,+Tamil+Nadu+638102';
+  const googleMapsEmbedUrl =
+    'https://maps.google.com/maps?q=TeesZone+Clothing+Private+Limited,+Texvalley,+Chithode,+Erode,+Tamil+Nadu+638102&t=&z=17&ie=UTF8&iwloc=B&output=embed';
 
   return (
     <div className="bg-white rounded-3xl p-3.5 sm:p-8 md:p-9 flex flex-col justify-start h-auto lg:h-full">
       <div>
-        {/* Header matching Image 2 */}
+        {/* Header */}
         <div className="mb-4 sm:mb-5">
           <div className="flex items-center gap-2 mb-1">
             <MapPin className="w-5 h-5 text-burgundy-700 shrink-0" />
@@ -15,20 +18,19 @@ export const LocationMap: React.FC = () => {
               Visit Our <span className="text-burgundy-700">Corporate Office</span>
             </h3>
           </div>
-          <p className="text-xs sm:text-sm text-charcoal-600">
-            Find us at Texvalley — South India's premium wholesale textile market hub.
-          </p>
         </div>
 
-        {/* Google Map Image with Exact TeesZone Location Pin */}
-        <div className="relative rounded-2xl overflow-hidden mb-4 sm:mb-5 group">
-          <img
-            src="/assets/images/contact-google-map.webp"
-            alt="Google Map location of TeesZone Corporate Office at Texvalley, Erode"
-            className="w-full h-52 sm:h-60 object-cover object-center"
-            loading="eager"
+        {/* Interactive Google Map pinned to TeesZone Corporate Office inside Texvalley */}
+        <div className="relative rounded-2xl overflow-hidden mb-4 sm:mb-5 border border-burgundy-100/70 shadow-xs bg-warm-50">
+          <iframe
+            title="TeesZone Corporate Office Location at Texvalley, Erode"
+            src={googleMapsEmbedUrl}
+            className="w-full h-56 sm:h-64 border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
           />
-          
+
           {/* Top-Left: Open in Maps Button */}
           <a
             href={googleMapsUrl}
@@ -38,38 +40,6 @@ export const LocationMap: React.FC = () => {
           >
             <span>Open in Maps</span>
             <ExternalLink className="w-3.5 h-3.5" />
-          </a>
-
-          {/* Exact Location Pin Marker for TeesZone Corporate Office at Fortune City */}
-          <a
-            href={googleMapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="absolute left-[65%] top-[43%] -translate-x-1/2 -translate-y-full z-20 flex flex-col items-center group/pin cursor-pointer transition-transform duration-300 hover:scale-105"
-            title="TeesZone Corporate Office (#2155, Fortune City, Texvalley)"
-          >
-            {/* Branded Google Maps Callout Badge */}
-            <div className="bg-white/95 backdrop-blur-xs text-charcoal-900 border border-burgundy-700/30 rounded-lg px-2.5 py-1 shadow-lg flex items-center gap-1.5 whitespace-nowrap mb-0.5 transition-all group-hover/pin:bg-white group-hover/pin:shadow-xl">
-              <span className="w-2 h-2 rounded-full bg-burgundy-700 animate-ping shrink-0" />
-              <div className="text-left">
-                <span className="block text-[11px] sm:text-xs font-heading font-bold text-burgundy-800 leading-tight">
-                  TeesZone Corporate Office
-                </span>
-                <span className="block text-[9.5px] sm:text-[10.5px] text-charcoal-600 leading-tight font-medium">
-                  #2155, Fortune City, Texvalley
-                </span>
-              </div>
-            </div>
-            {/* Google Maps Style Red Pin */}
-            <div className="relative flex flex-col items-center -mt-0.5">
-              <div className="w-6 h-6 rounded-full bg-[#EA4335] border-2 border-white shadow-md flex items-center justify-center text-white">
-                <div className="w-2 h-2 rounded-full bg-white" />
-              </div>
-              {/* Pin Pointer Triangle */}
-              <div className="w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[6px] border-t-[#EA4335] -mt-[1px]" />
-              {/* Ground Shadow */}
-              <div className="w-3 h-1 bg-black/35 rounded-full blur-[1px] mt-0.5" />
-            </div>
           </a>
         </div>
 

@@ -1,4 +1,4 @@
-export const QUOTE_WHATSAPP_NUMBER = '917550067704';
+export const QUOTE_WHATSAPP_NUMBER = '917750067704';
 
 export interface QuoteWhatsappPayload {
   sourceLabel: string;
