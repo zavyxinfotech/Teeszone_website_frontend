@@ -14,7 +14,7 @@ export interface QuoteWhatsappPayload {
 }
 
 /**
- * Builds a structured WhatsApp prefill URL targeting +91 7550067704.
+ * Builds a structured WhatsApp prefill URL targeting +91 77500 67704.
  */
 export function buildQuoteWhatsappUrl(payload: QuoteWhatsappPayload): string {
   const lines = [
