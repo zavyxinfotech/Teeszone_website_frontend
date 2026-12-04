@@ -19,7 +19,7 @@ const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: 'saranya',
-    name: 'Saranya S',
+    name: 'Saranya Sakthivel',
     role: 'Head of Operations',
     image: '/assets/images/team/saranya-cutout.webp',
   },

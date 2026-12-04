@@ -13,7 +13,7 @@ const HOMEPAGE_CARD_TITLES: Record<ProductCategory, string> = {
 };
 
 const HOMEPAGE_CARD_IMAGES: Partial<Record<ProductCategory, string>> = {
-  corporate: '/assets/images/products/model-corporate.webp',
+  corporate: '/assets/images/home/collection-corporate-polo.webp',
   'corporate-uniforms': '/assets/images/home/collection-corporate.webp',
   blank: '/assets/images/home/collection-blank.webp',
   school: '/assets/images/home/collection-school.webp',
