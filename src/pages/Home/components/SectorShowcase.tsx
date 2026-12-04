@@ -381,17 +381,17 @@ export const SectorShowcase: React.FC = () => {
             </h2>
           </div>
 
-          {/* Center Product Image Showcase: Clean Image + Left/Right Navigation Controls */}
+          {/* Center Product Image Showcase: Heading & Description Above Image + Left/Right Navigation Controls */}
           <div
             className="relative flex-1 w-full max-w-[380px] sm:max-w-[440px] md:max-w-[480px] flex flex-col items-center justify-center my-1.5 z-10 min-h-0"
             onTouchStart={handleMobileTouchStart}
             onTouchEnd={handleMobileTouchEnd}
           >
-            {/* Category Name Centered Above Image (Top-Right Arrow Removed) */}
-            <div className="w-full flex items-center justify-center z-10 mb-2 px-3 shrink-0 min-h-[2.25rem]">
+            {/* Heading & Description Aligned Above Image (Card Name Badge Removed) */}
+            <div className="w-full max-w-[290px] sm:max-w-md flex flex-col items-center text-center z-10 mb-2 px-2 shrink-0 min-h-[3.5rem] justify-center">
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={`badge-${activeMobileCard.id}`}
+                  key={`header-${activeMobileCard.id}`}
                   initial={{ opacity: 0, y: -4 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 4 }}
@@ -400,9 +400,14 @@ export const SectorShowcase: React.FC = () => {
                 >
                   <Link
                     to={`/category/${activeMobileCard.categorySlug}`}
-                    className="text-[13px] min-[375px]:text-[15px] sm:text-[17px] font-sans font-semibold tracking-[0.08em] text-[#82132C] uppercase text-center inline-block"
+                    className="block"
                   >
-                    {activeMobileCard.badge}
+                    <h3 className="font-heading font-black text-lg min-[375px]:text-xl sm:text-2xl text-charcoal-900 leading-snug">
+                      {activeMobileCard.title}
+                    </h3>
+                    <p className="text-xs min-[375px]:text-[13px] sm:text-sm text-charcoal-700 font-medium mt-0.5">
+                      {activeMobileCard.subtitle}
+                    </p>
                   </Link>
                 </motion.div>
               </AnimatePresence>
@@ -457,28 +462,9 @@ export const SectorShowcase: React.FC = () => {
             </div>
           </div>
 
-          {/* Bottom Product Details & Progress Indicators */}
-          <div className="w-full max-w-[230px] min-[375px]:max-w-[260px] sm:max-w-md flex flex-col items-center text-center z-10 shrink-0 mx-auto">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeMobileCard.id}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.25 }}
-                className="mb-1.5"
-              >
-                <h3 className="font-heading font-black text-xl min-[375px]:text-2xl sm:text-[26px] text-charcoal-900 leading-snug">
-                  {activeMobileCard.title}
-                </h3>
-                <p className="text-[13px] min-[375px]:text-sm sm:text-base text-charcoal-700 font-semibold mt-1">
-                  {activeMobileCard.subtitle}
-                </p>
-              </motion.div>
-            </AnimatePresence>
-
-            {/* Progress Indicators */}
-            <div className="flex items-center justify-center gap-2 mt-2">
+          {/* Bottom Progress Indicators */}
+          <div className="w-full flex flex-col items-center text-center z-10 shrink-0 mx-auto pb-1">
+            <div className="flex items-center justify-center gap-2 mt-1">
               {sectorCards.map((sector, idx) => (
                 <button
                   key={sector.id}

@@ -76,13 +76,6 @@
   transform: translateZ(0);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-reviews-marquee-ltr {
-    animation: none;
-    transform: none;
-  }
-}
-
 @keyframes clients-marquee-rtl {
   0% {
     transform: translate3d(0, 0, 0);
@@ -132,14 +125,9 @@
   transform: translateZ(0);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-clients-ltr-desktop,
-  .animate-clients-rtl-desktop,
-  .animate-clients-ltr-mobile,
-  .animate-clients-rtl-mobile {
-    animation: none;
-    transform: none;
-  }
+.animate-clients-ltr-desktop:hover,
+.animate-clients-rtl-desktop:hover {
+  animation-play-state: paused;
 }
 
 @keyframes travelingFlow {

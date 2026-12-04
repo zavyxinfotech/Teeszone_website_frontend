@@ -215,14 +215,8 @@ export const Cinematic3DReviews: React.FC = () => {
         role="region"
         aria-label="Google Customer Reviews Carousel"
       >
-        <div
-          className={
-            shouldReduceMotion
-              ? 'flex items-stretch gap-3.5 overflow-x-auto px-4 pb-2'
-              : 'animate-reviews-marquee-ltr items-stretch'
-          }
-        >
-          {(shouldReduceMotion ? [0] : [0, 1]).map((copyIdx) => (
+        <div className="animate-reviews-marquee-ltr items-stretch">
+          {[0, 1].map((copyIdx) => (
             <div
               key={copyIdx}
               className="flex items-stretch shrink-0"
@@ -231,7 +225,7 @@ export const Cinematic3DReviews: React.FC = () => {
               {REVIEWS.map((review) => (
                 <div
                   key={`${copyIdx}-${review.id}`}
-                  className={shouldReduceMotion ? 'shrink-0' : 'shrink-0 pr-3.5'}
+                  className="shrink-0 pr-3.5"
                 >
                   <a
                     href={review.googleReviewUrl}

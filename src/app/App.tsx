@@ -5,7 +5,8 @@ import { Footer } from '@/components/layout/Footer';
 import { PageTransition } from '@/components/layout/PageTransition';
 import { useQuoteModal } from './providers';
 import { companyContact } from '@/data/navigation';
-import { trackEvent, getUTMParams } from '@/utils/analytics';
+import { trackEvent } from '@/utils/analytics';
+import { openQuoteWhatsapp } from '@/utils/whatsapp';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { X, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/common/Button';
@@ -21,6 +22,7 @@ export const App: React.FC = () => {
   const [modalSubmitted, setModalSubmitted] = useState(false);
   const [modalError, setModalError] = useState<string | null>(null);
   const [modalSubmitting, setModalSubmitting] = useState(false);
+  const [modalWhatsappUrl, setModalWhatsappUrl] = useState<string>('');
   const [modalData, setModalData] = useState({
     name: '',
     phone: '',
@@ -29,39 +31,56 @@ export const App: React.FC = () => {
     notes: '',
   });
 
-  const handleModalSubmit = async (e: React.FormEvent) => {
+  const handleModalSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setModalError(null);
-    const endpoint = import.meta.env.VITE_ENQUIRY_ENDPOINT as string | undefined;
-    if (!endpoint) {
-      setModalError(
-        'Online form endpoint is not connected yet. Please use WhatsApp or the Contact page to send your requirement.'
-      );
+
+    const trimmedName = modalData.name.trim();
+    const trimmedPhone = modalData.phone.trim();
+    const trimmedEmail = modalData.email.trim();
+    const phoneDigits = trimmedPhone.replace(/\D/g, '');
+
+    if (!trimmedName) {
+      setModalError('Please enter your name.');
+      return;
+    }
+    if (!trimmedPhone || phoneDigits.length < 10 || phoneDigits.length > 15) {
+      setModalError('Please enter a valid 10–15 digit phone or WhatsApp number.');
+      return;
+    }
+    if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setModalError('Please enter a valid email address.');
       return;
     }
 
     setModalSubmitting(true);
     try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...modalData,
-          productPrefill: productPrefill || undefined,
-          sourcePage: window.location.pathname,
-          ...getUTMParams(),
-          timestamp: new Date().toISOString(),
-        }),
+      const url = openQuoteWhatsapp({
+        sourceLabel: 'Instant Factory Quote Request - TeesZone',
+        name: trimmedName,
+        phone: trimmedPhone,
+        email: trimmedEmail,
+        requirementType: productPrefill || undefined,
+        quantity: modalData.quantity,
+        notes: modalData.notes,
+        sourcePage: typeof window !== 'undefined' ? window.location.pathname : '/',
       });
-      if (!response.ok) throw new Error('Submission failed');
+      setModalWhatsappUrl(url);
       setModalSubmitted(true);
       trackEvent('form_submit_success', { cta_location: 'quick_quote_modal' });
+      setModalData({
+        name: '',
+        phone: '',
+        email: '',
+        quantity: '100 - 500 Pieces',
+        notes: '',
+      });
       setTimeout(() => {
         setModalSubmitted(false);
         closeQuote();
-      }, 2500);
+      }, 3000);
     } catch {
-      setModalError('Unable to submit right now. Please retry or message us on WhatsApp.');
+      setModalError('Unable to open WhatsApp right now. Please message us directly on +91 75500 67704.');
     } finally {
       setModalSubmitting(false);
     }
@@ -147,11 +166,21 @@ export const App: React.FC = () => {
                     <CheckCircle2 className="w-7 h-7" />
                   </div>
                   <h3 className="font-heading font-black text-xl text-charcoal-900 mb-1">
-                    Quote Request Received!
+                    Redirecting to WhatsApp!
                   </h3>
-                  <p className="text-xs text-charcoal-600">
-                    Our estimating team in Tiruppur will contact you within 24 hours.
+                  <p className="text-xs text-charcoal-600 mb-4">
+                    Your requirement is ready to send to our team at +91 75500 67704.
                   </p>
+                  {modalWhatsappUrl && (
+                    <a
+                      href={modalWhatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center px-5 py-2 rounded-full bg-[#25D366] text-white text-xs font-heading font-semibold hover:bg-[#20ba5a] transition-colors"
+                    >
+                      Open WhatsApp Now
+                    </a>
+                  )}
                 </div>
               ) : (
                 <div>
@@ -178,7 +207,7 @@ export const App: React.FC = () => {
                     </div>
                   )}
 
-                  <form onSubmit={(e) => void handleModalSubmit(e)} className="space-y-3.5">
+                  <form onSubmit={handleModalSubmit} noValidate className="space-y-3.5">
                     <div>
                       <label className="block text-xs font-heading font-bold text-charcoal-700 mb-1">
                         Your Name *

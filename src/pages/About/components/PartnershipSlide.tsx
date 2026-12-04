@@ -139,10 +139,10 @@ export const PartnershipSlide: React.FC<PartnershipSlideProps> = ({
               initial={{ opacity: 0, scale: 0.985 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.85, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-full max-w-[680px] xl:max-w-[740px] aspect-[16/10] max-h-[68svh] xl:max-h-[74svh] flex justify-center items-center overflow-hidden"
+              className="relative w-full max-w-[760px] xl:max-w-[820px] aspect-[16/10] max-h-[72svh] xl:max-h-[78svh] flex justify-center items-center overflow-hidden"
               style={{
-                maskImage: 'radial-gradient(ellipse 48% 47% at 50% 50%, black 46%, rgba(0,0,0,0.52) 72%, transparent 96%)',
-                WebkitMaskImage: 'radial-gradient(ellipse 48% 47% at 50% 50%, black 46%, rgba(0,0,0,0.52) 72%, transparent 96%)',
+                maskImage: 'radial-gradient(ellipse 60% 58% at 50% 50%, black 64%, rgba(0,0,0,0.72) 84%, transparent 100%)',
+                WebkitMaskImage: 'radial-gradient(ellipse 60% 58% at 50% 50%, black 64%, rgba(0,0,0,0.72) 84%, transparent 100%)',
               }}
             >
               <img
@@ -193,10 +193,10 @@ export const PartnershipSlide: React.FC<PartnershipSlideProps> = ({
             initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.28 }}
-            className="w-full max-w-[400px] sm:max-w-[460px] h-[29svh] min-[375px]:h-[32svh] max-h-[280px] min-h-[185px] overflow-hidden shrink-0 flex items-center justify-center"
+            className="w-full max-w-[440px] sm:max-w-[500px] h-[31svh] min-[375px]:h-[34svh] max-h-[300px] min-h-[200px] overflow-hidden shrink-0 flex items-center justify-center"
             style={{
-              maskImage: 'radial-gradient(ellipse 48% 47% at 50% 50%, black 46%, rgba(0,0,0,0.52) 72%, transparent 96%)',
-              WebkitMaskImage: 'radial-gradient(ellipse 48% 47% at 50% 50%, black 46%, rgba(0,0,0,0.52) 72%, transparent 96%)',
+              maskImage: 'radial-gradient(ellipse 60% 58% at 50% 50%, black 64%, rgba(0,0,0,0.72) 84%, transparent 100%)',
+              WebkitMaskImage: 'radial-gradient(ellipse 60% 58% at 50% 50%, black 64%, rgba(0,0,0,0.72) 84%, transparent 100%)',
             }}
           >
             <img

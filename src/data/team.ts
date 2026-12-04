@@ -34,7 +34,7 @@ export const teamMembers: TeamMember[] = [
   },
   {
     id: 'vijayadarshini-nm',
-    name: 'Vijayadarshini NM',
+    name: 'Vijaya Darshini M',
     role: 'E-Commerce & Digital Growth Executive',
     department: 'Digital & Growth',
     image: '/assets/images/team/vijayadarshini-nm.webp',

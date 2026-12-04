@@ -61,10 +61,6 @@ interface ProductGridProps {
 export const ProductGrid: React.FC<ProductGridProps> = ({ onRequestQuote }) => {
   const shouldReduceMotion = useReducedMotion();
 
-  // Split into Row 1 (Top 3 prioritized categories) and Row 2 (Remaining 3 categories)
-  const row1 = CATEGORIES.slice(0, 3);
-  const row2 = CATEGORIES.slice(3, 6);
-
   return (
     <section
       id="our-products"
@@ -108,33 +104,16 @@ export const ProductGrid: React.FC<ProductGridProps> = ({ onRequestQuote }) => {
           </p>
         </motion.div>
 
-        {/* Editorial Product Cards Showcase */}
-        <div className="space-y-6 sm:space-y-7 lg:space-y-8">
-          
-          {/* Row 1: Exactly 3 Equal Columns on Desktop */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8 items-stretch">
-            {row1.map((card, idx) => (
-              <ProductCategoryCard
-                key={card.id}
-                card={card}
-                index={idx}
-                onRequestQuote={onRequestQuote}
-              />
-            ))}
-          </div>
-
-          {/* Row 2: 3 Equal Columns on Desktop */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8 items-stretch">
-            {row2.map((card, idx) => (
-              <ProductCategoryCard
-                key={card.id}
-                card={card}
-                index={3 + idx}
-                onRequestQuote={onRequestQuote}
-              />
-            ))}
-          </div>
-
+        {/* Editorial Product Cards Showcase: 2 columns on mobile, 3 columns on desktop */}
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8 items-stretch">
+          {CATEGORIES.map((card, idx) => (
+            <ProductCategoryCard
+              key={card.id}
+              card={card}
+              index={idx}
+              onRequestQuote={onRequestQuote}
+            />
+          ))}
         </div>
 
       </div>

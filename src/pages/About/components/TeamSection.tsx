@@ -25,7 +25,7 @@ const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: 'vijayadharshini',
-    name: 'Vijaya Dharshini NM',
+    name: 'Vijaya Darshini M',
     role: 'E commerce & Digital Growth Manager',
     image: '/assets/images/team/vijayadharshini-cutout.webp',
     linkedin: 'https://www.linkedin.com/in/vijayadharshini-n-m-81466a270',
@@ -165,8 +165,8 @@ const TeamMemberCard: React.FC<TeamMemberCardProps> = ({
 
         {/* Designation in Muted Slate Grey */}
         <p
-          className={`text-[#68616A] font-medium leading-snug mt-0.5 line-clamp-2 ${
-            isMobile ? 'text-[10px] xs:text-[11px]' : 'text-xs sm:text-sm'
+          className={`text-[#68616A] font-medium leading-snug mt-0.5 line-clamp-2 flex items-start justify-center ${
+            isMobile ? 'text-[10px] xs:text-[11px] min-h-[2rem]' : 'text-xs sm:text-sm min-h-[2.5rem]'
           }`}
         >
           {member.role}
@@ -378,7 +378,7 @@ export const TeamSection: React.FC = () => {
         <div className="relative z-20 w-full max-w-7xl mx-auto flex-1 md:flex-none flex items-center justify-center my-auto md:my-0 md:mt-5 lg:mt-6 py-2 md:py-0">
           
           {/* DESKTOP / TABLET: All 5 Members in One Horizontal Line */}
-          <div className="hidden md:grid md:grid-cols-5 gap-3 lg:gap-5 xl:gap-8 items-end justify-center w-full">
+          <div className="hidden md:grid md:grid-cols-5 gap-3 lg:gap-5 xl:gap-8 items-start justify-center w-full">
             {TEAM_MEMBERS.map((member, idx) => (
               <TeamMemberCard
                 key={member.id}

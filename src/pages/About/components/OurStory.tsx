@@ -287,6 +287,7 @@ export const OurStory: React.FC = () => {
   const [mobileScrollActiveIdx, setMobileScrollActiveIdx] = useState<number>(-1);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [mobileHoveredIdx, setMobileHoveredIdx] = useState<number | null>(null);
+  const lastDesktopStepTimeRef = useRef<number>(0);
 
   const { scrollYProgress } = useScroll({
     target: desktopScrollRef,
@@ -300,17 +301,22 @@ export const OurStory: React.FC = () => {
 
   useEffect(() => {
     return scrollYProgress.on('change', (latest) => {
-      if (latest <= 0.03) {
+      if (latest <= 0.02) {
         setScrollActiveIdx(-1);
         return;
       }
-      const normalized = (latest - 0.03) / 0.97;
+      const normalized = (latest - 0.02) / 0.98;
       const targetIdx = Math.min(
         MILESTONES.length - 1,
         Math.max(0, Math.floor(normalized * MILESTONES.length))
       );
       setScrollActiveIdx((prev) => {
         if (prev === targetIdx) return prev;
+        const now = Date.now();
+        if (now - lastDesktopStepTimeRef.current < 320) {
+          return prev;
+        }
+        lastDesktopStepTimeRef.current = now;
         if (prev === -1) return 0;
         return targetIdx > prev ? prev + 1 : prev - 1;
       });
@@ -352,7 +358,7 @@ export const OurStory: React.FC = () => {
           ========================================================================= */}
       <div
         ref={desktopScrollRef}
-        className="hidden lg:block relative w-full h-[280vh]"
+        className="hidden lg:block relative w-full h-[420vh]"
       >
         <div className="sticky top-0 h-[100svh] min-h-[680px] max-h-[1080px] w-full overflow-hidden flex flex-col justify-between">
           {/* Enlarged TeesZone Emblem Watermark Aligned Behind "The Journey Continues..." */}
@@ -500,8 +506,8 @@ export const OurStory: React.FC = () => {
                     </motion.div>
 
                     {/* Description Aligned Below the Arrow Line & Every Year Round Frame */}
-                    <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[142px] xl:w-[160px] 2xl:w-[176px] text-center pointer-events-none">
-                      <p className="text-[11px] xl:text-[12.5px] 2xl:text-[13.5px] text-[#3A3D42] font-normal leading-snug">
+                    <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[156px] xl:w-[174px] 2xl:w-[192px] text-center pointer-events-none">
+                      <p className="text-[13px] xl:text-[14.5px] 2xl:text-[15.5px] text-[#3A3D42] font-normal leading-snug">
                         {m.description}
                       </p>
                     </div>

@@ -1,8 +1,8 @@
 import React, { useState, useRef } from 'react';
 import { Button } from '@/components/common/Button';
 import { CheckCircle2, AlertCircle, MessageCircle, RefreshCw } from 'lucide-react';
-import { companyContact } from '@/data/navigation';
-import { trackEvent, getUTMParams } from '@/utils/analytics';
+import { trackEvent } from '@/utils/analytics';
+import { QUOTE_WHATSAPP_NUMBER, openQuoteWhatsapp } from '@/utils/whatsapp';
 
 interface ContactFormProps {
   initialProduct?: string;
@@ -49,6 +49,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [submittedWhatsappUrl, setSubmittedWhatsappUrl] = useState<string>('');
   const hasStartedRef = useRef(false);
 
   const handleFormStart = () => {
@@ -96,45 +97,24 @@ export const ContactForm: React.FC<ContactFormProps> = ({
     return Object.keys(errs).length === 0;
   };
 
-  const submitEnquiry = async () => {
+  const submitEnquiry = () => {
     setIsSubmitting(true);
     setSubmitError(null);
 
-    const endpoint = import.meta.env.VITE_ENQUIRY_ENDPOINT as string | undefined;
-    if (!endpoint) {
-      setIsSubmitting(false);
-      setSubmitError(
-        'Online form endpoint is not yet connected on this staging build. Please send your requirement directly via WhatsApp or email below.'
-      );
-      return;
-    }
-
-    const utms = getUTMParams();
-    const payload = {
-      name: formData.name.trim(),
-      phone: formData.phone.trim(),
-      email: formData.email.trim(),
-      company: formData.company.trim() || undefined,
-      preferredContact: formData.preferredContact,
-      requirementType: formData.requirementType,
-      quantity: Number(formData.quantity.trim()),
-      message: formData.message.trim(),
-      sourcePage: typeof window !== 'undefined' ? window.location.pathname : '/contact',
-      ...utms,
-      timestamp: new Date().toISOString(),
-    };
-
     try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+      const url = openQuoteWhatsapp({
+        sourceLabel: 'Corporate Apparel Enquiry - TeesZone',
+        name: formData.name,
+        phone: formData.phone,
+        email: formData.email,
+        company: formData.company,
+        preferredContact: formData.preferredContact,
+        requirementType: formData.requirementType,
+        quantity: `${formData.quantity.trim()} pcs`,
+        notes: formData.message,
+        sourcePage: typeof window !== 'undefined' ? window.location.pathname : '/contact',
       });
-
-      if (!response.ok) {
-        throw new Error(`Server returned ${response.status}`);
-      }
-
+      setSubmittedWhatsappUrl(url);
       setIsSubmitted(true);
       trackEvent('form_submit_success', {
         cta_location: 'contact_enquiry_form',
@@ -142,7 +122,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       });
     } catch {
       setSubmitError(
-        'We could not reach our enquiry server right now. Please retry or reach our apparel team directly via WhatsApp.'
+        'We could not open WhatsApp right now. Please retry or message us directly at +91 75500 67704.'
       );
     } finally {
       setIsSubmitting(false);
@@ -152,10 +132,10 @@ export const ContactForm: React.FC<ContactFormProps> = ({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
-    void submitEnquiry();
+    submitEnquiry();
   };
 
-  const whatsappPrefillUrl = `https://wa.me/${companyContact.whatsapp}?text=${encodeURIComponent(
+  const whatsappPrefillUrl = `https://wa.me/${QUOTE_WHATSAPP_NUMBER}?text=${encodeURIComponent(
     `Hi TeesZone, I would like a quote for ${formData.requirementType}${
       formData.quantity ? ` (Approx. Qty: ${formData.quantity})` : ''
     }.${formData.company ? ` Company: ${formData.company}.` : ''} ${formData.message}`.trim()
@@ -176,34 +156,46 @@ export const ContactForm: React.FC<ContactFormProps> = ({
         </p>
         <div className="p-4 rounded-2xl bg-warm-50 border border-burgundy-100 text-xs text-charcoal-700 max-w-md mx-auto mb-6 text-left space-y-1">
           <p>
-            <strong>Next Steps:</strong> Our apparel team will review your quantity, fabric and
-            branding specification and respond via {formData.preferredContact}.
+            <strong>Next Steps:</strong> Your enquiry has been opened in WhatsApp (+91 75500 67704). Our apparel team will review your quantity, fabric and branding specification and respond shortly.
           </p>
           <p>
             <strong>Reference Email:</strong> {formData.email}
           </p>
         </div>
-        <Button
-          variant="secondary"
-          size="sm"
-          onClick={() => {
-            setIsSubmitted(false);
-            setSubmitError(null);
-            hasStartedRef.current = false;
-            setFormData({
-              name: '',
-              phone: '',
-              email: '',
-              company: '',
-              preferredContact: 'WhatsApp',
-              requirementType: 'Corporate Polo T-shirts',
-              quantity: '',
-              message: '',
-            });
-          }}
-        >
-          Send Another Enquiry
-        </Button>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          {submittedWhatsappUrl && (
+            <a
+              href={submittedWhatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#25D366] text-white font-heading font-semibold text-xs hover:bg-[#20ba5a] transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Open WhatsApp Again</span>
+            </a>
+          )}
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => {
+              setIsSubmitted(false);
+              setSubmitError(null);
+              hasStartedRef.current = false;
+              setFormData({
+                name: '',
+                phone: '',
+                email: '',
+                company: '',
+                preferredContact: 'WhatsApp',
+                requirementType: 'Corporate Polo T-shirts',
+                quantity: '',
+                message: '',
+              });
+            }}
+          >
+            Send Another Enquiry
+          </Button>
+        </div>
       </div>
     );
   }

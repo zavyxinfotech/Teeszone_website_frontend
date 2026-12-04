@@ -107,7 +107,7 @@ export const ExpansionJourney: React.FC = () => {
   const mapStageRef = useRef<HTMLDivElement>(null);
 
   const shouldReduceMotion = useReducedMotion();
-  const isMapInView = useInView(mapStageRef, { once: true, amount: 0.25 });
+  const isMapInView = useInView(mapStageRef, { once: false, amount: 0.2 });
   const isRevealed = Boolean(shouldReduceMotion || isMapInView);
 
   useEffect(() => {
@@ -336,12 +336,12 @@ export const ExpansionJourney: React.FC = () => {
                         shouldReduceMotion
                           ? { duration: 0 }
                           : {
-                              type: 'spring',
-                              stiffness: 280,
-                              damping: 22,
-                              mass: 0.8,
-                              delay: pinDelay,
-                            }
+                            type: 'spring',
+                            stiffness: 280,
+                            damping: 22,
+                            mass: 0.8,
+                            delay: pinDelay,
+                          }
                       }
                       className="relative"
                     >
@@ -352,9 +352,8 @@ export const ExpansionJourney: React.FC = () => {
                           decoding="async"
                           src="/assets/images/locations/pin-beacon-ring.webp"
                           alt=""
-                          className={`w-5 lg:w-6 h-2 lg:h-2.5 object-contain -translate-y-1/2 transition-opacity duration-300 ${
-                            isSelected ? 'opacity-100 scale-110' : 'opacity-70'
-                          }`}
+                          className={`w-5 lg:w-6 h-2 lg:h-2.5 object-contain -translate-y-1/2 transition-opacity duration-300 ${isSelected ? 'opacity-100 scale-110' : 'opacity-70'
+                            }`}
                         />
 
                         {isSelected && (
@@ -368,11 +367,10 @@ export const ExpansionJourney: React.FC = () => {
                       {/* 3D Location Pin */}
                       <div className="relative pointer-events-none">
                         <div
-                          className={`pin-rotator transition-transform duration-300 ${
-                            isSelected
+                          className={`pin-rotator transition-transform duration-300 ${isSelected
                               ? 'scale-115 drop-shadow-[0_6px_12px_rgba(128,1,31,0.45)]'
                               : 'scale-95 group-hover:scale-105 drop-shadow-[0_3px_6px_rgba(128,1,31,0.25)]'
-                          }`}
+                            }`}
                         >
                           <img
                             loading="lazy"
@@ -404,9 +402,8 @@ export const ExpansionJourney: React.FC = () => {
                       }}
                       className={`absolute ${getResponsiveLabelPosClass(
                         loc.labelPosition
-                      )} transition-transform duration-200 whitespace-nowrap pointer-events-auto ${
-                        isSelected ? 'z-30 scale-105' : 'z-20 opacity-95'
-                      }`}
+                      )} transition-transform duration-200 whitespace-nowrap pointer-events-auto ${isSelected ? 'z-30 scale-105' : 'z-20 opacity-95'
+                        }`}
                     >
                       {isSelected || (isErode && !hoveredId) ? (
                         <div className="flex items-center gap-1.5 sm:gap-2 bg-[#80011F] text-white px-2 py-0.5 sm:px-3 sm:py-1 rounded-full shadow-2xs border-0">
@@ -500,9 +497,8 @@ export const ExpansionJourney: React.FC = () => {
                           alt={loc.name}
                           loading="eager"
                           decoding="async"
-                          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ease-out ${
-                            isCurrent ? 'opacity-100 z-[2]' : 'opacity-0 z-[1] pointer-events-none'
-                          }`}
+                          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ease-out ${isCurrent ? 'opacity-100 z-[2]' : 'opacity-0 z-[1] pointer-events-none'
+                            }`}
                         />
                       );
                     })}
@@ -546,11 +542,10 @@ export const ExpansionJourney: React.FC = () => {
                         }}
                         onPointerEnter={(e) => handleHoverEnter(loc.id, e)}
                         onPointerLeave={handleHoverLeave}
-                        className={`flex items-center gap-2 px-3 py-1.5 rounded-full transition-colors duration-200 cursor-pointer shrink-0 border-0 shadow-none ${
-                          isActive
+                        className={`flex items-center gap-2 px-3 py-1.5 rounded-full transition-colors duration-200 cursor-pointer shrink-0 border-0 shadow-none ${isActive
                             ? 'bg-[#80011F] text-white'
                             : 'hover:bg-[#80011F]/5 text-gray-700'
-                        }`}
+                          }`}
                       >
                         <div className={`shrink-0 ${isActive ? 'text-white' : 'text-[#80011F]'}`}>
                           {loc.type === 'office' && (
@@ -562,16 +557,14 @@ export const ExpansionJourney: React.FC = () => {
 
                         <div className="flex flex-col text-left leading-tight">
                           <span
-                            className={`text-xs font-bold whitespace-nowrap ${
-                              isActive ? 'text-white' : 'text-gray-900'
-                            }`}
+                            className={`text-xs font-bold whitespace-nowrap ${isActive ? 'text-white' : 'text-gray-900'
+                              }`}
                           >
                             {loc.name}
                           </span>
                           <span
-                            className={`text-[9px] font-medium whitespace-nowrap ${
-                              isActive ? 'text-amber-200' : 'text-gray-500'
-                            }`}
+                            className={`text-[9px] font-medium whitespace-nowrap ${isActive ? 'text-amber-200' : 'text-gray-500'
+                              }`}
                           >
                             ({loc.category})
                           </span>
@@ -600,9 +593,8 @@ export const ExpansionJourney: React.FC = () => {
                     alt={loc.name}
                     loading="eager"
                     decoding="async"
-                    className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ease-out ${
-                      isCurrent ? 'opacity-100 z-[2]' : 'opacity-0 z-[1] pointer-events-none'
-                    }`}
+                    className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ease-out ${isCurrent ? 'opacity-100 z-[2]' : 'opacity-0 z-[1] pointer-events-none'
+                      }`}
                   />
                 );
               })}
@@ -664,11 +656,10 @@ export const ExpansionJourney: React.FC = () => {
                   type="button"
                   onClick={() => setSelectedId(loc.id)}
                   aria-label={`Select ${loc.name}`}
-                  className={`transition-all duration-300 rounded-full cursor-pointer ${
-                    activeId === loc.id
+                  className={`transition-all duration-300 rounded-full cursor-pointer ${activeId === loc.id
                       ? 'w-5 h-1.5 bg-[#80011F]'
                       : 'w-1.5 h-1.5 bg-gray-300 hover:bg-gray-400'
-                  }`}
+                    }`}
                 />
               ))}
             </div>
@@ -691,11 +682,10 @@ export const ExpansionJourney: React.FC = () => {
                   key={loc.id}
                   type="button"
                   onClick={() => setSelectedId(loc.id)}
-                  className={`flex items-center gap-1.5 px-2.5 min-[375px]:px-3 py-1.5 rounded-full text-[11px] min-[375px]:text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer border-0 shadow-none ${
-                    isActive
+                  className={`flex items-center gap-1.5 px-2.5 min-[375px]:px-3 py-1.5 rounded-full text-[11px] min-[375px]:text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer border-0 shadow-none ${isActive
                       ? 'bg-[#80011F] text-white font-bold'
                       : 'bg-white text-gray-700 hover:bg-gray-50'
-                  }`}
+                    }`}
                 >
                   {loc.type === 'office' && <Building2 className="w-3 h-3 stroke-[2]" />}
                   {loc.type === 'factory' && <Factory className="w-3 h-3 stroke-[2]" />}

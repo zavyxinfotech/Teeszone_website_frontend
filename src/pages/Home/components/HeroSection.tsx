@@ -168,9 +168,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote }) => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
               >
-                <h1 className="text-3xl md:text-[34px] lg:text-[42px] xl:text-[50px] font-heading font-bold text-charcoal-900 leading-[1.1] tracking-tight">
-                  <span className="block">Custom Corporate Polo T-Shirts &amp;</span>
-                  <span className="text-burgundy-700 block">Uniforms, Made for Your Brand.</span>
+                <h1 className="text-3xl md:text-[34px] lg:text-[42px] xl:text-[50px] font-heading font-bold text-charcoal-900 leading-[1.12] tracking-tight">
+                  <span className="block">Custom Corporate Polo</span>
+                  <span className="block">
+                    T-Shirts &amp; <span className="text-burgundy-700">Uniforms,</span>
+                  </span>
+                  <span className="text-burgundy-700 block">Made for Your Brand.</span>
                 </h1>
               </motion.div>
 
@@ -311,9 +314,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote }) => {
             <span className="w-3.5 h-[1.5px] bg-burgundy-700 rounded-full inline-block" />
           </div>
 
-          <h1 className="text-[20px] xs:text-[23px] sm:text-3xl font-heading font-bold text-charcoal-900 leading-[1.12] tracking-tight">
-            <span className="block">Custom Corporate Polo T-Shirts &amp;</span>
-            <span className="text-burgundy-700 block">Uniforms, Made for Your Brand.</span>
+          <h1 className="text-[20px] xs:text-[23px] sm:text-3xl font-heading font-bold text-charcoal-900 leading-[1.14] tracking-tight">
+            <span className="block">Custom Corporate Polo</span>
+            <span className="block">
+              T-Shirts &amp; <span className="text-burgundy-700">Uniforms,</span>
+            </span>
+            <span className="text-burgundy-700 block">Made for Your Brand.</span>
           </h1>
 
           <p className="text-[11.5px] xs:text-[12.5px] sm:text-sm text-charcoal-700 leading-snug font-normal max-w-sm mx-auto">
