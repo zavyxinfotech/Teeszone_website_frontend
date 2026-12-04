@@ -10,6 +10,7 @@ const Gallery = lazy(() => import('@/pages/Gallery/Gallery'));
 const Contact = lazy(() => import('@/pages/Contact/Contact'));
 const CategoryPage = lazy(() => import('@/pages/Categories/CategoryPage'));
 const CorporateCategoryPage = lazy(() => import('@/pages/Categories/CorporateCategoryPage'));
+const CorporateUniformsCategoryPage = lazy(() => import('@/pages/Categories/CorporateUniformsCategoryPage'));
 const BlankCategoryPage = lazy(() => import('@/pages/Categories/BlankCategoryPage'));
 const SchoolCategoryPage = lazy(() => import('@/pages/Categories/SchoolCategoryPage'));
 const PromotionalEventsCategoryPage = lazy(() => import('@/pages/Categories/PromotionalEventsCategoryPage'));
@@ -25,11 +26,17 @@ const RedirectCategoryAlias: React.FC<{ toPrefix?: string }> = ({ toPrefix = '/c
   const { slug, category } = useParams<{ slug?: string; category?: string }>();
   const raw = slug || category || 'corporate';
   const target =
-    raw === 'promotional' || raw === 'promo'
-      ? 'promotional-events'
-      : raw === 'sports' || raw === 'academics'
-        ? 'sports-academics'
-        : raw;
+    raw === 'corporate-polo' || raw === 'corporate-polos' || raw === 'polos'
+      ? 'corporate'
+      : raw === 'uniforms' || raw === 'custom-corporate-uniforms'
+        ? 'corporate-uniforms'
+        : raw === 'blank-apparel' || raw === 'blank-apparel-wholesale'
+          ? 'blank'
+          : raw === 'promotional' || raw === 'promo' || raw === 'events'
+            ? 'promotional-events'
+            : raw === 'sports' || raw === 'academics' || raw === 'sportswear'
+              ? 'sports-academics'
+              : raw;
   return <Navigate to={`${toPrefix}/${target}`} replace />;
 };
 
@@ -91,12 +98,28 @@ export const router = createBrowserRouter([
         ),
       },
       {
+        path: 'category/corporate-polo',
+        element: <Navigate to="/category/corporate" replace />,
+      },
+      {
+        path: 'category/corporate-uniforms',
+        element: (
+          <Suspense fallback={<LoadingFallback />}>
+            <CorporateUniformsCategoryPage />
+          </Suspense>
+        ),
+      },
+      {
         path: 'category/blank',
         element: (
           <Suspense fallback={<LoadingFallback />}>
             <BlankCategoryPage />
           </Suspense>
         ),
+      },
+      {
+        path: 'category/blank-apparel-wholesale',
+        element: <Navigate to="/category/blank" replace />,
       },
       {
         path: 'category/school',
@@ -137,6 +160,14 @@ export const router = createBrowserRouter([
       {
         path: 'category/academics',
         element: <Navigate to="/category/sports-academics" replace />,
+      },
+      {
+        path: 'products/aerosoft-polo-tshirts',
+        element: (
+          <Suspense fallback={<LoadingFallback />}>
+            <CorporateCategoryPage />
+          </Suspense>
+        ),
       },
       {
         path: 'products/:category',

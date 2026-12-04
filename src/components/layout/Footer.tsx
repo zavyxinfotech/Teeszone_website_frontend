@@ -13,11 +13,12 @@ const footerQuickLinks = [
 ];
 
 const footerCategories = [
-  { id: 'corporate', label: 'Corporate Uniforms & Executive Polos', category: 'corporate' },
-  { id: 'blank', label: 'Blank T-Shirts & Plain Apparel', category: 'blank' },
-  { id: 'school', label: 'School Uniforms & Institutional Wear', category: 'school' },
-  { id: 'promotional-events', label: 'Promotional Apparel & Event Merchandise', category: 'promotional-events' },
-  { id: 'sports-academics', label: 'Custom Sportswear & Team Jerseys', category: 'sports-academics' },
+  { id: 'corporate', label: 'Corporate Polo T-shirts', category: 'corporate' },
+  { id: 'corporate-uniforms', label: 'Custom Corporate Uniforms', category: 'corporate-uniforms' },
+  { id: 'blank', label: 'Blank Apparel Wholesale', category: 'blank' },
+  { id: 'promotional-events', label: 'Promotional & Event T-shirts', category: 'promotional-events' },
+  { id: 'school', label: 'School / Institutional Apparel', category: 'school' },
+  { id: 'sports-academics', label: 'Sportswear', category: 'sports-academics' },
 ];
 
 const InstagramIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5 sm:w-6 sm:h-6' }) => (

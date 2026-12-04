@@ -4,15 +4,17 @@ import { productsData, type ProductCategory } from '@/data/products';
 import { ArrowRight } from 'lucide-react';
 
 const HOMEPAGE_CARD_TITLES: Record<ProductCategory, string> = {
-  blank: 'Blank T-Shirts & Everyday Apparel',
-  school: 'School Uniforms & Institutional Wear',
-  'promotional-events': 'Promotional T-Shirts & Event Merchandise',
-  'sports-academics': 'Custom Sportswear & Team Jerseys',
-  corporate: 'Corporate Uniforms & Branded Polo T-Shirts',
+  corporate: 'Corporate Polo T-shirts',
+  'corporate-uniforms': 'Custom Corporate Uniforms',
+  blank: 'Blank Apparel Wholesale',
+  school: 'School / Institutional Apparel',
+  'promotional-events': 'Promotional & Event T-shirts',
+  'sports-academics': 'Sportswear',
 };
 
 const HOMEPAGE_CARD_IMAGES: Partial<Record<ProductCategory, string>> = {
-  corporate: '/assets/images/home/collection-corporate.webp',
+  corporate: '/assets/images/products/model-corporate.webp',
+  'corporate-uniforms': '/assets/images/home/collection-corporate.webp',
   blank: '/assets/images/home/collection-blank.webp',
   school: '/assets/images/home/collection-school.webp',
   'promotional-events': '/assets/images/home/collection-promotional.webp',

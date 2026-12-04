@@ -1,5 +1,13 @@
 import { ProductCategory } from './products';
 
+export type MetricIconKey = 'layers' | 'package' | 'clock' | 'calendar' | 'sparkles' | 'factory';
+
+export interface CategoryHeroMetric {
+  icon: MetricIconKey;
+  label: string;
+  value: string;
+}
+
 export interface CategoryDetail {
   slug: ProductCategory;
   title: string;
@@ -9,423 +17,552 @@ export interface CategoryDetail {
   metaDescription: string;
   heroImage: string;
   heroBg: string;
-  gsmRange: string;
-  moq: string;
-  samplingTime: string;
-  productionTime: string;
+  heroMetrics: CategoryHeroMetric[];
+  primaryCtaText: string;
+  secondaryCtaText: string;
   overview: string;
-  fabrics: { name: string; description: string }[];
+  detailsBadge: string;
+  detailsHeading: string;
+  detailsSubtitle: string;
   brandingTechniques: { name: string; description: string }[];
-  keyHighlights: string[];
-  applications: string[];
+  specsHeading: string;
   specs: { label: string; value: string }[];
+  specsCtaText: string;
+  faqBadge: string;
+  faqHeading: string;
   faqs: { question: string; answer: string }[];
 }
 
 export const categoryDetails: Record<ProductCategory, CategoryDetail> = {
   corporate: {
     slug: 'corporate',
-    title: 'Corporate Uniforms & Executive Polos',
+    title: 'AeroSoft Polo T-Shirts',
     badge: 'CORPORATE & WORKPLACE APPAREL',
-    h1: 'Custom Corporate Uniforms & Branded Polo T-Shirts',
-    tagline: 'Refined pique knit with tailored collars for elite workplace branding & professional teams',
+    h1: 'Premium AeroSoft Polo T-Shirts for Corporate Uniforms & Branding',
+    tagline: '100% micro polyester 200 GSM corporate polo uniforms in 20 brochure colours',
     metaDescription:
-      'Custom corporate polo T-shirts with fabric, colour and branding options for businesses. Share your quantity and specifications for a quotation.',
+      'Explore custom AeroSoft Polo T-Shirts from TeesZone. Choose 100% micro polyester corporate polo uniforms with embroidery, printing, multiple colours, fit options and bulk manufacturing.',
     heroImage: '/assets/products/polo-cream.webp',
     heroBg: '/assets/images/products/bg-corporate.webp',
-    gsmRange: '220 - 260 GSM',
-    moq: '50 Pieces per colorway',
-    samplingTime: '24 - 48 Hours',
-    productionTime: '5 - 7 Business Days',
-    overview:
-      'TeesZone provides custom corporate uniforms, branded polo T-shirts and employee apparel for businesses, offices, hospitality teams and organizations. Choose suitable fabrics, colors and logo customization to create a consistent professional identity.',
-    fabrics: [
-      {
-        name: '100% Combed Cotton Pique',
-        description: 'Classic honeycomb knit structure providing breathability, soft hand-feel, and premium drape.',
-      },
-      {
-        name: 'Cotton-Rich Matty Blend (60/40)',
-        description: 'Blended for enhanced wrinkle resistance, superior shape retention, and everyday office durability.',
-      },
-      {
-        name: 'Mercerized Luxury Cotton',
-        description: 'Treated for silk-like luster, enhanced tear strength, and zero color fading after extensive laundering.',
-      },
+    heroMetrics: [
+      { icon: 'layers', label: 'Fabric', value: '100% Micro Polyester' },
+      { icon: 'sparkles', label: 'Weight & UV', value: '200 GSM · UPF 50+' },
+      { icon: 'package', label: 'Colour Range', value: '20 Brochure Colours' },
+      { icon: 'calendar', label: 'MOQ & Sizing', value: '100 / Colour · S–3XL' },
     ],
+    primaryCtaText: 'Get a Bulk Price Quote',
+    secondaryCtaText: 'Request a Paid Sample',
+    overview:
+      'Upgrade your corporate identity with TeesZone AeroSoft Polo T-Shirts, crafted from 100% micro polyester for professional comfort and everyday performance. Designed for corporate uniforms, hospitality teams, office staff, retail employees, and branded apparel requirements, our custom polo T-shirts offer versatile colour choices, fit options, and logo customization for bulk orders.',
+    detailsBadge: 'POLO CUSTOMIZATION & DETAILS',
+    detailsHeading: 'Fabric, Fit & Branding Details',
+    detailsSubtitle:
+      'Configure your corporate polo T-shirts around your brand identity, garment comfort and order requirements.',
     brandingTechniques: [
       {
-        name: 'Custom Logo Embroidery',
-        description: 'Professional embroidered logos for corporate uniforms and branded polo shirts.',
+        name: 'Fabric Composition, GSM & Fit',
+        description:
+          'Available in combed cotton pique and cotton-poly blend options in regular or tailored corporate fits. Exact GSM options are confirmed with management based on your selected fabric.',
       },
       {
-        name: 'Branded Apparel Details',
-        description: 'Explore customized garment details and branding options for your business apparel.',
+        name: 'Collar, Placket & Colour Options',
+        description:
+          'Structured ribbed collars with 2-button or 3-button placket options and coordinated brand colours subject to dye-lot and stock availability.',
       },
       {
-        name: 'Custom Colors & Finishing',
-        description: 'Create coordinated corporate apparel with suitable colors and finishing options.',
+        name: 'Embroidery & Printing',
+        description:
+          'Personalize chest, sleeve or back placements with corporate logo embroidery or screen and DTF printing depending on artwork and fabric.',
       },
     ],
-    keyHighlights: [
-      'Anti-curl flat-knit collars with permanent collar stays',
-      'Double-needle hem and reinforced side vent slits for mobility',
-      'Bio-washed for anti-pilling and zero skin irritation',
-      'Pantone color matching guaranteed across bulk batches',
-    ],
-    applications: [
-      'Tech corporate office staff & software teams',
-      'Hospitality, hotel, resort, and restaurant staff',
-      'Sales representatives and customer service personnel',
-      'Executive leadership summits, conferences & offsites',
-    ],
+    specsHeading: 'Corporate Polo T-Shirt Specifications',
     specs: [
-      { label: 'Available Sizes', value: 'XS to 5XL (Regular, Slim, and Plus Fit)' },
-      { label: 'Fabric GSM Options', value: '220 GSM / 240 GSM / 260 GSM Heavyweight' },
-      { label: 'Collar & Placket Style', value: '2-Button or 3-Button Placket with Interlining' },
-      { label: 'Packaging Details', value: 'Individual polybagged with silica gel & custom carton' },
+      {
+        label: 'Fabric Composition',
+        value: 'Combed cotton pique and cotton-poly blend options (confirmed per order)',
+      },
+      {
+        label: 'GSM',
+        value: 'Multiple GSM options available — exact GSM confirmed by management upon enquiry',
+      },
+      {
+        label: 'Fit',
+        value: 'Regular and tailored corporate fit options',
+      },
+      {
+        label: 'Collar & Placket Details',
+        value: 'Flat-knit rib collar with 2-button or 3-button placket options',
+      },
+      {
+        label: 'Colour Options',
+        value: 'Standard and brand-coordinated colours (subject to availability and MOQ)',
+      },
+      {
+        label: 'Embroidery & Printing',
+        value: 'Logo embroidery, screen printing and DTF branding options',
+      },
+      {
+        label: 'Size Range',
+        value: 'Standard adult corporate sizes — full size chart confirmed prior to order',
+      },
+      {
+        label: 'MOQ',
+        value: 'Minimum order quantity confirmed based on style, colourway and branding',
+      },
     ],
+    specsCtaText: 'Request Bulk Polo Quotation',
+    faqBadge: 'CORPORATE POLO FAQs',
+    faqHeading: 'Frequently Asked Questions About Corporate Polo T-Shirts',
     faqs: [
       {
-        question: 'Can you customize corporate uniforms with our company logo?',
+        question: 'What fabric composition and GSM options are available for corporate polo T-shirts?',
         answer:
-          'Yes. Corporate apparel can be customized with logo branding through suitable printing and embroidery options, subject to product and order requirements.',
+          'Corporate polos are offered in combed cotton pique and cotton-poly blend options. Exact fabric GSM options and availability are confirmed by our team based on your requirement.',
       },
       {
-        question: 'Can we order corporate polo shirts in bulk?',
+        question: 'Can we choose collar, placket, colour and embroidery or printing details?',
         answer:
-          'TeesZone caters to bulk corporate apparel requirements. Contact our team to discuss your quantities, garment preferences and customization needs.',
+          'Yes. Collar style, 2- or 3-button plackets, brand colour options and logo embroidery or printing can be customized subject to order specifications and management confirmation.',
       },
       {
-        question: 'What customization options are available for corporate uniforms?',
+        question: 'How are size range and MOQ confirmed for bulk polo orders?',
         answer:
-          'Customization may include logo placement, printing, embroidery, garment colors and selected design details, depending on the product.',
+          'Share your required size breakdown, colourways and approximate quantity through our quotation form. Our team will confirm the exact size range, MOQ and pricing for your order.',
+      },
+    ],
+  },
+
+  'corporate-uniforms': {
+    slug: 'corporate-uniforms',
+    title: 'Custom Corporate Uniforms',
+    badge: 'CORPORATE & WORKPLACE APPAREL',
+    h1: 'Custom Corporate Uniforms & Branded Workwear',
+    tagline: 'Branded polo T-shirts, staff apparel and structured corporate uniform solutions',
+    metaDescription:
+      'Explore custom corporate uniforms, branded polo T-shirts and bulk workwear from TeesZone. Choose garment styles, logo customization and wholesale uniform solutions.',
+    heroImage: '/assets/images/home/collection-corporate.webp',
+    heroBg: '/assets/images/products/bg-corporate.webp',
+    heroMetrics: [
+      { icon: 'factory', label: 'Applications', value: 'Offices, Retail & Ops' },
+      { icon: 'layers', label: 'Garment Styles', value: 'Polos, Tees & Hoodies' },
+      { icon: 'sparkles', label: 'AeroSoft Polo', value: '200 GSM · 20+ Colours' },
+      { icon: 'clock', label: 'MOQ & Sampling', value: '100 / Colour · Paid Sample' },
+    ],
+    primaryCtaText: 'Get a Bulk Uniform Quote',
+    secondaryCtaText: 'Explore Customization Options',
+    overview:
+      'TeesZone manufactures custom corporate uniforms, branded polo T-shirts and professional workwear for businesses, offices, hospitality teams and organizations. Choose suitable fabrics, garment styles, colours and branding options to create a consistent professional identity across your workforce.',
+    detailsBadge: 'CORPORATE UNIFORM WORKFLOW',
+    detailsHeading: 'Applications, Ordering & Sample Approval',
+    detailsSubtitle:
+      'A clear end-to-end corporate uniform process built around your industry, garment mix and approval workflow.',
+    brandingTechniques: [
+      {
+        name: 'Industry Applications & Garment Types',
+        description:
+          'Suitable for corporate offices, hospitality, retail stores, logistics and field teams across collared polos, staff crew-neck T-shirts and coordinated outerwear.',
+      },
+      {
+        name: 'Customisation Options',
+        description:
+          'Logo embroidery, screen or DTF printing, coordinated department colourways, sleeve branding and custom trim details tailored to brand guidelines.',
+      },
+      {
+        name: 'Ordering Process & Artwork / Sample Approval',
+        description:
+          'Share requirements and logo artwork, review quotation and digital mockups, complete sample approval where required, and confirm bulk production schedules.',
+      },
+    ],
+    specsHeading: 'Custom Corporate Uniform Details',
+    specs: [
+      {
+        label: 'Industry Applications',
+        value: 'Corporate offices, IT teams, hospitality, retail, field service and operations',
+      },
+      {
+        label: 'Garment Types',
+        value: 'Corporate polo T-shirts, round-neck staff tees, uniform shirts and team hoodies',
+      },
+      {
+        label: 'Customisation Options',
+        value: 'Logo embroidery, chest/back/sleeve printing, brand colours and collar accents',
+      },
+      {
+        label: 'Ordering Process',
+        value: '1. Share requirement → 2. Quotation → 3. Artwork & sample approval → 4. Production & dispatch',
+      },
+      {
+        label: 'Artwork & Sample Approval',
+        value: 'Digital mockup and pre-production sample review confirmed before bulk run',
+      },
+      {
+        label: 'MOQ & Timelines',
+        value: 'Confirmed by management based on garment mix, customisation and schedule',
+      },
+    ],
+    specsCtaText: 'Send Corporate Uniform Enquiry',
+    faqBadge: 'CORPORATE UNIFORM FAQs',
+    faqHeading: 'Frequently Asked Questions About Custom Corporate Uniforms',
+    faqs: [
+      {
+        question: 'Which industries and garment types do you support for corporate uniforms?',
+        answer:
+          'We supply uniforms for offices, hospitality, retail, service and field teams, including collared polos, staff T-shirts and coordinated layers based on your requirement.',
+      },
+      {
+        question: 'How does the corporate uniform ordering, artwork and sample approval process work?',
+        answer:
+          'You share your garment mix, logo files and quantities; we provide a quotation and artwork mockup, arrange sample approval where applicable, and confirm bulk production upon sign-off.',
+      },
+      {
+        question: 'What specifications need confirmation before bulk uniform production?',
+        answer:
+          'Final fabric GSM, exact size splits, colour availability, MOQ and delivery schedule are confirmed with our team prior to order confirmation.',
       },
     ],
   },
 
   blank: {
     slug: 'blank',
-    title: 'Blank T-Shirts & Plain Apparel',
-    badge: 'Ready Stock & Private Label',
-    h1: 'Premium Blank T-Shirts & Plain Apparel for Brands',
-    tagline: 'Unbranded high-density cotton blanks ready for screen printers, private labels & D2C brands',
+    title: 'Blank Apparel Wholesale',
+    badge: 'BLANK APPAREL WHOLESALE',
+    h1: 'Wholesale Blank T-Shirts, Polos & Customizable Apparel',
+    tagline: 'Ready-stock and make-to-order unbranded garments across cotton, pique, French Terry & fleece',
     metaDescription:
-      'Buy wholesale blank t-shirts in Tiruppur. 180-240 GSM 100% combed cotton, drop shoulder oversized cuts, tear-away tags, ready for screen printing & DTF.',
+      'Shop wholesale blank T-shirts, oversized tees, polos and hoodies from TeesZone. Explore fabric options, GSM, colours, sizes and bulk apparel enquiries.',
     heroImage: '/assets/products/oversized-maroon.webp',
     heroBg: '/assets/images/products/bg-blank.webp',
-    gsmRange: '180 - 240 GSM',
-    moq: '50 Pieces per colorway',
-    samplingTime: 'Immediate Dispatch',
-    productionTime: '3 - 5 Business Days',
-    overview:
-      'Designed specifically for apparel designers, fashion startups, streetwear brands, and commercial print shops. TeesZone manufactures high-density combed cotton plain t-shirts with tear-away satin labels, flat smooth print surfaces, and ultra-durable Lycra-ribbed necklines that hold shape after washing.',
-    fabrics: [
-      {
-        name: '100% Super Combed Bio-Washed Cotton',
-        description: 'Long-staple fibers combed to remove impurities, delivering an ultra-smooth canvas for printing.',
-      },
-      {
-        name: 'Heavyweight Loopknit French Terry (240 GSM)',
-        description: 'Dense architectural drape ideal for streetwear oversized tees and luxury silhouettes.',
-      },
-      {
-        name: 'Organic Compact Yarn Cotton',
-        description: 'Zero-torque yarn construction that completely eliminates side-seam twisting after wash cycles.',
-      },
+    heroMetrics: [
+      { icon: 'layers', label: 'Catalogue Range', value: '6 Categories · 13 Styles' },
+      { icon: 'sparkles', label: 'Fabric & GSM', value: '180 to 370 GSM' },
+      { icon: 'package', label: 'MOQ Rules', value: 'Style-Specific MOQ' },
+      { icon: 'calendar', label: 'Packing Standard', value: 'Size Label · 5-Pc Pack' },
     ],
+    primaryCtaText: 'Get a Wholesale Quote',
+    secondaryCtaText: 'Explore Blank Apparel',
+    overview:
+      'Explore TeesZone blank apparel for clothing brands, resellers, print businesses and private-label projects. Choose from ready-stock and make-to-order garments across multiple styles, fabrics, GSM options, colours and sizes for bulk purchasing and garment customization.',
+    detailsBadge: 'WHOLESALE BLANK DETAILS',
+    detailsHeading: 'Garment Range, Fabric & Packing',
+    detailsSubtitle:
+      'Stock-verified blank apparel options prepared for custom printing, relabeling and wholesale supply.',
     brandingTechniques: [
       {
-        name: 'Tear-Away Satin Neck Tags',
-        description: 'Easily removable labels allowing clothing brands to sew or heat-press their own brand tags.',
+        name: 'Available Garment Types',
+        description:
+          'Plain round-neck T-shirts, oversized/drop-shoulder tees, blank polos and hoodies offered subject to active inventory and production availability.',
       },
       {
-        name: 'Ready for DTG & DTF Printing',
-        description: 'Smooth lint-free singed fabric surface optimized for ultra-crisp ink absorption and adhesion.',
+        name: 'Fabric, GSM, Colours & Sizes',
+        description:
+          'Combed cotton, single jersey and fleece options across core colours and adult sizes; exact GSM options and shade stock are confirmed upon enquiry.',
       },
       {
-        name: 'Custom Woven Neck & Hem Labels',
-        description: 'Add custom woven damask labels to necklines, sleeves, or lower hems during production.',
+        name: 'Packing Details & Wholesale MOQ',
+        description:
+          'Standard folded polybag and master carton packing details along with style- and colour-specific wholesale MOQ are confirmed prior to dispatch.',
       },
     ],
-    keyHighlights: [
-      'Pre-shrunk compact fabric with less than 3% residual shrinkage',
-      '1x1 Lycra-reinforced rib collars that never stretch out',
-      'Shoulder-to-shoulder interior fabric taping for structural durability',
-      'Available in 20+ ready colors with custom dye lots on demand',
-    ],
-    applications: [
-      'D2C streetwear and lifestyle clothing brands',
-      'Screen printing, DTF, and embroidery print shops',
-      'Musicians, artists, and YouTube creator merchandise drops',
-      'College cultural fest and startup hackathon supplies',
-    ],
+    specsHeading: 'Blank Apparel Wholesale Specifications',
     specs: [
-      { label: 'Available Fits', value: 'Regular Fit, Oversized Drop-Shoulder, Boxy Cut' },
-      { label: 'GSM Options', value: '180 GSM (Light), 210 GSM (Mid), 240 GSM (Heavy)' },
-      { label: 'Labeling', value: 'Tear-away paper/satin label or blank unbranded' },
-      { label: 'Colorways', value: 'Black, White, Charcoal, Maroon, Navy, Sage + 15 More' },
+      {
+        label: 'Available Garment Types',
+        value: 'Crew-neck T-shirts, oversized tees, blank polo shirts and hoodies (stock-dependent)',
+      },
+      {
+        label: 'Fabric & GSM',
+        value: 'Combed cotton, single jersey and fleece options — exact GSM confirmed per style',
+      },
+      {
+        label: 'Colours & Sizes',
+        value: 'Core and seasonal colourways & adult size range subject to stock availability',
+      },
+      {
+        label: 'Packing Details',
+        value: 'Folded bulk / individual polybag and carton packing (confirmed per wholesale order)',
+      },
+      {
+        label: 'MOQ',
+        value: 'Wholesale minimum order quantity confirmed by garment style, colour and size mix',
+      },
     ],
+    specsCtaText: 'Send Wholesale Enquiry',
+    faqBadge: 'WHOLESALE BLANK FAQs',
+    faqHeading: 'Frequently Asked Questions About Blank Apparel Wholesale',
     faqs: [
       {
-        question: 'Are your blank t-shirts suitable for DTF and Direct-to-Garment (DTG) printing?',
+        question: 'Which garment types and fabrics are available for blank apparel wholesale?',
         answer:
-          'Yes, our cotton is singed and bio-washed, producing a clean, lint-free surface that delivers photo-realistic print definition without blotching.',
+          'Available blank styles typically include round-neck T-shirts, oversized tees, blank polos and hoodies in combed cotton or fleece options, subject to current stock availability.',
       },
       {
-        question: 'Can you attach our custom brand labels and wash care tags?',
+        question: 'How do I confirm GSM, available colours, sizes and wholesale MOQ?',
         answer:
-          'Yes. We can sew your custom woven neck labels, hem tags, and attach custom printed hangtags prior to final polybagging.',
+          'Because stock varies by style and shade, share your required garment types and quantities via our wholesale enquiry form so management can confirm exact GSM, colourways, sizes and MOQ.',
       },
       {
-        question: 'What is the turnaround time for plain blank t-shirt orders?',
+        question: 'What packing details are provided for bulk wholesale orders?',
         answer:
-          'Ready-stock colors ship within 24 to 48 hours from our Tiruppur warehouse; custom dyed colors take 5-7 days.',
-      },
-    ],
-  },
-
-  school: {
-    slug: 'school',
-    title: 'School Uniforms & Academic T-Shirts',
-    badge: 'Institutional & Campus Uniforms',
-    h1: 'School Uniforms, Campus Polos & Academic House T-Shirts',
-    tagline: 'High-durability colorfast institutional t-shirts engineered for active student life and daily wash cycles',
-    metaDescription:
-      'Direct factory school uniform manufacturer in Tiruppur. Premium school polos, PE sports t-shirts, house tees, and university merchandise with embroidered school crests.',
-    heroImage: '/assets/products/polo-maroon.webp',
-    heroBg: '/assets/images/products/bg-school.webp',
-    gsmRange: '200 - 240 GSM',
-    moq: '50 Pieces per colorway',
-    samplingTime: '24 - 48 Hours',
-    productionTime: '5 - 7 Business Days',
-    overview:
-      'Schools, colleges, and educational trusts require uniforms that look smart, feel comfortable throughout long study days, and survive weekly washing without losing color or shrinking. TeesZone produces certified child-safe, breathable school uniforms, house division polos, and physical education activewear.',
-    fabrics: [
-      {
-        name: 'Long-Staple Cotton-Poly Interlock (65/35)',
-        description: 'The golden standard for educational uniforms: highly breathable cotton paired with high-tensile polyester.',
-      },
-      {
-        name: 'Heavy Bio-Washed Matty Pique (220 GSM)',
-        description: 'Durable honeycomb knit designed for school polo uniforms with non-curling knit collars.',
-      },
-      {
-        name: 'Skin-Friendly Hypoallergenic Cotton',
-        description: 'Zero harsh chemicals or formaldehyde; certified safe for kindergarten and primary student wear.',
-      },
-    ],
-    brandingTechniques: [
-      {
-        name: 'High-Definition School Crest Embroidery',
-        description: 'Durable gold/silver thread embroidery of school mottos, emblems, and house shields.',
-      },
-      {
-        name: 'House Color Block & Sublimation Accents',
-        description: 'Custom red, blue, green, and yellow house division color blocks with student squad numbers.',
-      },
-      {
-        name: 'Woven Institutional Badges',
-        description: 'Heat-sealed or machine-stitched woven twill crests for blazers and uniform shirts.',
-      },
-    ],
-    keyHighlights: [
-      'Tested to withstand 100+ commercial wash cycles without fading',
-      'Reinforced shoulder-to-shoulder seams and bar-tacked stress points',
-      'Resistant to sweat stains and yellowing under hot climates',
-      'Generous growth seam allowances for growing students',
-    ],
-    applications: [
-      'K-12 international schools and CBSE / ICSE institutions',
-      'Annual sports day & house division competitions',
-      'University student union & college festival merchandise',
-      'Faculty, physical education teachers, and administrative staff',
-    ],
-    specs: [
-      { label: 'Student Sizing', value: 'Kids Size 20 to 36, Adult Size S to 4XL' },
-      { label: 'Collar Types', value: 'Flat Knit Rib Collar with Contrast Stripe Tipping' },
-      { label: 'Stitch Quality', value: 'Industrial 4-thread overlock with safety chain stitch' },
-      { label: 'Dyes', value: '100% AZO-Free Reactive Dyes (Child-Safe Certified)' },
-    ],
-    faqs: [
-      {
-        question: 'Can you supply uniforms divided across 4 school houses (Red, Blue, Green, Yellow)?',
-        answer:
-          'Yes. We regularly supply multi-color school house uniforms with identical logo embroidery across all 4 colorways.',
-      },
-      {
-        question: 'Do you offer size sample sets for student uniform fitting sessions?',
-        answer:
-          'Yes. We can provide full size fitting sets from kids age 4 through adult 3XL to ensure parents select the perfect fit.',
-      },
-      {
-        question: 'Can you fulfill re-orders throughout the academic year for new admissions?',
-        answer:
-          'Yes, we archive all school embroidery files, fabric dyes, and patterns to deliver fast re-orders for new students within 5 business days.',
+          'Orders are packed in bulk cartons with folded or polybagged options as confirmed during order finalization.',
       },
     ],
   },
 
   'promotional-events': {
     slug: 'promotional-events',
-    title: 'Promotional Merchandise & Event Apparel',
-    badge: 'Marketing & Campaign Apparel',
-    h1: 'Promotional T-Shirts, Event Hoodies & Brand Merchandise',
-    tagline: 'High-impact custom printed t-shirts and hoodies for tech conferences, trade expos, marathons & brand launches',
+    title: 'Promotional & Event T-shirts',
+    badge: 'PROMOTIONAL & EVENT T-SHIRTS',
+    h1: 'Promotional & Event T-Shirts for Campaigns & Events',
+    tagline: 'Custom printed event apparel planned around quantities, deadlines and availability',
     metaDescription:
-      'Bulk promotional t-shirts and event merchandise manufacturer in Tiruppur. Express rush delivery, vibrant screen printing, and DTF graphics for corporate campaigns.',
+      'Promotional and event T-shirts with fabric options, printing methods and availability-dependent delivery planned around your event deadlines.',
     heroImage: '/assets/products/hoodie-white.webp',
     heroBg: '/assets/images/products/bg-promotional.webp',
-    gsmRange: '160 - 320 GSM',
-    moq: '50 Pieces per order',
-    samplingTime: '24 Hours',
-    productionTime: '4 - 6 Business Days',
-    overview:
-      'When launching a product, organizing a 10,000-runner city marathon, or setting up an international expo booth, your apparel represents your brand credibility. TeesZone manufactures cost-effective yet high-perceived-value event t-shirts, participant bib tees, staff polos, and VIP hoodies with express production speed.',
-    fabrics: [
-      {
-        name: '100% Single Jersey Promotional Cotton (160 - 180 GSM)',
-        description: 'Lightweight, ultra-breathable, and cost-efficient for mass giveaways and event attendees.',
-      },
-      {
-        name: 'Poly-Cotton Comfort Blend',
-        description: 'Wrinkle-free and fast-drying fabric for active outdoor brand activations and volunteers.',
-      },
-      {
-        name: 'Heavy Cotton Fleece (320 GSM for Hoodies)',
-        description: 'Brushed interior warmth with structured exterior drape for VIP winter giveaways and executive kits.',
-      },
+    heroMetrics: [
+      { icon: 'layers', label: 'Fabric Options', value: 'Cotton & Poly Blends' },
+      { icon: 'sparkles', label: 'Printing Methods', value: 'Screen, DTF & Heat' },
+      { icon: 'package', label: 'Quantity Rules', value: 'Confirmed per Setup' },
+      { icon: 'clock', label: 'Event Delivery', value: 'Availability-Dependent' },
     ],
+    primaryCtaText: 'Request Event Quotation',
+    secondaryCtaText: 'Check Event Timeline',
+    overview:
+      'TeesZone supplies promotional and event T-shirts for conferences, brand activations, marathons and corporate gatherings. Share your preferred fabric options, printing methods, quantity requirements and event deadlines so we can confirm availability-dependent production and delivery schedules.',
+    detailsBadge: 'EVENT APPAREL OPTIONS',
+    detailsHeading: 'Fabrics, Printing & Event Scheduling',
+    detailsSubtitle:
+      'Practical promotional apparel options coordinated around print requirements, quantities and target event dates.',
     brandingTechniques: [
       {
-        name: 'Large-Format Plastisol & Water-Based Screen Print',
-        description: 'Vibrant, wash-resistant prints across chest, back, and sleeves with exact Pantone ink mixing.',
+        name: 'Fabric Options & Printing Methods',
+        description:
+          'Choose from single jersey cotton, poly-cotton blends or fleece options paired with screen printing, DTF or heat-transfer branding across chest, back or sleeves.',
       },
       {
-        name: 'Full-Color Direct-to-Film (DTF) Graphics',
-        description: 'Unlimited gradients, fine photographic detail, and high-opacity color on dark fabrics.',
+        name: 'Quantity Requirements & Event Deadlines',
+        description:
+          'Minimum quantities depend on the chosen garment style and printing method. Early sharing of event dates and print artwork helps lock suitable production slots.',
       },
       {
-        name: 'Reflective & Metallic Foil Accents',
-        description: 'High-visibility reflective silver transfers ideal for night marathons and premium brand swag.',
+        name: 'Availability-Dependent Delivery',
+        description:
+          'Production and dispatch timelines are strictly subject to garment stock availability, print complexity, order volume and confirmed schedule.',
       },
     ],
-    keyHighlights: [
-      'Tiered bulk volume pricing for orders from 50 to 50,000+ units',
-      'Express 48-hour rush production slots for tight event deadlines',
-      'Each t-shirt steam-pressed, folded, and individually polybagged',
-      'Batch labeling and size-sorted master cartons for effortless distribution',
-    ],
-    applications: [
-      'Tech conferences, hackathons, and startup summits',
-      'Marathons, cyclothons, and charity walks',
-      'Product launches, retail trade fairs, and exhibition booth teams',
-      'Corporate annual offsites and team celebration events',
-    ],
+    specsHeading: 'Promotional & Event Apparel Details',
     specs: [
-      { label: 'Available Garments', value: 'Round Neck Tees, V-Neck, Collared Polos, Hoodies' },
-      { label: 'Print Locations', value: 'Front Chest, Back, Sleeves, Inside Collar' },
-      { label: 'Dispatch Timeline', value: 'Standard 5 days; Rush 48-hour dispatch available' },
-      { label: 'Delivery Coverage', value: 'Insured Pan-India doorstep delivery via air or surface' },
+      {
+        label: 'Fabric Options',
+        value: 'Cotton single jersey, poly-cotton blends and fleece options (confirmed per order)',
+      },
+      {
+        label: 'Printing Methods',
+        value: 'Screen printing, Direct-to-Film (DTF) and heat-transfer logo/sponsor prints',
+      },
+      {
+        label: 'Quantity Requirements',
+        value: 'Bulk event quantities — exact minimum quantity confirmed per print setup and style',
+      },
+      {
+        label: 'Event Deadlines',
+        value: 'Target event dates reviewed upon enquiry and artwork approval',
+      },
+      {
+        label: 'Delivery Information',
+        value: 'Availability-dependent dispatch subject to stock, quantity and production schedule',
+      },
     ],
+    specsCtaText: 'Request Event Quotation',
+    faqBadge: 'PROMOTIONAL & EVENT FAQs',
+    faqHeading: 'Frequently Asked Questions About Promotional & Event T-Shirts',
     faqs: [
       {
-        question: 'We have an event coming up in 5 days. Can you handle rush orders?',
+        question: 'Which printing methods are offered for promotional and event T-shirts?',
         answer:
-          'Yes! We maintain active rush production slots at our Tiruppur plant for urgent corporate campaigns and event dates.',
+          'Depending on your artwork, fabric choice and order volume, we support screen printing, DTF printing and heat-transfer branding.',
       },
       {
-        question: 'Can you print sponsor logos across multiple locations (chest, sleeves, back)?',
+        question: 'Are delivery timelines guaranteed for upcoming event deadlines?',
         answer:
-          'Yes, we can print multi-color sponsor lockups on the chest, back, and sleeves with precise millimeter alignment.',
+          'Delivery timelines are availability-dependent and based on stock, quantity, print complexity and active production schedules. Please share your event date early for confirmation.',
       },
       {
-        question: 'Are promotional t-shirts individually packaged for easy handover?',
+        question: 'What quantity requirements apply to promotional T-shirt orders?',
         answer:
-          'Yes, all items arrive individually steam-pressed and polybagged with visible size stickers on every bag for easy event distribution.',
+          'Quantity requirements vary by garment type and printing method. Contact our team with your approximate count to confirm exact minimums and pricing.',
+      },
+    ],
+  },
+
+  school: {
+    slug: 'school',
+    title: 'School / Institutional Apparel',
+    badge: 'SCHOOL & INSTITUTIONAL APPAREL',
+    h1: 'School & Institutional Apparel for Campuses & Teams',
+    tagline: 'Consistent institutional uniforms, branding options and repeat-order coordination',
+    metaDescription:
+      'School and institutional apparel including uniform types, branding options, size ranges and streamlined repeat-order support. Send an institutional enquiry.',
+    heroImage: '/assets/products/polo-maroon.webp',
+    heroBg: '/assets/images/products/bg-school.webp',
+    heroMetrics: [
+      { icon: 'layers', label: 'Uniform Types', value: 'Polos, House & PE Tees' },
+      { icon: 'sparkles', label: 'Branding Options', value: 'Crest & House Print' },
+      { icon: 'package', label: 'Size Range', value: 'Student to Adult Fit' },
+      { icon: 'calendar', label: 'Repeat Orders', value: 'Archived Specs Support' },
+    ],
+    primaryCtaText: 'Send Institutional Enquiry',
+    secondaryCtaText: 'Enquire About Repeat Orders',
+    overview:
+      'TeesZone provides school and institutional apparel designed for educational campuses, colleges and academies. From house-colour T-shirts and collared polos to institutional branding, multi-age size ranges and repeat-order coordination, specifications are confirmed directly with your institution.',
+    detailsBadge: 'INSTITUTIONAL UNIFORM DETAILS',
+    detailsHeading: 'Uniform Types, Sizing & Repeat Orders',
+    detailsSubtitle:
+      'Consistent campus apparel with coordinated branding and ongoing repeat-order support across academic terms.',
+    brandingTechniques: [
+      {
+        name: 'Uniform Types & Branding Options',
+        description:
+          'Institutional polo uniforms, house-colour T-shirts and activity tees customized with school crest embroidery, house colour blocking or screen/DTF prints.',
+      },
+      {
+        name: 'Size Range Coordination',
+        description:
+          'Covers student and adult institutional sizing. Exact size charts and fitting requirements are confirmed with the institution before production.',
+      },
+      {
+        name: 'Repeat-Order Process',
+        description:
+          'We maintain approved institutional artwork, colour references and garment specifications to simplify subsequent term or admission repeat orders.',
+      },
+    ],
+    specsHeading: 'School & Institutional Apparel Details',
+    specs: [
+      {
+        label: 'Uniform Types',
+        value: 'School polo uniforms, house-division T-shirts, activity/PE tees and campus wear',
+      },
+      {
+        label: 'Branding Options',
+        value: 'School crest embroidery, woven badges, house colourways and screen/DTF prints',
+      },
+      {
+        label: 'Size Range',
+        value: 'Student and adult institutional sizes (exact size range confirmed per requirement)',
+      },
+      {
+        label: 'Repeat-Order Process',
+        value: 'Archived crest files and garment specs enable smooth repeat orders subject to schedule',
+      },
+      {
+        label: 'MOQ & Timelines',
+        value: 'Confirmed by management based on uniform type, house split and order volume',
+      },
+    ],
+    specsCtaText: 'Send Institutional Enquiry',
+    faqBadge: 'INSTITUTIONAL APPAREL FAQs',
+    faqHeading: 'Frequently Asked Questions About School & Institutional Apparel',
+    faqs: [
+      {
+        question: 'What uniform types and branding options are supported for schools and colleges?',
+        answer:
+          'We supply school polo uniforms, house-colour T-shirts and activity apparel with options for crest embroidery, badges and printing.',
+      },
+      {
+        question: 'How do you handle sizing across different student age groups?',
+        answer:
+          'We support student through adult sizing ranges, with exact size charts and fitting sets confirmed prior to bulk manufacturing.',
+      },
+      {
+        question: 'How does the repeat-order process work for new admissions?',
+        answer:
+          'Once initial specifications and crest artwork are approved, we retain those references so repeat orders can be quoted and scheduled efficiently.',
       },
     ],
   },
 
   'sports-academics': {
     slug: 'sports-academics',
-    title: 'Sports Apparel for Academics & Teams',
-    badge: 'Athletic Wear & Team Jerseys',
-    h1: 'Custom Academic Sports Jerseys & Athletic Team Uniforms',
-    tagline: 'High-performance moisture-wicking jerseys and sports kits for school & college varsity teams',
+    title: 'Sportswear',
+    badge: 'SPORTSWEAR & TEAM APPAREL',
+    h1: 'Custom Sportswear & Athletic Team Apparel',
+    tagline: 'Performance fabric options, athletic fits and custom team branding for bulk orders',
     metaDescription:
-      'Manufacturer of custom sports jerseys, athletic apparel, and sublimation kits in Tiruppur. Moisture-wicking dry-fit polyester for schools, colleges & varsity squads.',
+      'Custom sportswear including team jerseys and athletic apparel with breathable performance fabrics, fit choices and sublimation or print branding. Enquire for bulk orders.',
     heroImage: '/assets/products/sportswear-jersey.webp',
     heroBg: '/assets/images/products/bg-sports.webp',
-    gsmRange: '150 - 190 GSM',
-    moq: '50 Pieces per colorway',
-    samplingTime: '24 - 48 Hours',
-    productionTime: '5 - 7 Business Days',
-    overview:
-      'College sports leagues, school athletic meets, and varsity teams need uniforms that handle intense physical exertion while looking championship-ready. TeesZone produces professional sports kits using lightweight micro-mesh fabrics that pull perspiration away from the skin for rapid evaporation.',
-    fabrics: [
-      {
-        name: 'Nano-Poly Micro-Dot Mesh (160 GSM)',
-        description: 'Engineered with thousands of microscopic airflow pores for continuous ventilation during play.',
-      },
-      {
-        name: 'Interlock Spandex Dry-Fit (180 GSM)',
-        description: '4-way multi-directional stretch for unrestricted flexibility, sliding, and sprint mobility.',
-      },
-      {
-        name: 'Anti-Microbial Honeycomb Polyester',
-        description: 'Silver-ion treated weave that neutralizes odor-causing bacteria even through intense games.',
-      },
+    heroMetrics: [
+      { icon: 'layers', label: 'Performance Fabric', value: 'Dry-Fit & Micro-Mesh' },
+      { icon: 'sparkles', label: 'Garment Types', value: 'Jerseys & Team Kits' },
+      { icon: 'package', label: 'Fit Options', value: 'Athletic & Relaxed' },
+      { icon: 'calendar', label: 'Bulk Orders', value: 'Confirmed on Enquiry' },
     ],
+    primaryCtaText: 'Send Bulk Sportswear Enquiry',
+    secondaryCtaText: 'Enquire About Team Kits',
+    overview:
+      'TeesZone supplies custom sportswear and team uniforms for sports academies, schools, colleges, clubs and corporate tournaments. Choose breathable performance fabrics, garment types, athletic or relaxed fits and team branding options, with exact GSM and MOQ confirmed upon enquiry.',
+    detailsBadge: 'SPORTSWEAR SPECIFICATIONS',
+    detailsHeading: 'Performance Fabrics, Fit & Team Branding',
+    detailsSubtitle:
+      'Coordinated team sportswear built around active comfort, fit preferences and custom team identification.',
     brandingTechniques: [
       {
-        name: 'All-Over Vibrant Dye Sublimation',
-        description: 'Inks are molecularly bonded into fabric fibers for 100% breathable graphics that never peel or crack.',
+        name: 'Performance Fabric Details',
+        description:
+          'Breathable, lightweight moisture-wicking polyester and micro-mesh knit options suited for training and match wear (exact GSM confirmed per fabric selection).',
       },
       {
-        name: 'Vinyl Player Names & Squad Numbers',
-        description: 'Individual player customization with athletic block typography on jerseys and team shorts.',
+        name: 'Garment Types & Fit',
+        description:
+          'Custom sports jerseys, athletic T-shirts, warm-up layers and coordinated shorts in athletic or relaxed sports fits.',
       },
       {
-        name: 'Sublimated Team Badges & School Crests',
-        description: 'Sharp institutional crests and sponsor logos seamlessly infused into the jersey design.',
+        name: 'Team Branding Options',
+        description:
+          'All-over dye sublimation, club crests, sponsor graphics and player name or squad number customization.',
       },
     ],
-    keyHighlights: [
-      'Flatlock anti-chafing seams prevent skin irritation during active movement',
-      'Rapid dry moisture-wicking technology keeps athletes cool and dry',
-      'Fade-proof colors resilient against sweat, mud, and turf abrasions',
-      'Available as complete matched kits (Jersey + Shorts + Socks)',
-    ],
-    applications: [
-      'School & university cricket, football, basketball & volleyball teams',
-      'Annual academic sports day tournaments and track events',
-      'College athletic departments and varsity squad training kits',
-      'Inter-college tournaments and corporate sports leagues',
-    ],
+    specsHeading: 'Sportswear Specifications',
     specs: [
-      { label: 'Available Garments', value: 'Jerseys, Shorts, Tracksuits, Warm-Up Bibs, Caps' },
-      { label: 'Customization', value: 'Individual player name + squad number on each piece' },
-      { label: 'Neck Styles', value: 'Round Neck, V-Neck, Raglan Sleeve, Collar Jersey' },
-      { label: 'Fit Profile', value: 'Athletic Aerodynamic Fit / Relaxed Sports Fit' },
+      {
+        label: 'Performance Fabric Details',
+        value: 'Moisture-wicking dry-fit polyester and micro-mesh knit options (GSM confirmed on enquiry)',
+      },
+      {
+        label: 'Garment Types',
+        value: 'Team jerseys, athletic T-shirts, training kits and coordinated shorts',
+      },
+      {
+        label: 'Fit',
+        value: 'Athletic fit and relaxed sports fit options',
+      },
+      {
+        label: 'Branding Options',
+        value: 'Dye sublimation, team crests, sponsor logos and player names/numbers',
+      },
+      {
+        label: 'MOQ & Availability',
+        value: 'Bulk order minimums and kit timelines confirmed per design and fabric choice',
+      },
     ],
+    specsCtaText: 'Send Bulk Sportswear Enquiry',
+    faqBadge: 'SPORTSWEAR FAQs',
+    faqHeading: 'Frequently Asked Questions About Custom Sportswear',
     faqs: [
       {
-        question: 'Can each player on our team have their own name and number on the back?',
+        question: 'What performance fabrics and garment types are available for sportswear?',
         answer:
-          'Yes! We support custom player rosters with individual player names and squad numbers at no extra tooling cost.',
+          'Options include breathable dry-fit polyester and micro-mesh knits across team jerseys, athletic tees and coordinated shorts, with exact GSM confirmed upon specification.',
       },
       {
-        question: 'Does the sublimation print fade after frequent muddy matches and heavy washing?',
+        question: 'Can we customize team kits with crests, sponsor logos and player names or numbers?',
         answer:
-          'Never. Sublimation dyes fuse directly with the polyester polymers, ensuring the colors remain vibrant for the entire life of the garment.',
+          'Yes. Branding options include sublimation graphics, team crests, sponsor placements and individual player names or squad numbers depending on garment type.',
       },
       {
-        question: 'Can you manufacture matching shorts and socks for a complete team kit?',
+        question: 'How are bulk sportswear MOQ and lead times confirmed?',
         answer:
-          'Yes, we produce complete coordinated uniform kits including sublimated jerseys, breathable shorts, and athletic socks.',
+          'Share your kit breakdown, branding requirements and quantities via our bulk enquiry form so our team can confirm MOQ, sizing and delivery schedule.',
       },
     ],
   },
 };
-

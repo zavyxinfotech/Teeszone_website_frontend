@@ -6,43 +6,51 @@ import { ProductCategoryCard, CategoryCardData } from './ProductCategoryCard';
 const CATEGORIES: CategoryCardData[] = [
   {
     id: 'corporate',
-    title: 'Corporate Uniforms',
-    description: 'Custom polo T-shirts, office wear and branded uniforms.',
+    title: 'Corporate Polo T-shirts',
+    description: 'Custom polo T-shirts with fabric, collar, placket and logo branding options.',
     image: '/assets/images/products/model-corporate.webp',
     icon: Shirt,
     link: '/category/corporate',
   },
   {
+    id: 'corporate-uniforms',
+    title: 'Custom Corporate Uniforms',
+    description: 'Coordinated employee uniforms with artwork, sample approval and bulk ordering.',
+    image: '/assets/images/home/collection-corporate.webp',
+    icon: Shirt,
+    link: '/category/corporate-uniforms',
+  },
+  {
     id: 'blank',
-    title: 'Custom T-Shirts & Blank Apparel',
-    description: 'Bulk T-shirts, polos, hoodies and customizable clothing.',
+    title: 'Blank Apparel Wholesale',
+    description: 'Bulk unbranded T-shirts, polos and hoodies with wholesale packing options.',
     image: '/assets/images/products/model-blank.webp',
     icon: Layers,
     link: '/category/blank',
   },
   {
+    id: 'promotional',
+    title: 'Promotional & Event T-shirts',
+    description: 'Custom event T-shirts with screen or DTF printing aligned to event dates.',
+    image: '/assets/images/products/model-promotional.webp',
+    icon: Calendar,
+    link: '/category/promotional-events',
+  },
+  {
     id: 'school',
-    title: 'School & Institutional Uniforms',
-    description: 'Uniforms, school T-shirts and institutional apparel.',
+    title: 'School / Institutional Apparel',
+    description: 'Uniforms and house T-shirts with crest branding and repeat-order support.',
     image: '/assets/images/products/model-school.webp',
     icon: GraduationCap,
     link: '/category/school',
   },
   {
-    id: 'promotional',
-    title: 'Promotional & Event Apparel',
-    description: 'Custom event T-shirts, promotional clothing and branded merchandise.',
-    image: '/assets/images/products/model-promotional.webp',
-    icon: Calendar,
-    link: '/category/promotional',
-  },
-  {
     id: 'sports',
-    title: 'Sportswear & Team Apparel',
-    description: 'Custom sports jerseys, team T-shirts and athletic apparel.',
+    title: 'Sportswear',
+    description: 'Performance jerseys and athletic team kits with sublimation or crest branding.',
     image: '/assets/images/products/model-sports.webp',
     icon: Trophy,
-    link: '/category/sports',
+    link: '/category/sports-academics',
   },
 ];
 
@@ -53,9 +61,9 @@ interface ProductGridProps {
 export const ProductGrid: React.FC<ProductGridProps> = ({ onRequestQuote }) => {
   const shouldReduceMotion = useReducedMotion();
 
-  // Split into Row 1 (3 items) and Row 2 (2 items centered)
+  // Split into Row 1 (Top 3 prioritized categories) and Row 2 (Remaining 3 categories)
   const row1 = CATEGORIES.slice(0, 3);
-  const row2 = CATEGORIES.slice(3, 5);
+  const row2 = CATEGORIES.slice(3, 6);
 
   return (
     <section
@@ -115,19 +123,15 @@ export const ProductGrid: React.FC<ProductGridProps> = ({ onRequestQuote }) => {
             ))}
           </div>
 
-          {/* Row 2: Exactly 2 Centered Cards with Identical Width & Height to Row 1 */}
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-6 sm:gap-7 lg:gap-8">
+          {/* Row 2: 3 Equal Columns on Desktop */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8 items-stretch">
             {row2.map((card, idx) => (
-              <div
+              <ProductCategoryCard
                 key={card.id}
-                className="w-full sm:w-[calc(50%-14px)] lg:w-[calc((100%-2rem*2)/3)] flex"
-              >
-                <ProductCategoryCard
-                  card={card}
-                  index={3 + idx}
-                  onRequestQuote={onRequestQuote}
-                />
-              </div>
+                card={card}
+                index={3 + idx}
+                onRequestQuote={onRequestQuote}
+              />
             ))}
           </div>
 

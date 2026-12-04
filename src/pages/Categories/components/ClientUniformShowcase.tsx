@@ -601,13 +601,21 @@ export const BLANK_SLIDES: ShowcaseSlide[] = [
 
 interface ClientUniformShowcaseProps {
   slides?: ShowcaseSlide[];
-  category?: 'corporate' | 'school' | 'promotional-events' | 'sports-academics' | 'blank' | string;
+  category?:
+    | 'corporate'
+    | 'corporate-uniforms'
+    | 'school'
+    | 'promotional-events'
+    | 'sports-academics'
+    | 'blank'
+    | string;
 }
 
 export const ClientUniformShowcase: React.FC<ClientUniformShowcaseProps> = ({
   slides: propSlides,
   category = 'corporate',
 }) => {
+  const isCorporateUniforms = category === 'corporate-uniforms';
   const isSchool = category === 'school';
   const isPromotional =
     category === 'promotional-events' ||
@@ -731,51 +739,60 @@ export const ClientUniformShowcase: React.FC<ClientUniformShowcaseProps> = ({
   };
 
   const badgeText = isBlank
-    ? 'Blank Apparel & Private Label Showcase'
+    ? 'BLANK APPAREL WHOLESALE SHOWCASE'
     : isSports
-      ? 'Athletic & Teamwear Showcase'
+      ? 'SPORTSWEAR & TEAMWEAR SHOWCASE'
       : isPromotional
-        ? 'Event & Merchandise Showcase'
+        ? 'PROMOTIONAL & EVENT SHOWCASE'
         : isSchool
-          ? 'Campus Uniform Showcase'
-          : 'CUSTOM CORPORATE UNIFORM SHOWCASE';
+          ? 'SCHOOL & INSTITUTIONAL SHOWCASE'
+          : isCorporateUniforms
+            ? 'CUSTOM CORPORATE UNIFORM SHOWCASE'
+            : 'CORPORATE POLO T-SHIRT SHOWCASE';
 
   const headingText = isBlank ? (
     <>
-      Premium Blanks, Ready for{' '}
+      Blank Apparel Wholesale, Ready for{' '}
       <span className="font-heading font-black italic text-[#82132C]">Your Brand</span>
     </>
   ) : isSports ? (
     <>
-      Performance Gear, Made for{' '}
+      Custom Sportswear, Built for{' '}
       <span className="font-heading font-black italic text-[#82132C]">Your Team</span>
     </>
   ) : isPromotional ? (
     <>
-      Merchandise, Made for{' '}
-      <span className="font-heading font-black italic text-[#82132C]">Your Event</span>
+      Event Apparel, Made for{' '}
+      <span className="font-heading font-black italic text-[#82132C]">Your Campaign</span>
     </>
   ) : isSchool ? (
     <>
-      Uniforms, Made for{' '}
+      Institutional Apparel, Made for{' '}
       <span className="font-heading font-black italic text-[#82132C]">Your Campus</span>
     </>
-  ) : (
+  ) : isCorporateUniforms ? (
     <>
       Branded Corporate Uniforms{' '}
       <span className="font-heading font-black italic text-[#82132C]">Made for Your Business</span>
     </>
+  ) : (
+    <>
+      Corporate Polo T-Shirts,{' '}
+      <span className="font-heading font-black italic text-[#82132C]">Made for Your Brand</span>
+    </>
   );
 
   const subtitleText = isBlank
-    ? 'From heavyweight fleece hoodies and pique polos to streetwear oversized tees and bio-washed crewnecks, explore our ready-stock wholesale blanks engineered for private labels and custom printers.'
+    ? 'Explore unbranded wholesale T-shirts, polos and hoodies prepared for custom screen printing, DTF and private-label branding.'
     : isSports
-      ? 'From moisture-wicking team jerseys to athletic training tracksuits, see how vibrant sublimation graphics, team numbers and performance mesh knits elevate every game.'
+      ? 'Explore team jerseys and athletic apparel featuring breathable performance fabrics, custom crests and player customization.'
       : isPromotional
-        ? 'From music concerts to sports leagues and marathon merchandise, see how vibrant all-over prints, custom sponsor branding and performance fabrics bring every event to life.'
+        ? 'Explore promotional and event T-shirts customized with screen printing, DTF and sponsor branding for campaigns and events.'
         : isSchool
-          ? 'From institutional polos to school house uniforms, see how custom school crests, emblem printing and durable fabric finishes bring each campus to life.'
-          : 'Explore custom polo uniforms, employee T-shirts and branded workwear featuring personalized logo placement, printing and embroidery.';
+          ? 'Explore school polo uniforms and house T-shirts featuring institutional crest embroidery, house colours and repeat-order consistency.'
+          : isCorporateUniforms
+            ? 'Explore coordinated employee uniforms and workwear featuring logo placement, printing and embroidery for workplace teams.'
+            : 'Explore custom corporate polo T-shirts featuring collar tipping, placket details and personalized chest or sleeve branding.';
 
   return (
     <section
