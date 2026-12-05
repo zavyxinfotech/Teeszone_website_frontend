@@ -100,10 +100,10 @@ export const AeroSoftPoloSections: React.FC<AeroSoftPoloSectionsProps> = ({ onQu
                     aria-hidden="true"
                   />
                   <span className="min-w-0">
-                    <span className="text-[10px] font-heading font-bold text-charcoal-400 block">
+                    <span className="text-xs font-heading font-bold text-charcoal-400 block">
                       #{colour.number}
                     </span>
-                    <span className="text-[11px] sm:text-sm font-heading font-bold text-charcoal-900 block leading-tight">
+                    <span className="text-xs sm:text-sm font-heading font-bold text-charcoal-900 block leading-tight">
                       {colour.name}
                     </span>
                   </span>

@@ -368,11 +368,11 @@ export const ManufacturingProcess: React.FC<ManufacturingProcessProps> = ({
                             </svg>
                           </div>
                         ) : isPast ? (
-                          <div className="w-5 h-5 xs:w-6 xs:h-6 rounded-full bg-[#8A0024] border border-rose-300 text-white flex items-center justify-center text-[9px] xs:text-[10px] font-bold shadow-sm">
+                          <div className="w-5 h-5 xs:w-6 xs:h-6 rounded-full bg-[#8A0024] border border-rose-300 text-white flex items-center justify-center text-[11px] font-bold shadow-sm">
                             ✓
                           </div>
                         ) : (
-                          <div className="w-5 h-5 xs:w-6 xs:h-6 rounded-full bg-[#3B020E] border border-rose-200/40 text-rose-200/80 flex items-center justify-center text-[9px] xs:text-[10px] font-bold">
+                          <div className="w-5 h-5 xs:w-6 xs:h-6 rounded-full bg-[#3B020E] border border-rose-200/40 text-rose-200/80 flex items-center justify-center text-[11px] font-bold">
                             {step.number}
                           </div>
                         )}
@@ -406,11 +406,11 @@ export const ManufacturingProcess: React.FC<ManufacturingProcessProps> = ({
 
                         {/* Typography */}
                         <div className="flex flex-col justify-center text-left min-w-0">
-                          <span className="text-[10px] xs:text-xs font-heading font-black uppercase tracking-wider text-[#8A0024]">
+                          <span className="text-xs font-heading font-black uppercase tracking-wider text-[#8A0024]">
                             Step {step.number}
                           </span>
                           <h3
-                            className={`font-heading font-black text-sm xs:text-base sm:text-lg leading-snug tracking-tight transition-colors ${
+                            className={`font-heading font-black text-base xs:text-[17px] sm:text-lg leading-snug tracking-tight transition-colors ${
                               isCurrent ? 'text-[#59061A]' : 'text-[#4A0010]'
                             }`}
                           >

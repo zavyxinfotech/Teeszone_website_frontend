@@ -95,13 +95,13 @@ const BlankProductCard: React.FC<{ product: BlankApparelProduct }> = ({ product 
         {/* Individual Garment Specifications Grid */}
         <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           <div className="rounded-2xl bg-[#FAF7F2]/80 border border-burgundy-100/60 p-3.5">
-            <dt className="text-[10px] font-heading font-bold uppercase tracking-wider text-charcoal-500">
+            <dt className="text-xs font-heading font-bold uppercase tracking-wider text-charcoal-500">
               Fabric
             </dt>
             <dd className="text-sm font-medium text-charcoal-900 mt-0.5">{product.fabric}</dd>
           </div>
           <div className="rounded-2xl bg-[#FAF7F2]/80 border border-burgundy-100/60 p-3.5">
-            <dt className="text-[10px] font-heading font-bold uppercase tracking-wider text-charcoal-500">
+            <dt className="text-xs font-heading font-bold uppercase tracking-wider text-charcoal-500">
               Construction &amp; Finish
             </dt>
             <dd className="text-sm font-medium text-charcoal-900 mt-0.5">
@@ -109,7 +109,7 @@ const BlankProductCard: React.FC<{ product: BlankApparelProduct }> = ({ product 
             </dd>
           </div>
           <div className="rounded-2xl bg-[#FAF7F2]/80 border border-burgundy-100/60 p-3.5">
-            <dt className="text-[10px] font-heading font-bold uppercase tracking-wider text-charcoal-500">
+            <dt className="text-xs font-heading font-bold uppercase tracking-wider text-charcoal-500">
               {product.sizeLabel}
             </dt>
             <dd className="text-sm font-medium text-charcoal-900 mt-0.5">
@@ -117,7 +117,7 @@ const BlankProductCard: React.FC<{ product: BlankApparelProduct }> = ({ product 
             </dd>
           </div>
           <div className="rounded-2xl bg-[#FAF7F2]/80 border border-burgundy-100/60 p-3.5">
-            <dt className="text-[10px] font-heading font-bold uppercase tracking-wider text-charcoal-500">
+            <dt className="text-xs font-heading font-bold uppercase tracking-wider text-charcoal-500">
               MOQ
             </dt>
             <dd className="text-sm font-medium text-charcoal-900 mt-0.5">
@@ -130,13 +130,13 @@ const BlankProductCard: React.FC<{ product: BlankApparelProduct }> = ({ product 
             </dd>
           </div>
           <div className="rounded-2xl bg-[#FAF7F2]/80 border border-burgundy-100/60 p-3.5">
-            <dt className="text-[10px] font-heading font-bold uppercase tracking-wider text-charcoal-500">
+            <dt className="text-xs font-heading font-bold uppercase tracking-wider text-charcoal-500">
               Availability
             </dt>
             <dd className="text-sm font-medium text-charcoal-900 mt-0.5">{product.availability}</dd>
           </div>
           <div className="rounded-2xl bg-[#FAF7F2]/80 border border-burgundy-100/60 p-3.5">
-            <dt className="text-[10px] font-heading font-bold uppercase tracking-wider text-charcoal-500">
+            <dt className="text-xs font-heading font-bold uppercase tracking-wider text-charcoal-500">
               Colours Listed
             </dt>
             <dd className="text-sm font-medium text-charcoal-900 mt-0.5">

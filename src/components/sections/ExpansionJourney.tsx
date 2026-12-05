@@ -176,13 +176,13 @@ export const ExpansionJourney: React.FC = () => {
             </div>
 
             {/* Main Heading */}
-            <h2 className="text-2xl min-[380px]:text-[26px] sm:text-3xl lg:text-4xl font-black text-[#1F1F1F] tracking-tight leading-[1.14]">
+            <h2 className="text-[26px] min-[380px]:text-[28px] sm:text-3xl lg:text-4xl font-black text-[#1F1F1F] tracking-tight leading-[1.14]">
               Our Apparel Manufacturing &amp; Branch Network{' '}
               <span className="text-[#80011F]">Across India</span>
             </h2>
 
             {/* Supporting Paragraph */}
-            <p className="text-xs sm:text-sm lg:text-base text-gray-600 leading-relaxed max-w-md mx-auto md:mx-0 font-normal">
+            <p className="text-sm sm:text-base lg:text-lg text-gray-600 leading-relaxed max-w-md mx-auto md:mx-0 font-normal">
               Delivering custom T-shirts, corporate uniforms and premium apparel solutions across
               India.
             </p>
@@ -197,7 +197,7 @@ export const ExpansionJourney: React.FC = () => {
                   <div className="text-xs sm:text-sm font-black text-gray-900 leading-tight">
                     5 Branches
                   </div>
-                  <div className="text-[11px] sm:text-xs text-gray-500 font-semibold">
+                  <div className="text-xs text-gray-500 font-semibold">
                     &amp; Offices
                   </div>
                 </div>
@@ -213,7 +213,7 @@ export const ExpansionJourney: React.FC = () => {
                   <div className="text-xs sm:text-sm font-black text-gray-900 leading-tight">
                     Manufacturing
                   </div>
-                  <div className="text-[11px] sm:text-xs text-gray-500 font-semibold">
+                  <div className="text-xs text-gray-500 font-semibold">
                     Excellence
                   </div>
                 </div>
@@ -419,10 +419,10 @@ export const ExpansionJourney: React.FC = () => {
                             )}
                           </span>
                           <div className="leading-tight text-left">
-                            <span className="text-[9px] sm:text-[10px] lg:text-xs font-black tracking-tight block">
+                            <span className="text-[10px] sm:text-[11px] lg:text-[13px] font-black tracking-tight block">
                               {loc.name}
                             </span>
-                            <span className="hidden sm:block text-[8.5px] lg:text-[10px] text-amber-200/95 font-semibold">
+                            <span className="hidden sm:block text-[9.5px] lg:text-[11px] text-amber-200/95 font-semibold">
                               (<span className="lg:hidden">{loc.shortLabel}</span>
                               <span className="hidden lg:inline">{loc.category}</span>)
                             </span>
@@ -431,10 +431,10 @@ export const ExpansionJourney: React.FC = () => {
                       ) : (
                         <div className="flex items-center gap-1.5 sm:gap-2 bg-white/95 px-2 py-0.5 sm:px-2.5 lg:px-3 sm:py-1 rounded-full shadow-2xs border border-burgundy-100/50 hover:bg-white transition-colors">
                           <div className="leading-tight text-left">
-                            <span className="text-[9px] sm:text-[10px] lg:text-xs font-bold text-gray-900 block">
+                            <span className="text-[10px] sm:text-[11px] lg:text-[13px] font-bold text-gray-900 block">
                               {loc.name}
                             </span>
-                            <span className="hidden sm:block text-[8.5px] lg:text-[10px] text-[#80011F] font-semibold">
+                            <span className="hidden sm:block text-[9.5px] lg:text-[11px] text-[#80011F] font-semibold">
                               (<span className="lg:hidden">{loc.shortLabel}</span>
                               <span className="hidden lg:inline">{loc.category}</span>)
                             </span>
@@ -476,7 +476,7 @@ export const ExpansionJourney: React.FC = () => {
                       )}
                     </div>
 
-                    <span className="text-[11px] xl:text-xs font-bold uppercase tracking-[0.2em] text-white/80 block">
+                    <span className="text-xs xl:text-sm font-bold uppercase tracking-[0.2em] text-white/80 block">
                       {activeLocation.category}
                     </span>
 
@@ -563,7 +563,7 @@ export const ExpansionJourney: React.FC = () => {
                             {loc.name}
                           </span>
                           <span
-                            className={`text-[9px] font-medium whitespace-nowrap ${isActive ? 'text-amber-200' : 'text-gray-500'
+                            className={`text-[10.5px] font-medium whitespace-nowrap ${isActive ? 'text-amber-200' : 'text-gray-500'
                               }`}
                           >
                             ({loc.category})
@@ -609,7 +609,7 @@ export const ExpansionJourney: React.FC = () => {
                 <path d="M 0,250 L 400,250 L 400,226 C 280,206 120,206 0,226 Z" fill="#80011F" />
               </svg>
 
-              <div className="absolute top-2.5 left-2.5 z-20 bg-[#80011F]/90 backdrop-blur-md text-white px-2.5 py-0.5 rounded-full text-[10px] font-bold border-0 shadow-none">
+              <div className="absolute top-2.5 left-2.5 z-20 bg-[#80011F]/90 backdrop-blur-md text-white px-2.5 py-0.5 rounded-full text-xs font-bold border-0 shadow-none">
                 {activeLocation.category}
               </div>
             </div>
@@ -628,10 +628,10 @@ export const ExpansionJourney: React.FC = () => {
                   )}
                 </div>
                 <div>
-                  <div className="text-[9px] text-amber-200/90 font-bold uppercase tracking-wider">
+                  <div className="text-[11px] text-amber-200/90 font-bold uppercase tracking-wider">
                     {activeLocation.category}
                   </div>
-                  <h3 className="text-base font-black text-white leading-tight">
+                  <h3 className="text-lg font-black text-white leading-tight">
                     {activeLocation.name}
                   </h3>
                 </div>

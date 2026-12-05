@@ -129,25 +129,25 @@ export const GalleryHeroCinematic: React.FC = () => {
             <span className="block text-base sm:text-lg font-heading font-bold text-burgundy-700">
               Corporate Polos
             </span>
-            <span className="text-[11px] sm:text-xs text-charcoal-700 font-medium">Custom Fabrics &amp; Fits</span>
+            <span className="text-xs sm:text-sm font-heading font-medium text-charcoal-700">Custom Fabrics &amp; Fits</span>
           </div>
           <div className="bg-white/90 backdrop-blur-md rounded-2xl p-3 sm:p-4 text-center border border-charcoal-200/50 shadow-soft">
             <span className="block text-base sm:text-lg font-heading font-bold text-burgundy-700">
               Uniforms
             </span>
-            <span className="text-[11px] sm:text-xs text-charcoal-700 font-medium">Embroidery &amp; Print</span>
+            <span className="text-xs sm:text-sm font-heading font-medium text-charcoal-700">Embroidery &amp; Print</span>
           </div>
           <div className="bg-white/90 backdrop-blur-md rounded-2xl p-3 sm:p-4 text-center border border-charcoal-200/50 shadow-soft">
             <span className="block text-base sm:text-lg font-heading font-bold text-burgundy-700">
               Bulk Orders
             </span>
-            <span className="text-[11px] sm:text-xs text-charcoal-700 font-medium">Structured Sizing</span>
+            <span className="text-xs sm:text-sm font-heading font-medium text-charcoal-700">Structured Sizing</span>
           </div>
           <div className="bg-white/90 backdrop-blur-md rounded-2xl p-3 sm:p-4 text-center border border-charcoal-200/50 shadow-soft">
             <span className="block text-base sm:text-lg font-heading font-bold text-burgundy-700">
               Quality Checks
             </span>
-            <span className="text-[11px] sm:text-xs text-charcoal-700 font-medium">Sample Approval</span>
+            <span className="text-xs sm:text-sm font-heading font-medium text-charcoal-700">Sample Approval</span>
           </div>
         </div>
       </motion.div>
@@ -161,7 +161,7 @@ export const GalleryHeroCinematic: React.FC = () => {
           window.scrollBy({ top: window.innerHeight * 0.9, behavior: 'smooth' });
         }}
       >
-        <span className="text-[11px] sm:text-xs tracking-widest uppercase font-semibold text-charcoal-700 font-heading">
+        <span className="text-xs sm:text-sm tracking-widest uppercase font-semibold text-charcoal-700 font-heading">
           Scroll to Explore
         </span>
         <ChevronDown className="w-4 h-4 text-burgundy-700 mt-0.5" />

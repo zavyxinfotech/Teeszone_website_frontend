@@ -69,7 +69,7 @@ const AnimatedStat: React.FC<StatItemProps> = ({
         </p>
 
         {/* Label Text */}
-        <p className="text-xs sm:text-sm md:text-[15px] xl:text-base font-heading font-bold text-charcoal-700 tracking-wide leading-snug mt-1 sm:mt-2">
+        <p className="text-xs sm:text-sm md:text-base xl:text-lg font-heading font-bold text-charcoal-700 tracking-wide leading-snug mt-1 sm:mt-2">
           {label}
         </p>
       </div>

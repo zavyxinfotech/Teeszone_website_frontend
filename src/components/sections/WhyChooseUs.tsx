@@ -162,12 +162,12 @@ const MobileStackedReelCard: React.FC<{
         </div>
 
         {/* Title: Readable, prominent font size */}
-        <h3 className="font-heading font-bold text-[17px] min-[375px]:text-[18px] sm:text-xl text-white tracking-wide mb-2 sm:mb-2.5 leading-snug">
+        <h3 className="font-heading font-bold text-[18px] min-[375px]:text-[19px] sm:text-xl text-white tracking-wide mb-2 sm:mb-2.5 leading-snug">
           {feature.title}
         </h3>
 
         {/* Description: High contrast readable white text with comfortable line spacing */}
-        <p className="text-[13px] min-[375px]:text-sm sm:text-[15px] text-white/95 font-normal leading-relaxed">
+        <p className="text-sm min-[375px]:text-[15px] sm:text-base text-white/95 font-normal leading-relaxed">
           {feature.description}
         </p>
       </div>
@@ -442,7 +442,7 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({
               <span className="w-4 sm:w-5 h-[1.5px] bg-[#80011F] rounded-full inline-block" />
             </div>
 
-            <h2 className="text-[28px] min-[375px]:text-[32px] sm:text-4xl font-heading font-black tracking-tight text-[#80011F] leading-tight my-1 select-none">
+            <h2 className="text-[30px] min-[375px]:text-[34px] sm:text-4xl font-heading font-black tracking-tight text-[#80011F] leading-tight my-1 select-none">
               {isHome ? 'Why Businesses Choose TeesZone' : 'TEESZONE?'}
             </h2>
             {isHome ? (

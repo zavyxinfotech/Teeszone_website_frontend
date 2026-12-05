@@ -211,7 +211,7 @@ export const ContactInfo: React.FC = () => {
             />
             {/* Text Information straight below 3D model */}
             <div className="pt-3 space-y-1.5 text-center max-w-sm mx-auto w-full">
-              <p className="text-xs sm:text-[13px] font-heading font-extrabold text-[#FFC1D0] uppercase tracking-wider">
+              <p className="text-xs sm:text-sm font-heading font-extrabold text-[#FFC1D0] uppercase tracking-wider">
                 DIRECT PHONE LINES
               </p>
               <div className="space-y-0.5">
@@ -249,7 +249,7 @@ export const ContactInfo: React.FC = () => {
             />
             {/* Text Information straight below 3D model */}
             <div className="pt-3 space-y-1.5 text-center max-w-sm mx-auto w-full">
-              <p className="text-xs sm:text-[13px] font-heading font-extrabold text-[#FFC1D0] uppercase tracking-wider">
+              <p className="text-xs sm:text-sm font-heading font-extrabold text-[#FFC1D0] uppercase tracking-wider">
                 OFFICIAL INQUIRY EMAIL
               </p>
               <a
@@ -273,13 +273,13 @@ export const ContactInfo: React.FC = () => {
             />
             {/* Text Information straight below 3D model */}
             <div className="pt-3 space-y-1.5 text-center max-w-sm mx-auto w-full">
-              <p className="text-xs sm:text-[13px] font-heading font-extrabold text-[#FFC1D0] uppercase tracking-wider">
+              <p className="text-xs sm:text-sm font-heading font-extrabold text-[#FFC1D0] uppercase tracking-wider">
                 CORPORATE OFFICE
               </p>
               <p className="text-base sm:text-lg lg:text-xl font-heading font-bold text-white leading-snug">
                 Teeszone Corporate Office
               </p>
-              <p className="text-xs sm:text-[13px] text-rose-100/90 font-normal leading-relaxed pt-0.5">
+              <p className="text-xs sm:text-sm text-rose-100/90 font-normal leading-relaxed pt-0.5">
                 #2155, Fortune City, Global Market – Texvalley, NH 544 National Highway, Chithode, Erode – 638 102.
               </p>
             </div>
@@ -302,26 +302,26 @@ export const ContactInfo: React.FC = () => {
               size="mobile"
             />
             <div className="flex-1 space-y-1 text-left">
-              <p className="text-[11px] font-heading font-extrabold text-[#FFC1D0] uppercase tracking-wider">
+              <p className="text-xs font-heading font-extrabold text-[#FFC1D0] uppercase tracking-wider">
                 DIRECT PHONE LINES
               </p>
               <div className="space-y-0.5">
                 <a
                   href={`tel:${companyContact.phone.replace(/\s+/g, '')}`}
-                  className="block text-sm sm:text-base font-heading font-bold text-white hover:text-[#FFC1D0] transition-colors leading-tight"
+                  className="block text-base sm:text-lg font-heading font-bold text-white hover:text-[#FFC1D0] transition-colors leading-tight"
                 >
                   {companyContact.phoneDisplay}
                 </a>
                 {companyContact.phoneSecondary && companyContact.phoneSecondary !== companyContact.phoneDisplay && (
                   <a
                     href={`tel:${companyContact.phoneSecondary.replace(/\s+/g, '')}`}
-                    className="block text-sm sm:text-base font-heading font-bold text-white hover:text-[#FFC1D0] transition-colors leading-tight"
+                    className="block text-base sm:text-lg font-heading font-bold text-white hover:text-[#FFC1D0] transition-colors leading-tight"
                   >
                     {companyContact.phoneSecondary}
                   </a>
                 )}
               </div>
-              <div className="text-[10.5px] text-rose-100/90 font-normal pt-1 flex items-start gap-1 leading-snug">
+              <div className="text-xs text-rose-100/90 font-normal pt-1 flex items-start gap-1 leading-snug">
                 <Clock className="w-3 h-3 text-[#FFC1D0] shrink-0 mt-0.5" />
                 <div className="flex flex-col space-y-0.5">
                   <span>Mon – Fri, 9:00 AM – 6:00 PM IST</span>
@@ -339,16 +339,16 @@ export const ContactInfo: React.FC = () => {
               size="mobile"
             />
             <div className="flex-1 space-y-1 text-left">
-              <p className="text-[11px] font-heading font-extrabold text-[#FFC1D0] uppercase tracking-wider">
+              <p className="text-xs font-heading font-extrabold text-[#FFC1D0] uppercase tracking-wider">
                 OFFICIAL INQUIRY EMAIL
               </p>
               <a
                 href={`mailto:${companyContact.email}`}
-                className="block text-sm sm:text-base font-heading font-bold text-white hover:text-[#FFC1D0] transition-colors leading-snug break-all"
+                className="block text-base sm:text-lg font-heading font-bold text-white hover:text-[#FFC1D0] transition-colors leading-snug break-all"
               >
                 {companyContact.email}
               </a>
-              <p className="text-[11px] text-rose-100/90 font-normal pt-0.5">
+              <p className="text-xs text-rose-100/90 font-normal pt-0.5">
                 Inquiries &amp; bulk quotations
               </p>
             </div>
@@ -362,13 +362,13 @@ export const ContactInfo: React.FC = () => {
               size="mobile"
             />
             <div className="flex-1 space-y-1 text-left">
-              <p className="text-[11px] font-heading font-extrabold text-[#FFC1D0] uppercase tracking-wider">
+              <p className="text-xs font-heading font-extrabold text-[#FFC1D0] uppercase tracking-wider">
                 CORPORATE OFFICE
               </p>
-              <p className="text-sm sm:text-base font-heading font-bold text-white leading-snug">
+              <p className="text-base sm:text-lg font-heading font-bold text-white leading-snug">
                 Teeszone Corporate Office
               </p>
-              <p className="text-[11px] text-rose-100/90 font-normal leading-relaxed pt-0.5">
+              <p className="text-xs text-rose-100/90 font-normal leading-relaxed pt-0.5">
                 #2155, Fortune City, Global Market – Texvalley, NH 544 National Highway, Chithode, Erode – 638 102.
               </p>
             </div>

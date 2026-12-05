@@ -76,13 +76,13 @@ export const ProductCategories: React.FC = () => {
           </div>
 
           {/* Section Title */}
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[48px] font-heading font-black tracking-tight text-charcoal-900 leading-[1.12]">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[50px] font-heading font-black tracking-tight text-charcoal-900 leading-[1.12]">
             <span className="block">Custom Apparel Solutions</span>
             <span className="text-[#80011F] block">For Every Industry</span>
           </h2>
 
           {/* Subtitle: Extended naturally across desktop width, eliminating empty space */}
-          <p className="text-sm sm:text-base md:text-[17px] lg:text-lg text-charcoal-600 font-normal mt-3 max-w-2xl lg:max-w-4xl xl:max-w-5xl leading-relaxed mx-auto sm:mx-0">
+          <p className="text-sm sm:text-base md:text-[18px] lg:text-[19px] text-charcoal-600 font-normal mt-3 max-w-2xl lg:max-w-4xl xl:max-w-5xl leading-relaxed mx-auto sm:mx-0">
             Discover TeesZone&apos;s complete range of customizable apparel, including corporate uniforms, promotional T-shirts, school uniforms, sportswear and blank garments, manufactured to meet your brand, business and bulk-order requirements.
           </p>
         </div>

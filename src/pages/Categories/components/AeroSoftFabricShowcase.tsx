@@ -58,10 +58,10 @@ const FeaturePoint: React.FC<FeatureBlockProps> = ({
         <h3 className="font-heading font-extrabold text-sm sm:text-lg lg:text-xl text-charcoal-900 leading-tight">
           {feature.title}
         </h3>
-        <span className="block font-heading font-extrabold text-[9.5px] sm:text-[11px] lg:text-xs uppercase tracking-wider text-[#80011F] leading-snug">
+        <span className="block font-heading font-extrabold text-xs sm:text-[13px] lg:text-sm uppercase tracking-wider text-[#80011F] leading-snug">
           {feature.subtitle}
         </span>
-        <p className="text-[10px] min-[380px]:text-[11px] sm:text-xs lg:text-sm text-charcoal-600 leading-[1.35] sm:leading-relaxed font-normal break-words">
+        <p className="text-xs min-[380px]:text-[13px] sm:text-sm lg:text-base text-charcoal-600 leading-[1.35] sm:leading-relaxed font-normal break-words">
           {feature.description}
         </p>
       </div>
@@ -136,7 +136,7 @@ export const AeroSoftFabricShowcase: React.FC = () => {
         <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-7 lg:mb-6">
           <div className="inline-flex items-center justify-center gap-2 sm:gap-3 mb-2">
             <span className="w-6 sm:w-10 h-[1.5px] bg-[#80011F]/45 rounded-full" />
-            <span className="text-[11px] sm:text-xs font-heading font-extrabold uppercase tracking-[0.2em] text-[#80011F]">
+            <span className="text-xs sm:text-sm font-heading font-extrabold uppercase tracking-[0.2em] text-[#80011F]">
               AEROSOFT FABRIC PERFORMANCE
             </span>
             <span className="w-6 sm:w-10 h-[1.5px] bg-[#80011F]/45 rounded-full" />

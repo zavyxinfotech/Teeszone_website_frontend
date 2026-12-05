@@ -91,20 +91,20 @@ export const ContactHero: React.FC = () => {
             
             {/* Top Contact Us Label */}
             <div>
-              <span className="text-xs sm:text-[13px] font-heading font-extrabold uppercase tracking-widest text-[#80011F] block">
+              <span className="text-xs sm:text-sm font-heading font-extrabold uppercase tracking-widest text-[#80011F] block">
                 CONTACT US
               </span>
             </div>
 
             {/* Main Heading: 3 Lines with Strong Visual Hierarchy */}
-            <h1 className="text-3xl md:text-[34px] lg:text-[46px] xl:text-[54px] font-heading font-black tracking-tight leading-[1.08] text-left">
+            <h1 className="text-3xl md:text-[36px] lg:text-[48px] xl:text-[56px] font-heading font-black tracking-tight leading-[1.08] text-left">
               <span className="block text-charcoal-900">Let's Create</span>
               <span className="block text-[#80011F]">Your Custom T-Shirts</span>
               <span className="block text-[#80011F]">Together</span>
             </h1>
 
             {/* Supporting Paragraph */}
-            <p className="text-sm md:text-base lg:text-lg text-charcoal-600 font-normal leading-relaxed max-w-lg text-left">
+            <p className="text-base md:text-lg lg:text-[19px] text-charcoal-600 font-normal leading-relaxed max-w-lg text-left">
               Have a requirement, idea or bulk order? Our team is here to help you with the
               best solutions for your business, organization or event.
             </p>
@@ -132,7 +132,7 @@ export const ContactHero: React.FC = () => {
                   <span className="text-xs md:text-sm lg:text-base font-heading font-medium text-charcoal-900 block leading-tight">
                     Quick Response
                   </span>
-                  <span className="text-[10px] md:text-xs lg:text-[13px] font-heading font-medium text-burgundy-700 block mt-0.5">
+                  <span className="text-[11.5px] md:text-xs lg:text-sm font-heading font-medium text-burgundy-700 block mt-0.5">
                     (Within 24 Hours)
                   </span>
                 </div>
@@ -145,7 +145,7 @@ export const ContactHero: React.FC = () => {
                   <span className="text-xs md:text-sm lg:text-base font-heading font-medium text-charcoal-900 block leading-tight">
                     Expert Guidance
                   </span>
-                  <span className="text-[10px] md:text-xs lg:text-[13px] font-heading font-medium text-burgundy-700 block mt-0.5">
+                  <span className="text-[11.5px] md:text-xs lg:text-sm font-heading font-medium text-burgundy-700 block mt-0.5">
                     For Requirements
                   </span>
                 </div>
@@ -158,7 +158,7 @@ export const ContactHero: React.FC = () => {
                   <span className="text-xs md:text-sm lg:text-base font-heading font-medium text-charcoal-900 block leading-tight">
                     Customized
                   </span>
-                  <span className="text-[10px] md:text-xs lg:text-[13px] font-heading font-medium text-burgundy-700 block mt-0.5">
+                  <span className="text-[11.5px] md:text-xs lg:text-sm font-heading font-medium text-burgundy-700 block mt-0.5">
                     Solutions
                   </span>
                 </div>
@@ -217,12 +217,12 @@ export const ContactHero: React.FC = () => {
             CONTACT US
           </span>
 
-          <h1 className="text-2xl xs:text-[27px] sm:text-3xl font-heading font-bold text-charcoal-900 leading-[1.15] tracking-tight text-center">
+          <h1 className="text-[26px] xs:text-[28px] sm:text-3xl font-heading font-bold text-charcoal-900 leading-[1.15] tracking-tight text-center">
             Let's Create <br />
             <span className="text-burgundy-700">Your Custom T-Shirts Together</span>
           </h1>
 
-          <p className="text-xs xs:text-[13px] sm:text-sm text-charcoal-700 leading-relaxed font-normal max-w-xs mx-auto">
+          <p className="text-[13.5px] xs:text-[14.5px] sm:text-base text-charcoal-700 leading-relaxed font-normal max-w-sm mx-auto">
             Have a requirement, idea or bulk order? Our team is here to help you with the best solutions for your business, organization or event.
           </p>
 
@@ -244,10 +244,10 @@ export const ContactHero: React.FC = () => {
                 <div className="text-burgundy-700 mb-0.5">
                   <Clock className="w-5 h-5 stroke-[1.8]" />
                 </div>
-                <span className="text-[11px] xs:text-xs font-heading font-medium text-charcoal-900 block leading-tight">
+                <span className="text-xs xs:text-[13px] font-heading font-medium text-charcoal-900 block leading-tight">
                   Quick Response
                 </span>
-                <span className="text-[9.5px] xs:text-[10px] font-heading font-medium text-burgundy-700 block mt-0.5">
+                <span className="text-[11px] xs:text-xs font-heading font-medium text-burgundy-700 block mt-0.5">
                   (Within 24 Hours)
                 </span>
               </div>
@@ -256,10 +256,10 @@ export const ContactHero: React.FC = () => {
                 <div className="text-burgundy-700 mb-0.5">
                   <HelpCircle className="w-5 h-5 stroke-[1.8]" />
                 </div>
-                <span className="text-[11px] xs:text-xs font-heading font-medium text-charcoal-900 block leading-tight">
+                <span className="text-xs xs:text-[13px] font-heading font-medium text-charcoal-900 block leading-tight">
                   Expert Guidance
                 </span>
-                <span className="text-[9.5px] xs:text-[10px] font-heading font-medium text-burgundy-700 block mt-0.5">
+                <span className="text-[11px] xs:text-xs font-heading font-medium text-burgundy-700 block mt-0.5">
                   For Requirements
                 </span>
               </div>
@@ -268,10 +268,10 @@ export const ContactHero: React.FC = () => {
                 <div className="text-burgundy-700 mb-0.5">
                   <Sparkles className="w-5 h-5 stroke-[1.8]" />
                 </div>
-                <span className="text-[11px] xs:text-xs font-heading font-medium text-charcoal-900 block leading-tight">
+                <span className="text-xs xs:text-[13px] font-heading font-medium text-charcoal-900 block leading-tight">
                   Customized
                 </span>
-                <span className="text-[9.5px] xs:text-[10px] font-heading font-medium text-burgundy-700 block mt-0.5">
+                <span className="text-[11px] xs:text-xs font-heading font-medium text-burgundy-700 block mt-0.5">
                   Solutions
                 </span>
               </div>

@@ -158,7 +158,7 @@ const TeamMemberCard: React.FC<TeamMemberCardProps> = ({
         <h3
           className={`font-heading font-black tracking-tight leading-tight transition-colors duration-300 ${
             isActive ? 'text-[#80011F]' : 'text-[#211D20]'
-          } ${isMobile ? 'text-xs xs:text-sm' : 'text-sm sm:text-base lg:text-lg'}`}
+          } ${isMobile ? 'text-sm xs:text-base' : 'text-base sm:text-lg lg:text-xl'}`}
         >
           {member.name}
         </h3>
@@ -166,7 +166,7 @@ const TeamMemberCard: React.FC<TeamMemberCardProps> = ({
         {/* Designation in Muted Slate Grey */}
         <p
           className={`text-[#68616A] font-medium leading-snug mt-0.5 line-clamp-2 flex items-start justify-center ${
-            isMobile ? 'text-[10px] xs:text-[11px] min-h-[2rem]' : 'text-xs sm:text-sm min-h-[2.5rem]'
+            isMobile ? 'text-xs xs:text-[13px] min-h-[2rem]' : 'text-xs sm:text-sm min-h-[2.5rem]'
           }`}
         >
           {member.role}
@@ -344,7 +344,7 @@ export const TeamSection: React.FC = () => {
           </div>
 
           {/* Main Title with Burgundy Emphasis on "TeesZone" and Curved Underline */}
-          <h2 className="text-2xl xs:text-3xl sm:text-4xl lg:text-[44px] font-heading font-black text-[#211D20] tracking-tight leading-[1.15]">
+          <h2 className="text-2xl xs:text-3xl sm:text-4xl lg:text-[46px] font-heading font-black text-[#211D20] tracking-tight leading-[1.15]">
             Meet the Team Behind{' '}
             <span className="text-[#80011F] relative inline-block">
               TeesZone
@@ -366,7 +366,7 @@ export const TeamSection: React.FC = () => {
           </h2>
 
           {/* Subtitle */}
-          <p className="mt-2 text-xs sm:text-sm lg:text-base text-[#68616A] max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-2 text-sm sm:text-base lg:text-lg text-[#68616A] max-w-2xl mx-auto leading-relaxed">
             Experts in custom apparel manufacturing, operations, technology and customer service.
           </p>
 

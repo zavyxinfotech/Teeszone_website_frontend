@@ -235,13 +235,13 @@ export const SectorShowcase: React.FC = () => {
               </div>
 
               {/* Main Title: Balanced lines without orphan words */}
-              <h2 className="text-4xl sm:text-5xl md:text-[50px] font-heading font-black tracking-tight leading-[1.12] text-charcoal-900">
+              <h2 className="text-4xl sm:text-5xl md:text-[52px] font-heading font-black tracking-tight leading-[1.12] text-charcoal-900">
                 <span className="block">Every Industry Has a&nbsp;Brand.</span>
                 <span className="text-[#80011F] block">We Help You Wear&nbsp;It.</span>
               </h2>
 
               {/* Subtitle: Increased size without increasing boldness */}
-              <p className="text-sm sm:text-base text-charcoal-600 font-normal mt-2 max-w-2xl leading-relaxed mx-auto">
+              <p className="text-base sm:text-lg text-charcoal-600 font-normal mt-2 max-w-2xl leading-relaxed mx-auto">
                 From professional workplace uniforms to promotional merchandise, academic wear and team sportswear, TeesZone creates customized apparel solutions that reflect your organization&apos;s identity.
               </p>
             </motion.div>
@@ -311,7 +311,7 @@ export const SectorShowcase: React.FC = () => {
                     >
                       {/* Top Bar: Sector Name Centered Above Image in Bigger Size + Top-Right Arrow */}
                       <div className="relative w-full flex items-center justify-center z-10 pt-0.5 px-6">
-                        <span className="text-[13px] sm:text-[14px] lg:text-[14.5px] font-sans font-medium tracking-[0.06em] text-[#82132C] uppercase text-center leading-tight">
+                        <span className="text-[14px] sm:text-[15px] lg:text-[15.5px] font-sans font-medium tracking-[0.06em] text-[#82132C] uppercase text-center leading-tight">
                           {sector.badge}
                         </span>
 
@@ -375,7 +375,7 @@ export const SectorShowcase: React.FC = () => {
               <span className="w-4 sm:w-5 h-[1.5px] bg-[#80011F] rounded-full inline-block" />
             </div>
 
-            <h2 className="text-[26px] xs:text-[28px] sm:text-[34px] font-heading font-black tracking-tight leading-tight text-charcoal-900">
+            <h2 className="text-[28px] xs:text-[30px] sm:text-[36px] font-heading font-black tracking-tight leading-tight text-charcoal-900">
               <span className="block">Every Industry Has a&nbsp;Brand.</span>
               <span className="text-[#80011F] block">We Help You Wear&nbsp;It.</span>
             </h2>
@@ -405,7 +405,7 @@ export const SectorShowcase: React.FC = () => {
                     <h3 className="font-heading font-black text-lg min-[375px]:text-xl sm:text-2xl text-charcoal-900 leading-snug">
                       {activeMobileCard.title}
                     </h3>
-                    <p className="text-xs min-[375px]:text-[13px] sm:text-sm text-charcoal-700 font-medium mt-0.5">
+                    <p className="text-xs xs:text-sm sm:text-base text-charcoal-700 font-medium mt-0.5">
                       {activeMobileCard.subtitle}
                     </p>
                   </Link>

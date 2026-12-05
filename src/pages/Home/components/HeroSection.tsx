@@ -168,7 +168,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote }) => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
               >
-                <h1 className="text-3xl md:text-[34px] lg:text-[42px] xl:text-[50px] font-heading font-bold text-charcoal-900 leading-[1.12] tracking-tight">
+                <h1 className="text-3xl md:text-[36px] lg:text-[45px] xl:text-[52px] font-heading font-bold text-charcoal-900 leading-[1.12] tracking-tight">
                   <span className="block">Custom Corporate Polo</span>
                   <span className="block">
                     T-Shirts &amp; <span className="text-burgundy-700">Uniforms,</span>
@@ -183,7 +183,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote }) => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
               >
-                <p className="text-sm md:text-[15px] lg:text-[17px] xl:text-[18px] text-charcoal-700 leading-relaxed font-normal max-w-xl">
+                <p className="text-base md:text-[16.5px] lg:text-[18.5px] xl:text-[19.5px] text-charcoal-700 leading-relaxed font-normal max-w-xl">
                   TeesZone helps businesses and institutions create branded apparel with fabric options, custom colours, embroidery and printing, and bulk-order support. Share your requirement to receive a quotation tailored to your quantity and specification.
                 </p>
               </motion.div>
@@ -202,7 +202,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote }) => {
                     withArrow
                     onClick={onOpenQuote}
                     to={!onOpenQuote ? '/contact?mode=quote' : undefined}
-                    className="rounded-full shadow-soft hover:shadow-soft-lg text-sm md:text-[14px] lg:text-[15px] py-2.5 md:py-3 px-5 md:px-6 lg:px-7 bg-burgundy-700 hover:bg-burgundy-800 text-white font-medium transition-all whitespace-nowrap inline-flex items-center justify-center border-2 border-transparent"
+                    className="rounded-full shadow-soft hover:shadow-soft-lg text-sm md:text-[14.5px] lg:text-[16px] py-2.5 md:py-3 px-5 md:px-6 lg:px-7 bg-burgundy-700 hover:bg-burgundy-800 text-white font-medium transition-all whitespace-nowrap inline-flex items-center justify-center border-2 border-transparent"
                   >
                     Request a Corporate Uniform Quote
                   </Button>
@@ -214,7 +214,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote }) => {
                     size="md"
                     to="/products"
                     withArrow
-                    className="rounded-full bg-white hover:bg-burgundy-50 border-2 border-burgundy-700 text-burgundy-700 hover:!text-burgundy-900 hover:border-burgundy-800 text-sm md:text-[14px] lg:text-[15px] py-2.5 md:py-3 px-5 md:px-6 lg:px-7 transition-all duration-200 font-semibold shadow-2xs whitespace-nowrap inline-flex items-center justify-center"
+                    className="rounded-full bg-white hover:bg-burgundy-50 border-2 border-burgundy-700 text-burgundy-700 hover:!text-burgundy-900 hover:border-burgundy-800 text-sm md:text-[14.5px] lg:text-[16px] py-2.5 md:py-3 px-5 md:px-6 lg:px-7 transition-all duration-200 font-semibold shadow-2xs whitespace-nowrap inline-flex items-center justify-center"
                   >
                     Explore Products
                   </Button>
@@ -245,10 +245,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote }) => {
                       </div>
                       {/* 2-line title and subtitle */}
                       <div className="text-center leading-tight">
-                        <span className="text-[11px] md:text-xs lg:text-[13px] xl:text-[14px] font-heading font-medium text-charcoal-900 block whitespace-nowrap">
+                        <span className="text-xs md:text-[13px] lg:text-[14.5px] xl:text-[15.5px] font-heading font-medium text-charcoal-900 block whitespace-nowrap">
                           {item.title}
                         </span>
-                        <span className="text-[10px] md:text-[11px] lg:text-[12px] font-heading font-medium text-burgundy-700 block whitespace-nowrap">
+                        <span className="text-[11px] md:text-xs lg:text-[13px] font-heading font-medium text-burgundy-700 block whitespace-nowrap">
                           {item.subtitle}
                         </span>
                       </div>
@@ -308,13 +308,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote }) => {
         <div className="px-3 xs:px-4 pt-1 pb-1 space-y-1.5 xs:space-y-2 bg-transparent text-center">
           <div className="inline-flex items-center justify-center gap-2 mx-auto">
             <span className="w-3.5 h-[1.5px] bg-burgundy-700 rounded-full inline-block" />
-            <span className="text-[10px] xs:text-[11px] sm:text-xs font-heading font-extrabold uppercase tracking-widest text-burgundy-700 block">
+            <span className="text-[11.5px] xs:text-[12.5px] sm:text-sm font-heading font-extrabold uppercase tracking-widest text-burgundy-700 block">
               CORPORATE POLO &amp; UNIFORM SPECIALIST
             </span>
             <span className="w-3.5 h-[1.5px] bg-burgundy-700 rounded-full inline-block" />
           </div>
 
-          <h1 className="text-[20px] xs:text-[23px] sm:text-3xl font-heading font-bold text-charcoal-900 leading-[1.14] tracking-tight">
+          <h1 className="text-[24px] xs:text-[26px] sm:text-3xl font-heading font-bold text-charcoal-900 leading-[1.14] tracking-tight">
             <span className="block">Custom Corporate Polo</span>
             <span className="block">
               T-Shirts &amp; <span className="text-burgundy-700">Uniforms,</span>
@@ -322,7 +322,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote }) => {
             <span className="text-burgundy-700 block">Made for Your Brand.</span>
           </h1>
 
-          <p className="text-[11.5px] xs:text-[12.5px] sm:text-sm text-charcoal-700 leading-snug font-normal max-w-sm mx-auto">
+          <p className="text-[13.5px] xs:text-[14.5px] sm:text-base text-charcoal-700 leading-snug font-normal max-w-md mx-auto">
             TeesZone helps businesses and institutions create branded apparel with fabric options, custom colours, embroidery and printing, and bulk-order support. Share your requirement to receive a quotation tailored to your quantity and specification.
           </p>
 
@@ -334,7 +334,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote }) => {
               withArrow
               onClick={onOpenQuote}
               to={!onOpenQuote ? '/contact?mode=quote' : undefined}
-              className="rounded-full shadow-soft text-[11px] xs:text-xs sm:text-[13px] py-2 px-3 xs:px-3.5 sm:px-4 bg-burgundy-700 hover:bg-burgundy-800 text-white font-medium whitespace-nowrap inline-flex items-center justify-center border-2 border-transparent"
+              className="rounded-full shadow-soft text-[13px] xs:text-[13.5px] sm:text-sm py-2 px-3.5 xs:px-4 sm:px-5 bg-burgundy-700 hover:bg-burgundy-800 text-white font-medium whitespace-nowrap inline-flex items-center justify-center border-2 border-transparent"
             >
               Request a Corporate Uniform Quote
             </Button>
@@ -344,7 +344,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote }) => {
               size="sm"
               to="/products"
               withArrow
-              className="rounded-full bg-white hover:bg-burgundy-50 border-2 border-burgundy-700 text-burgundy-700 hover:!text-burgundy-900 text-[11px] xs:text-xs sm:text-[13px] py-2 px-3 xs:px-3.5 sm:px-4 font-semibold whitespace-nowrap inline-flex items-center justify-center"
+              className="rounded-full bg-white hover:bg-burgundy-50 border-2 border-burgundy-700 text-burgundy-700 hover:!text-burgundy-900 text-[13px] xs:text-[13.5px] sm:text-sm py-2 px-3.5 xs:px-4 sm:px-5 font-semibold whitespace-nowrap inline-flex items-center justify-center"
             >
               Explore Products
             </Button>
@@ -371,7 +371,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote }) => {
                 <img
                   src="/assets/images/hero-models-mobile.webp"
                   alt="TeesZone workforce models with custom branded apparel"
-                  className="w-full h-auto max-h-[175px] xs:max-h-[200px] sm:max-h-[235px] object-contain object-bottom drop-shadow-md"
+                  className="w-full h-auto max-h-[160px] xs:max-h-[185px] sm:max-h-[225px] object-contain object-bottom drop-shadow-md"
                   loading="eager"
                 />
               </picture>
@@ -407,10 +407,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote }) => {
                   />
                 </div>
                 <div className="text-center leading-tight w-full">
-                  <span className="text-[9.5px] xs:text-[10.5px] sm:text-xs font-heading font-medium text-charcoal-900 block truncate">
+                  <span className="text-[11px] xs:text-[11.5px] sm:text-xs font-heading font-medium text-charcoal-900 block truncate">
                     {item.title}
                   </span>
-                  <span className="text-[8.5px] xs:text-[9.5px] sm:text-[11px] font-heading font-medium text-burgundy-700 block truncate">
+                  <span className="text-[10px] xs:text-[11px] sm:text-xs font-heading font-medium text-burgundy-700 block truncate">
                     {item.subtitle}
                   </span>
                 </div>

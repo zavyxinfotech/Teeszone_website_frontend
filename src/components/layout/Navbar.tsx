@@ -51,7 +51,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
                   key={item.path}
                   to={item.path}
                   className={({ isActive }) =>
-                    `px-2.5 md:px-3 lg:px-4 xl:px-5 py-1.5 lg:py-2.5 rounded-full font-heading text-[13.5px] md:text-[14px] lg:text-base xl:text-[17px] font-medium transition-all duration-200 whitespace-nowrap ${
+                    `px-2 md:px-2.5 lg:px-4 xl:px-5 py-1.5 lg:py-2.5 rounded-full font-heading text-[14px] md:text-[14.5px] lg:text-[16.5px] xl:text-[17.5px] font-medium transition-all duration-200 whitespace-nowrap ${
                       isActive
                         ? 'text-burgundy-700 bg-burgundy-50 font-semibold'
                         : 'text-charcoal-800 hover:text-burgundy-700 hover:bg-burgundy-50/50'
@@ -70,7 +70,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
                 size="md"
                 onClick={handleQuoteClick}
                 withArrow
-                className="rounded-full px-4 md:px-5 lg:px-6 py-2 md:py-2.5 lg:py-3 text-[13px] md:text-[13.5px] lg:text-[15px] font-heading font-medium bg-burgundy-700 hover:bg-burgundy-800 text-white shadow-soft hover:shadow-soft-lg transition-all whitespace-nowrap"
+                className="rounded-full px-4 md:px-5 lg:px-6 py-2 md:py-2.5 lg:py-3 text-[13.5px] md:text-[14px] lg:text-[15.5px] font-heading font-medium bg-burgundy-700 hover:bg-burgundy-800 text-white shadow-soft hover:shadow-soft-lg transition-all whitespace-nowrap"
               >
                 Request a Corporate Uniform Quote
               </Button>

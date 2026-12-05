@@ -25,7 +25,7 @@ export const AboutPreview: React.FC = () => {
             </div>
 
             {/* Main Headline: Exactly two balanced lines on desktop, no orphan "Brand." on mobile */}
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[46px] xl:text-[52px] font-heading font-black leading-[1.12] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[48px] xl:text-[54px] font-heading font-black leading-[1.12] tracking-tight">
               <span className="text-charcoal-900 block">Built on Quality.</span>
               <span className="text-burgundy-700 block whitespace-normal sm:whitespace-nowrap">
                 Driven by Your&nbsp;Brand.
@@ -33,7 +33,7 @@ export const AboutPreview: React.FC = () => {
             </h2>
 
             {/* Subtitle Description: Utilizes available horizontal width efficiently without gaps */}
-            <p className="text-sm sm:text-base md:text-[17px] lg:text-lg text-charcoal-600 leading-relaxed max-w-xl lg:max-w-2xl mt-3 sm:mt-4 font-normal mx-auto lg:mx-0">
+            <p className="text-sm sm:text-base md:text-[18px] lg:text-[19px] text-charcoal-600 leading-relaxed max-w-xl lg:max-w-2xl mt-3 sm:mt-4 font-normal mx-auto lg:mx-0">
               TeesZone is a custom apparel manufacturing partner dedicated to helping businesses, institutions and brands bring their identity to life. From personalized T-shirts and corporate uniforms to industry-specific apparel, we combine thoughtful customization, quality-focused production and dependable B2B solutions to meet your requirements.
             </p>
 
@@ -87,10 +87,10 @@ export const AboutPreview: React.FC = () => {
                   <div className="w-7 h-7 xs:w-8 xs:h-8 sm:w-9 sm:h-9 rounded-full bg-burgundy-50 border border-burgundy-100/70 flex items-center justify-center mb-1 text-burgundy-700 mx-auto sm:mx-0">
                     <Layers className="w-3.5 h-3.5 xs:w-4 xs:h-4 sm:w-5 sm:h-5 text-burgundy-700" />
                   </div>
-                  <p className="text-xs xs:text-sm sm:text-base md:text-lg font-heading font-bold text-charcoal-900 leading-tight whitespace-nowrap">
+                  <p className="text-[12.5px] xs:text-[13.5px] sm:text-base md:text-lg font-heading font-bold text-charcoal-900 leading-tight sm:whitespace-nowrap">
                     Custom Apparel
                   </p>
-                  <p className="text-[10px] xs:text-xs sm:text-sm text-burgundy-700 font-medium whitespace-nowrap mt-0.5">
+                  <p className="text-[11px] xs:text-xs sm:text-sm text-burgundy-700 font-medium sm:whitespace-nowrap mt-0.5">
                     Solutions
                   </p>
                 </div>
@@ -103,10 +103,10 @@ export const AboutPreview: React.FC = () => {
                   <div className="w-7 h-7 xs:w-8 xs:h-8 sm:w-9 sm:h-9 rounded-full bg-burgundy-50 border border-burgundy-100/70 flex items-center justify-center mb-1 text-burgundy-700 mx-auto sm:mx-0">
                     <Award className="w-3.5 h-3.5 xs:w-4 xs:h-4 sm:w-5 sm:h-5 text-burgundy-700" />
                   </div>
-                  <p className="text-xs xs:text-sm sm:text-base md:text-lg font-heading font-bold text-charcoal-900 leading-tight whitespace-nowrap">
+                  <p className="text-[12.5px] xs:text-[13.5px] sm:text-base md:text-lg font-heading font-bold text-charcoal-900 leading-tight sm:whitespace-nowrap">
                     End-to-End
                   </p>
-                  <p className="text-[10px] xs:text-xs sm:text-sm text-burgundy-700 font-medium whitespace-nowrap mt-0.5">
+                  <p className="text-[11px] xs:text-xs sm:text-sm text-burgundy-700 font-medium sm:whitespace-nowrap mt-0.5">
                     B2B Support
                   </p>
                 </div>
@@ -119,10 +119,10 @@ export const AboutPreview: React.FC = () => {
                   <div className="w-7 h-7 xs:w-8 xs:h-8 sm:w-9 sm:h-9 rounded-full bg-burgundy-50 border border-burgundy-100/70 flex items-center justify-center mb-1 text-burgundy-700 mx-auto sm:mx-0">
                     <Truck className="w-3.5 h-3.5 xs:w-4 xs:h-4 sm:w-5 sm:h-5 text-burgundy-700" />
                   </div>
-                  <p className="text-xs xs:text-sm sm:text-base md:text-lg font-heading font-bold text-charcoal-900 leading-tight whitespace-nowrap">
+                  <p className="text-[12.5px] xs:text-[13.5px] sm:text-base md:text-lg font-heading font-bold text-charcoal-900 leading-tight sm:whitespace-nowrap">
                     Reliable Bulk
                   </p>
-                  <p className="text-[10px] xs:text-xs sm:text-sm text-burgundy-700 font-medium whitespace-nowrap mt-0.5">
+                  <p className="text-[11px] xs:text-xs sm:text-sm text-burgundy-700 font-medium sm:whitespace-nowrap mt-0.5">
                     Manufacturing
                   </p>
                 </div>

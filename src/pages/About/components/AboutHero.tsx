@@ -241,7 +241,7 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                       initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                      className="text-4xl sm:text-5xl lg:text-[40px] xl:text-[46px] font-heading font-bold text-charcoal-900 leading-[1.1] tracking-tight"
+                      className="text-4xl sm:text-5xl lg:text-[44px] xl:text-[50px] font-heading font-bold text-charcoal-900 leading-[1.1] tracking-tight"
                     >
                       <span className="block text-charcoal-900">
                         Your Trusted Partner in
@@ -255,7 +255,7 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                       initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.75, delay: 0.25, ease: 'easeOut' }}
-                      className="text-sm sm:text-base xl:text-[17px] text-charcoal-700 leading-relaxed font-normal max-w-xl"
+                      className="text-base sm:text-lg xl:text-[18.5px] text-charcoal-700 leading-relaxed font-normal max-w-xl"
                     >
                       TeesZone Clothing Private Limited is an apparel manufacturing and supply business focused on customised corporate polo T-shirts, uniforms and branded apparel. We work with businesses and institutions to develop apparel that reflects their identity, from fabric and colour selection to branding and bulk-order coordination. Our corporate office is located at Texvalley, Erode, Tamil Nadu.
                     </motion.p>
@@ -274,7 +274,7 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                             <div className="w-9 h-9 sm:w-10 sm:h-10 text-burgundy-700 flex items-center justify-center transition-transform hover:scale-110 duration-200">
                               <IconComp className="w-7 h-7 sm:w-8 sm:h-8 stroke-[1.8]" />
                             </div>
-                            <span className="text-xs sm:text-[13px] lg:text-[14px] font-heading font-medium text-charcoal-900 leading-snug mt-1.5 whitespace-pre-line text-center">
+                            <span className="text-xs sm:text-sm lg:text-[15px] font-heading font-medium text-charcoal-900 leading-snug mt-1.5 whitespace-pre-line text-center">
                               {feat.title}
                             </span>
                           </div>
@@ -320,7 +320,7 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                       initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.7, delay: 0.15 }}
-                      className="text-[22px] min-[375px]:text-[25px] sm:text-3xl font-heading font-bold text-charcoal-900 leading-[1.12] tracking-tight text-center max-w-[340px] sm:max-w-md mx-auto"
+                      className="text-[24px] min-[375px]:text-[26px] sm:text-3xl font-heading font-bold text-charcoal-900 leading-[1.12] tracking-tight text-center max-w-[340px] sm:max-w-md mx-auto"
                     >
                       <span className="block text-charcoal-900">
                         Your Trusted Partner in
@@ -334,7 +334,7 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                       initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.65, delay: 0.22 }}
-                      className="text-[11.5px] min-[375px]:text-xs sm:text-sm text-charcoal-700 font-normal leading-relaxed max-w-sm text-center mx-auto"
+                      className="text-[13.5px] min-[375px]:text-[14.5px] sm:text-base text-charcoal-700 font-normal leading-relaxed max-w-sm text-center mx-auto"
                     >
                       TeesZone Clothing Private Limited is an apparel manufacturing and supply business focused on customised corporate polo T-shirts, uniforms and branded apparel. We work with businesses and institutions to develop apparel that reflects their identity, from fabric and colour selection to branding and bulk-order coordination. Our corporate office is located at Texvalley, Erode, Tamil Nadu.
                     </motion.p>
@@ -365,7 +365,7 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                     <a
                       href="#our-story"
                       onClick={handleScrollToStory}
-                      className="inline-flex items-center gap-2 px-5 py-2 min-[375px]:px-6 min-[375px]:py-2.5 rounded-full bg-burgundy-700 hover:bg-burgundy-800 text-white font-heading font-medium text-xs min-[375px]:text-sm shadow-soft transition-all active:scale-95 cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-2 min-[375px]:px-6 min-[375px]:py-2.5 rounded-full bg-burgundy-700 hover:bg-burgundy-800 text-white font-heading font-medium text-[13px] min-[375px]:text-sm shadow-soft transition-all active:scale-95 cursor-pointer"
                     >
                       <span>Know More About Us</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -389,7 +389,7 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                           <div className="text-burgundy-700">
                             <IconComponent className="w-5 h-5 min-[375px]:w-[22px] min-[375px]:h-[22px] stroke-[1.8]" />
                           </div>
-                          <span className="text-[10px] min-[375px]:text-[11px] font-heading font-medium text-charcoal-900 leading-tight mt-1 whitespace-pre-line text-center">
+                          <span className="text-[11px] min-[375px]:text-xs font-heading font-medium text-charcoal-900 leading-tight mt-1 whitespace-pre-line text-center">
                             {item.title}
                           </span>
                         </div>

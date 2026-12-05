@@ -265,8 +265,8 @@ const MilestoneCard3D: React.FC<MilestoneCard3DProps> = ({
               <h3
                 className={`font-roboto font-medium text-[#80011F] leading-[1.2] tracking-normal ${
                   isMobile
-                    ? 'text-[10px] min-[375px]:text-[10.5px] sm:text-xs'
-                    : 'text-[14px] xl:text-[15px] 2xl:text-[16.5px]'
+                    ? 'text-[11px] min-[375px]:text-xs sm:text-sm'
+                    : 'text-[15px] xl:text-[16px] 2xl:text-[17.5px]'
                 }`}
               >
                 {milestone.title}
@@ -390,7 +390,7 @@ export const OurStory: React.FC = () => {
                 </span>
               </div>
 
-              <h2 className="text-[32px] xl:text-[42px] 2xl:text-[46px] font-heading font-bold text-[#1A1D20] leading-[1.14] tracking-tight">
+              <h2 className="text-[34px] xl:text-[44px] 2xl:text-[48px] font-heading font-bold text-[#1A1D20] leading-[1.14] tracking-tight">
                 <span className="block whitespace-nowrap">
                   From a Small Beginning to a
                 </span>
@@ -399,7 +399,7 @@ export const OurStory: React.FC = () => {
                 </span>
               </h2>
 
-              <p className="text-[15px] xl:text-[17px] 2xl:text-lg text-charcoal-700 font-normal leading-snug">
+              <p className="text-base xl:text-[18px] 2xl:text-lg text-charcoal-700 font-normal leading-snug">
                 A journey of growth, expansion and trusted apparel solutions.
               </p>
             </motion.div>
@@ -507,7 +507,7 @@ export const OurStory: React.FC = () => {
 
                     {/* Description Aligned Below the Arrow Line & Every Year Round Frame */}
                     <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[156px] xl:w-[174px] 2xl:w-[192px] text-center pointer-events-none">
-                      <p className="text-[13px] xl:text-[14.5px] 2xl:text-[15.5px] text-[#3A3D42] font-normal leading-snug">
+                      <p className="text-[14px] xl:text-[15.5px] 2xl:text-[16.5px] text-[#3A3D42] font-normal leading-snug">
                         {m.description}
                       </p>
                     </div>
@@ -526,11 +526,11 @@ export const OurStory: React.FC = () => {
                 <div className="flex items-start gap-2.5 xl:gap-3">
                   <JourneyContinuesMotif className="w-9 h-9 xl:w-11 xl:h-11 2xl:w-12 2xl:h-12 shrink-0 mt-0.5 drop-shadow-[0_4px_10px_rgba(128,1,31,0.18)]" />
                   <div>
-                    <p className="text-[18px] xl:text-[21px] 2xl:text-[23px] font-serif italic font-semibold text-[#80011F] leading-[1.15] tracking-tight">
+                    <p className="text-[19px] xl:text-[22px] 2xl:text-[24px] font-serif italic font-semibold text-[#80011F] leading-[1.15] tracking-tight">
                       The Journey
                       <span className="block">Continues...</span>
                     </p>
-                    <p className="text-[11.5px] xl:text-[13px] 2xl:text-[13.5px] text-charcoal-700 font-serif italic mt-1.5 leading-snug">
+                    <p className="text-xs xl:text-[14px] 2xl:text-[14.5px] text-charcoal-700 font-serif italic mt-1.5 leading-snug">
                       More milestones ahead in the coming years.
                     </p>
                   </div>
@@ -592,18 +592,18 @@ export const OurStory: React.FC = () => {
           <div className="relative z-20 text-center space-y-0.5 shrink-0">
             <div className="flex items-center justify-center gap-2">
               <span className="w-5 h-[1.5px] bg-[#80011F] rounded-full inline-block" />
-              <span className="text-[9.5px] min-[375px]:text-[10px] uppercase font-heading font-bold tracking-[0.2em] text-[#80011F]">
+              <span className="text-[11px] min-[375px]:text-xs uppercase font-heading font-bold tracking-[0.2em] text-[#80011F]">
                 OUR STORY
               </span>
               <span className="w-5 h-[1.5px] bg-[#80011F] rounded-full inline-block" />
             </div>
 
-            <h2 className="text-[18px] min-[375px]:text-[20px] sm:text-2xl font-heading font-bold text-[#1A1D20] leading-[1.14] tracking-tight">
+            <h2 className="text-[20px] min-[375px]:text-[22px] sm:text-2xl font-heading font-bold text-[#1A1D20] leading-[1.14] tracking-tight">
               From a Small Beginning to a{' '}
               <span className="text-[#80011F]">Growing Apparel Brand</span>
             </h2>
 
-            <p className="text-[10.5px] min-[375px]:text-[11.5px] sm:text-xs text-charcoal-700 font-normal leading-snug">
+            <p className="text-xs min-[375px]:text-[13px] sm:text-sm text-charcoal-700 font-normal leading-snug">
               A journey of growth, expansion and trusted apparel solutions.
             </p>
           </div>
@@ -738,7 +738,7 @@ export const OurStory: React.FC = () => {
                           </motion.div>
 
                           {/* Milestone Heading Aligned Outside Directly Below Image (Larger Size, Unbolded Roboto 500) */}
-                          <h3 className="mt-1 w-[124px] min-[375px]:w-[138px] sm:w-[164px] text-center font-roboto font-medium text-[#80011F] text-[11px] min-[375px]:text-[12px] sm:text-[13.5px] leading-[1.15]">
+                          <h3 className="mt-1 w-[124px] min-[375px]:w-[138px] sm:w-[164px] text-center font-roboto font-medium text-[#80011F] text-xs min-[375px]:text-[13px] sm:text-sm leading-[1.15]">
                             {m.title}
                           </h3>
                         </div>
@@ -780,7 +780,7 @@ export const OurStory: React.FC = () => {
                                     : 'left-full rounded-r-full rounded-tl-sm'
                                 }`}
                               >
-                                <span className="font-heading font-bold uppercase text-[10px] min-[375px]:text-[11px] sm:text-xs tracking-wider leading-none block">
+                                <span className="font-heading font-bold uppercase text-[11px] min-[375px]:text-xs sm:text-sm tracking-wider leading-none block">
                                   {m.yearOrDate}
                                 </span>
                               </motion.div>
@@ -806,11 +806,11 @@ export const OurStory: React.FC = () => {
                     <div className="flex items-start gap-1.5">
                       <JourneyContinuesMotif className="w-6 h-6 min-[375px]:w-7 min-[375px]:h-7 sm:w-8 sm:h-8 shrink-0 mt-0.5 drop-shadow-[0_3px_8px_rgba(128,1,31,0.18)]" />
                       <div>
-                        <p className="text-[12.5px] min-[375px]:text-[13.5px] sm:text-base font-serif italic font-semibold text-[#80011F] leading-[1.12]">
+                        <p className="text-xs min-[375px]:text-sm sm:text-base font-serif italic font-semibold text-[#80011F] leading-[1.12]">
                           The Journey
                           <span className="block">Continues...</span>
                         </p>
-                        <p className="text-[8.5px] min-[375px]:text-[9px] sm:text-[11px] text-charcoal-700 font-serif italic mt-0.5 leading-snug">
+                        <p className="text-[10px] min-[375px]:text-[11px] sm:text-xs text-charcoal-700 font-serif italic mt-0.5 leading-snug">
                           More milestones ahead in the coming years.
                         </p>
                       </div>

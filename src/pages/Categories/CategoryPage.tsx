@@ -226,12 +226,12 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
               </div>
 
               {/* H1 Headline with Two-Tone Burgundy Accent */}
-              <h1 className="text-3xl sm:text-4xl lg:text-[46px] xl:text-[52px] font-heading font-extrabold text-charcoal-900 leading-[1.12] tracking-tight">
+              <h1 className="text-3xl sm:text-4xl lg:text-[48px] xl:text-[54px] font-heading font-extrabold text-charcoal-900 leading-[1.12] tracking-tight">
                 {renderH1(category.h1)}
               </h1>
 
               {/* Subtitle / Overview */}
-              <p className="text-sm sm:text-base lg:text-[17px] text-charcoal-700 leading-relaxed max-w-2xl font-normal">
+              <p className="text-base sm:text-lg lg:text-[19px] text-charcoal-700 leading-relaxed max-w-2xl font-normal">
                 {category.overview}
               </p>
 
@@ -253,7 +253,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
                   return (
                     <div key={idx} className="space-y-1">
                       <IconComp className="w-6 h-6 text-burgundy-700 stroke-[1.8] mb-1.5" />
-                      <span className="text-[11px] lg:text-xs text-charcoal-500 font-medium block">
+                      <span className="text-xs lg:text-sm text-charcoal-500 font-medium block">
                         {metric.label}
                       </span>
                       <span className="text-sm lg:text-base font-heading font-bold text-charcoal-900 block leading-snug">

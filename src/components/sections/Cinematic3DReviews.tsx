@@ -253,17 +253,17 @@ export const Cinematic3DReviews: React.FC = () => {
                             />
                           ) : (
                             <div
-                              className={`w-9 h-9 rounded-full ${review.avatarBg} text-white font-heading font-black text-[13px] flex items-center justify-center shadow-xs shrink-0`}
+                              className={`w-9 h-9 rounded-full ${review.avatarBg} text-white font-heading font-black text-sm flex items-center justify-center shadow-xs shrink-0`}
                             >
                               {review.initial}
                             </div>
                           )}
 
                           <div className="min-w-0">
-                            <h3 className="text-[13px] font-heading font-bold text-gray-900 leading-tight truncate">
+                            <h3 className="text-sm font-heading font-bold text-gray-900 leading-tight truncate">
                               {review.name}
                             </h3>
-                            <p className="text-[10.5px] text-gray-500 font-medium leading-tight mt-0.5 truncate">
+                            <p className="text-xs text-gray-500 font-medium leading-tight mt-0.5 truncate">
                               {review.role}
                             </p>
                           </div>
@@ -286,13 +286,13 @@ export const Cinematic3DReviews: React.FC = () => {
                       </div>
 
                       {/* Testimonial Quote */}
-                      <blockquote className="text-[12px] min-[375px]:text-[12.5px] text-gray-700 font-normal leading-relaxed m-0 p-0">
+                      <blockquote className="text-xs min-[375px]:text-sm text-gray-700 font-normal leading-relaxed m-0 p-0">
                         <p className="line-clamp-4">&ldquo;{review.text}&rdquo;</p>
                       </blockquote>
                     </div>
 
                     {/* Clean Footer with Google Link Only (No Loader/Dots) */}
-                    <div className="flex items-center justify-end mt-3 pt-2.5 border-t border-gray-100 text-[11px]">
+                    <div className="flex items-center justify-end mt-3 pt-2.5 border-t border-gray-100 text-xs">
                       <span className="inline-flex items-center gap-1 font-semibold text-[#1a73e8]">
                         <span>Read on Google</span>
                         <ExternalLink className="w-2.5 h-2.5" aria-hidden="true" />
@@ -464,17 +464,17 @@ export const Cinematic3DReviews: React.FC = () => {
                         />
                       ) : (
                         <div
-                          className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full ${review.avatarBg} text-white font-heading font-black text-xs sm:text-[13px] flex items-center justify-center shadow-xs shrink-0`}
+                          className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full ${review.avatarBg} text-white font-heading font-black text-xs sm:text-sm flex items-center justify-center shadow-xs shrink-0`}
                         >
                           {review.initial}
                         </div>
                       )}
 
                       <div>
-                        <h3 className="text-xs sm:text-[13.5px] md:text-sm font-heading font-bold text-gray-900 leading-tight">
+                        <h3 className="text-xs sm:text-sm md:text-[15px] font-heading font-bold text-gray-900 leading-tight">
                           {review.name}
                         </h3>
-                        <p className="text-[10px] sm:text-[11px] md:text-xs text-gray-500 font-medium leading-tight mt-0.5">
+                        <p className="text-[11px] sm:text-xs text-gray-500 font-medium leading-tight mt-0.5">
                           {review.role}
                         </p>
                       </div>
@@ -498,7 +498,7 @@ export const Cinematic3DReviews: React.FC = () => {
                     </div>
 
                     {review.badge && (isActive || isNearTop || isNearBottom) && (
-                      <span className="inline-flex items-center gap-1 text-[8.5px] sm:text-[9.5px] uppercase font-bold tracking-wider text-[#137333] bg-[#E6F4EA] border border-[#CEEAD6] px-2 py-0.5 rounded-full">
+                      <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] uppercase font-bold tracking-wider text-[#137333] bg-[#E6F4EA] border border-[#CEEAD6] px-2 py-0.5 rounded-full">
                         <CheckCircle2 className="w-2.5 h-2.5 text-[#137333] shrink-0" />
                         {review.badge}
                       </span>
@@ -506,7 +506,7 @@ export const Cinematic3DReviews: React.FC = () => {
                   </div>
 
                   {/* Testimonial Quote */}
-                  <blockquote className="text-[11.5px] sm:text-[12.5px] md:text-[13px] text-gray-700 font-normal leading-relaxed m-0 p-0">
+                  <blockquote className="text-xs sm:text-[13.5px] md:text-sm text-gray-700 font-normal leading-relaxed m-0 p-0">
                     <p className={isActive ? 'line-clamp-4' : 'line-clamp-2'}>
                       "{review.text}"
                     </p>
@@ -514,7 +514,7 @@ export const Cinematic3DReviews: React.FC = () => {
 
                   {/* Active Card Footer: Integrated Slider Controls & Google Link */}
                   {isActive && (
-                    <div className="flex items-center justify-between mt-3 pt-2.5 border-t border-gray-100 text-[11px]">
+                    <div className="flex items-center justify-between mt-3 pt-2.5 border-t border-gray-100 text-xs">
                       {/* Integrated Minimalist Slider Navigation ( < > ) */}
                       <div className="flex items-center gap-1">
                         <button
@@ -568,7 +568,7 @@ export const Cinematic3DReviews: React.FC = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-semibold text-[#1a73e8] hover:text-[#174ea6] hover:underline transition-colors shrink-0"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#1a73e8] hover:text-[#174ea6] hover:underline transition-colors shrink-0"
                         aria-label={`Read ${review.name}'s verified review on Google`}
                       >
                         <span>Read on Google</span>

@@ -125,12 +125,12 @@ export const Footer: React.FC = () => {
                 className="h-14 sm:h-15 md:h-16 w-auto object-contain mx-auto md:mx-0"
               />
             </Link>
-            <p className="text-[13.5px] md:text-[14px] lg:text-[15px] text-charcoal-600 font-normal leading-relaxed max-w-sm mx-auto md:mx-0">
+            <p className="text-sm md:text-[15px] lg:text-base text-charcoal-600 font-normal leading-relaxed max-w-sm mx-auto md:mx-0">
               TeesZone is a custom apparel manufacturer in Tiruppur, specializing in customized T-shirts, corporate uniforms and bulk apparel solutions for businesses, institutions, events and brands across India.
             </p>
 
             {/* GSTIN Number */}
-            <p className="text-xs md:text-[13px] font-mono font-semibold text-charcoal-700">
+            <p className="text-xs md:text-sm font-mono font-semibold text-charcoal-700">
               GSTIN: 33AAMCT4535C1ZI
             </p>
 
@@ -182,7 +182,7 @@ export const Footer: React.FC = () => {
               type="button"
               onClick={() => setOpenQuickLinks((prev) => !prev)}
               aria-expanded={openQuickLinks}
-              className="md:hidden w-full py-2.5 px-1 flex items-center justify-between border-b border-burgundy-100/70 font-heading font-semibold text-charcoal-900 text-[13px] tracking-wide uppercase cursor-pointer"
+              className="md:hidden w-full py-2.5 px-1 flex items-center justify-between border-b border-burgundy-100/70 font-heading font-semibold text-charcoal-900 text-sm tracking-wide uppercase cursor-pointer"
             >
               <span>QUICK LINKS</span>
               <ChevronDown
@@ -192,14 +192,14 @@ export const Footer: React.FC = () => {
               />
             </button>
 
-            {/* Mobile Collapsible Content */}
+            {/* Mobile Collapsible Content (Quick Links) */}
             <div
               className={`md:hidden grid transition-all duration-300 ease-in-out ${
                 openQuickLinks ? 'grid-rows-[1fr] opacity-100 pt-2' : 'grid-rows-[0fr] opacity-0'
               }`}
             >
               <div className="overflow-hidden">
-                <ul className="space-y-1.5 text-[14px] font-normal px-1 pb-2">
+                <ul className="space-y-1.5 text-sm font-normal px-1 pb-2">
                   {footerQuickLinks.map((link) => (
                     <li key={link.path}>
                       <Link
@@ -215,10 +215,10 @@ export const Footer: React.FC = () => {
             </div>
 
             {/* Desktop / Tablet Heading & Links */}
-            <h3 className="hidden md:block font-heading font-semibold text-charcoal-900 text-[13px] lg:text-[14px] tracking-wide uppercase">
+            <h3 className="hidden md:block font-heading font-semibold text-charcoal-900 text-sm lg:text-[15px] tracking-wide uppercase">
               QUICK LINKS
             </h3>
-            <ul className="hidden md:flex flex-col items-start space-y-1.5 text-[14px] lg:text-[15px] font-normal">
+            <ul className="hidden md:flex flex-col items-start space-y-1.5 text-sm lg:text-[15.5px] font-normal">
               {footerQuickLinks.map((link) => (
                 <li key={link.path}>
                   <Link
@@ -239,7 +239,7 @@ export const Footer: React.FC = () => {
               type="button"
               onClick={() => setOpenCategories((prev) => !prev)}
               aria-expanded={openCategories}
-              className="md:hidden w-full py-2.5 px-1 flex items-center justify-between border-b border-burgundy-100/70 font-heading font-semibold text-charcoal-900 text-[13px] tracking-wide uppercase cursor-pointer"
+              className="md:hidden w-full py-2.5 px-1 flex items-center justify-between border-b border-burgundy-100/70 font-heading font-semibold text-charcoal-900 text-sm tracking-wide uppercase cursor-pointer"
             >
               <span>APPAREL CATEGORIES</span>
               <ChevronDown
@@ -249,14 +249,14 @@ export const Footer: React.FC = () => {
               />
             </button>
 
-            {/* Mobile Collapsible Content */}
+            {/* Mobile Collapsible Content (Categories) */}
             <div
               className={`md:hidden grid transition-all duration-300 ease-in-out ${
                 openCategories ? 'grid-rows-[1fr] opacity-100 pt-2' : 'grid-rows-[0fr] opacity-0'
               }`}
             >
               <div className="overflow-hidden">
-                <ul className="space-y-1.5 text-[14px] font-normal px-1 pb-2">
+                <ul className="space-y-1.5 text-sm font-normal px-1 pb-2">
                   {footerCategories.map((cat) => (
                     <li key={cat.id}>
                       <Link
@@ -272,10 +272,10 @@ export const Footer: React.FC = () => {
             </div>
 
             {/* Desktop / Tablet Heading & Links */}
-            <h3 className="hidden md:block font-heading font-semibold text-charcoal-900 text-[13px] lg:text-[14px] tracking-wide uppercase">
+            <h3 className="hidden md:block font-heading font-semibold text-charcoal-900 text-sm lg:text-[15px] tracking-wide uppercase">
               APPAREL CATEGORIES
             </h3>
-            <ul className="hidden md:flex flex-col items-start space-y-1.5 text-[14px] lg:text-[15px] font-normal">
+            <ul className="hidden md:flex flex-col items-start space-y-1.5 text-sm lg:text-[15.5px] font-normal">
               {footerCategories.map((cat) => (
                 <li key={cat.id}>
                   <Link
@@ -291,12 +291,12 @@ export const Footer: React.FC = () => {
 
           {/* Contact Details with Corporate Office (Order 2 on Mobile above dropdowns, Order 4 on Tablet/Desktop) */}
           <div className="order-2 md:order-4 lg:col-span-3 space-y-2.5 text-center md:text-left flex flex-col items-center md:items-start">
-            <h3 className="font-heading font-semibold text-charcoal-900 text-[13px] lg:text-[14px] tracking-wide uppercase">
+            <h3 className="font-heading font-semibold text-charcoal-900 text-sm lg:text-[15px] tracking-wide uppercase">
               CONTACT US
             </h3>
-            <div className="space-y-2 text-[13px] lg:text-[14px] text-charcoal-600 font-normal flex flex-col items-center md:items-start">
+            <div className="space-y-2 text-sm lg:text-[15px] text-charcoal-600 font-normal flex flex-col items-center md:items-start">
               <div className="flex flex-col items-center md:items-start text-center md:text-left">
-                <span className="text-[#80011F] font-medium text-[13px] lg:text-[14px] mb-1">
+                <span className="text-[#80011F] font-medium text-sm lg:text-[15px] mb-1">
                   Corporate Office
                 </span>
                 <div className="flex items-start justify-center md:justify-start gap-2 max-w-xs md:max-w-none">
@@ -328,11 +328,11 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-4 md:pt-5 flex flex-col lg:flex-row items-center justify-between text-[9.5px] xs:text-[10.5px] sm:text-[11px] md:text-[13px] lg:text-[14px] text-charcoal-500 font-normal gap-2.5 md:gap-4 text-center lg:text-left max-w-full overflow-hidden">
+        <div className="pt-4 md:pt-5 flex flex-col lg:flex-row items-center justify-between text-xs sm:text-[13px] md:text-[14px] lg:text-[15px] text-charcoal-500 font-normal gap-2.5 md:gap-4 text-center lg:text-left max-w-full overflow-hidden">
           <div className="flex flex-col sm:flex-row items-center gap-1 sm:gap-2 max-w-full">
             <p className="text-center sm:text-left whitespace-normal sm:whitespace-nowrap">{companyContact.copyright}</p>
             <span className="hidden sm:inline text-charcoal-300">|</span>
-            <p className="flex items-center justify-center gap-1 text-charcoal-500 whitespace-nowrap">
+            <p className="flex flex-wrap items-center justify-center gap-1 text-charcoal-500 sm:whitespace-nowrap">
               <span>Developed with</span>
               <Heart className="w-3 h-3 md:w-3.5 md:h-3.5 text-red-500 fill-red-500 inline" aria-label="love" />
               <span>By</span>

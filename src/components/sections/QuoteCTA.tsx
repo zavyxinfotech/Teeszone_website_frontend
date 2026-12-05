@@ -136,14 +136,14 @@ export const QuoteCTA: React.FC<QuoteCTAProps> = ({ variant, onOpenQuote }) => {
 
             {/* Action Buttons: Compact Single Horizontal Row on Mobile, Preserved Desktop */}
             <RevealAnimation direction="up" delay={0.15}>
-              <div className="flex flex-row flex-nowrap items-center justify-center lg:justify-start gap-2 sm:gap-3.5 pt-1 sm:pt-2 w-full max-w-full sm:max-w-none mx-auto lg:mx-0">
+              <div className="flex flex-wrap sm:flex-nowrap items-center justify-center lg:justify-start gap-2 sm:gap-3.5 pt-1 sm:pt-2 w-full max-w-full sm:max-w-none mx-auto lg:mx-0">
                 <Button
                   variant="white"
                   size="md"
                   withArrow
                   onClick={onOpenQuote}
                   to={!onOpenQuote ? '/contact?mode=quote' : undefined}
-                  className="border border-white sm:border-2 text-[10px] min-[360px]:text-[11px] min-[400px]:text-xs sm:text-lg py-1.5 sm:py-3 px-2.5 min-[360px]:px-3 sm:px-8 gap-1 sm:gap-2 [&>svg]:w-3 [&>svg]:h-3 [&>svg]:shrink-0 sm:[&>svg]:w-4 sm:[&>svg]:h-4 whitespace-nowrap flex-initial leading-tight"
+                  className="border border-white sm:border-2 text-xs xs:text-[13px] sm:text-lg py-1.5 sm:py-3 px-3 xs:px-3.5 sm:px-8 gap-1 sm:gap-2 [&>svg]:w-3 [&>svg]:h-3 [&>svg]:shrink-0 sm:[&>svg]:w-4 sm:[&>svg]:h-4 whitespace-nowrap flex-initial leading-tight"
                 >
                   {isHome ? 'Get a Custom Quote' : 'Get a Quote'}
                 </Button>
@@ -152,7 +152,7 @@ export const QuoteCTA: React.FC<QuoteCTAProps> = ({ variant, onOpenQuote }) => {
                   size="md"
                   to={isHome ? undefined : '/contact'}
                   href={isHome ? GOOGLE_REVIEWS_URL : undefined}
-                  className="border border-white/80 sm:border-2 text-white hover:bg-white hover:text-burgundy-700 text-[10px] min-[360px]:text-[11px] min-[400px]:text-xs sm:text-lg py-1.5 sm:py-3 px-2.5 min-[360px]:px-3 sm:px-8 gap-1 sm:gap-2 [&>svg]:w-3 [&>svg]:h-3 [&>svg]:shrink-0 sm:[&>svg]:w-4 sm:[&>svg]:h-4 whitespace-nowrap flex-initial leading-tight"
+                  className="border border-white/80 sm:border-2 text-white hover:bg-white hover:text-burgundy-700 text-xs xs:text-[13px] sm:text-lg py-1.5 sm:py-3 px-3 xs:px-3.5 sm:px-8 gap-1 sm:gap-2 [&>svg]:w-3 [&>svg]:h-3 [&>svg]:shrink-0 sm:[&>svg]:w-4 sm:[&>svg]:h-4 whitespace-nowrap flex-initial leading-tight"
                   withArrow
                 >
                   {isHome ? 'Read All Google Reviews' : 'Contact Us'}
@@ -178,7 +178,7 @@ export const QuoteCTA: React.FC<QuoteCTAProps> = ({ variant, onOpenQuote }) => {
                       alt="Prabhu"
                       className="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover border-2 border-[#73011c] shadow-sm"
                     />
-                    <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#4285F4] border-2 border-[#73011c] flex items-center justify-center text-[10px] sm:text-[11px] font-heading font-black text-white shadow-sm">
+                    <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#4285F4] border-2 border-[#73011c] flex items-center justify-center text-xs font-heading font-black text-white shadow-sm">
                       500+
                     </div>
                   </div>

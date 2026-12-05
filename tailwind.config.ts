@@ -6,6 +6,29 @@ export default {
     './src/**/*.{js,ts,jsx,tsx}',
   ],
   theme: {
+    screens: {
+      xs: '375px',
+      sm: '640px',
+      md: '768px',
+      lg: '1024px',
+      xl: '1280px',
+      '2xl': '1536px',
+    },
+    fontSize: {
+      xs: ['0.875rem', { lineHeight: '1.45' }],
+      sm: ['0.96875rem', { lineHeight: '1.55' }],
+      base: ['1.09375rem', { lineHeight: '1.6' }],
+      lg: ['1.21875rem', { lineHeight: '1.6' }],
+      xl: ['1.375rem', { lineHeight: '1.45' }],
+      '2xl': ['1.625rem', { lineHeight: '1.32' }],
+      '3xl': ['2rem', { lineHeight: '1.22' }],
+      '4xl': ['2.4375rem', { lineHeight: '1.15' }],
+      '5xl': ['3.125rem', { lineHeight: '1.1' }],
+      '6xl': ['3.75rem', { lineHeight: '1.08' }],
+      '7xl': ['4.5rem', { lineHeight: '1.05' }],
+      '8xl': ['6rem', { lineHeight: '1' }],
+      '9xl': ['8rem', { lineHeight: '1' }],
+    },
     extend: {
       colors: {
         burgundy: {

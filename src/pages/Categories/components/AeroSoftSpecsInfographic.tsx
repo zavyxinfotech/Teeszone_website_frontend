@@ -291,10 +291,10 @@ export const AeroSoftSpecsInfographic: React.FC<AeroSoftSpecsInfographicProps> =
                 >
                   <SpecMedallion icon={node.icon} />
                   <div className="min-w-0">
-                    <span className="text-[11px] font-heading font-extrabold uppercase tracking-wider text-[#80011F] block">
+                    <span className="text-xs font-heading font-extrabold uppercase tracking-wider text-[#80011F] block">
                       {node.label}
                     </span>
-                    <span className="text-sm xl:text-[15px] font-heading font-semibold text-charcoal-900 block leading-snug">
+                    <span className="text-sm xl:text-base font-heading font-semibold text-charcoal-900 block leading-snug">
                       {node.value}
                     </span>
                   </div>
@@ -374,10 +374,10 @@ export const AeroSoftSpecsInfographic: React.FC<AeroSoftSpecsInfographicProps> =
                       <IconComp className="w-5 h-5" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="font-heading font-bold text-base text-[#80011F]">
+                      <h3 className="font-heading font-bold text-base lg:text-lg text-[#80011F]">
                         {cap.title}
                       </h3>
-                      <p className="text-xs xl:text-[13px] text-charcoal-600 mt-1 leading-relaxed">
+                      <p className="text-xs xl:text-sm text-charcoal-600 mt-1 leading-relaxed">
                         {cap.description}
                       </p>
                     </div>
@@ -406,7 +406,7 @@ export const AeroSoftSpecsInfographic: React.FC<AeroSoftSpecsInfographicProps> =
               >
                 <SpecMedallion icon={node.icon} size="sm" />
                 <div className="min-w-0">
-                  <span className="text-[10px] font-heading font-extrabold uppercase tracking-wider text-[#80011F] block leading-tight">
+                  <span className="text-xs font-heading font-extrabold uppercase tracking-wider text-[#80011F] block leading-tight">
                     {node.label}
                   </span>
                   <span className="text-xs sm:text-sm font-heading font-semibold text-charcoal-900 block leading-snug">
@@ -523,10 +523,10 @@ export const AeroSoftSpecsInfographic: React.FC<AeroSoftSpecsInfographicProps> =
                     <IconComp className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="font-heading font-bold text-sm text-[#80011F]">
+                    <h3 className="font-heading font-bold text-sm sm:text-base text-[#80011F]">
                       {cap.title}
                     </h3>
-                    <p className="text-[11px] sm:text-xs text-charcoal-600 mt-0.5 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-charcoal-600 mt-0.5 leading-relaxed">
                       {cap.description}
                     </p>
                   </div>
@@ -573,7 +573,7 @@ export const AeroSoftSpecsInfographic: React.FC<AeroSoftSpecsInfographicProps> =
           {/* Hairline Preserved Order & Production Parameters Strip */}
           <dl className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-4 py-4 border-y border-burgundy-100/80 text-center sm:text-left">
             <div>
-              <dt className="text-[10px] font-heading font-bold uppercase tracking-wider text-charcoal-500">
+              <dt className="text-xs font-heading font-bold uppercase tracking-wider text-charcoal-500">
                 Available Colours
               </dt>
               <dd className="text-xs sm:text-sm font-semibold text-charcoal-900 mt-0.5">
@@ -581,7 +581,7 @@ export const AeroSoftSpecsInfographic: React.FC<AeroSoftSpecsInfographicProps> =
               </dd>
             </div>
             <div>
-              <dt className="text-[10px] font-heading font-bold uppercase tracking-wider text-charcoal-500">
+              <dt className="text-xs font-heading font-bold uppercase tracking-wider text-charcoal-500">
                 Size Range
               </dt>
               <dd className="text-xs sm:text-sm font-semibold text-charcoal-900 mt-0.5">
@@ -589,7 +589,7 @@ export const AeroSoftSpecsInfographic: React.FC<AeroSoftSpecsInfographicProps> =
               </dd>
             </div>
             <div>
-              <dt className="text-[10px] font-heading font-bold uppercase tracking-wider text-charcoal-500">
+              <dt className="text-xs font-heading font-bold uppercase tracking-wider text-charcoal-500">
                 Minimum Order Quantity
               </dt>
               <dd className="text-xs sm:text-sm font-semibold text-charcoal-900 mt-0.5">
@@ -597,7 +597,7 @@ export const AeroSoftSpecsInfographic: React.FC<AeroSoftSpecsInfographicProps> =
               </dd>
             </div>
             <div>
-              <dt className="text-[10px] font-heading font-bold uppercase tracking-wider text-charcoal-500">
+              <dt className="text-xs font-heading font-bold uppercase tracking-wider text-charcoal-500">
                 Sampling
               </dt>
               <dd className="text-xs sm:text-sm font-semibold text-charcoal-900 mt-0.5">
@@ -605,10 +605,10 @@ export const AeroSoftSpecsInfographic: React.FC<AeroSoftSpecsInfographicProps> =
               </dd>
             </div>
             <div className="col-span-2 sm:col-span-4 lg:col-span-1">
-              <dt className="text-[10px] font-heading font-bold uppercase tracking-wider text-charcoal-500">
+              <dt className="text-xs font-heading font-bold uppercase tracking-wider text-charcoal-500">
                 Bulk Production Timeline
               </dt>
-              <dd className="text-[11px] sm:text-xs font-medium text-charcoal-700 mt-0.5 leading-snug">
+              <dd className="text-xs sm:text-sm font-medium text-charcoal-700 mt-0.5 leading-snug">
                 Depends on the customer&apos;s confirmed order quantity and production requirements.
                 Final delivery timeline will be provided during quotation.
               </dd>

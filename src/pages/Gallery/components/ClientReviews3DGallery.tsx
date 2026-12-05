@@ -103,13 +103,13 @@ export const ClientReviews3DGallery: React.FC<ClientReviews3DGalleryProps> = () 
         <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-4 lg:gap-5 auto-rows-[175px] sm:auto-rows-[220px] md:auto-rows-[230px] lg:auto-rows-[250px]">
           {/* Cell 1: Text Card 1 (Top Left) */}
           <div className="flex flex-col justify-center p-3 sm:p-6 lg:p-7 bg-white/80 backdrop-blur-xs border border-[#80011F]/15 shadow-2xs text-left overflow-hidden">
-            <span className="text-[9px] sm:text-xs font-heading font-extrabold uppercase tracking-widest text-burgundy-700 mb-1 sm:mb-2 block">
+            <span className="text-[10.5px] sm:text-xs font-heading font-extrabold uppercase tracking-widest text-burgundy-700 mb-1 sm:mb-2 block">
               OUR CLIENT STORIES
             </span>
-            <h3 className="text-xs sm:text-lg lg:text-xl font-heading font-black text-charcoal-900 leading-snug mb-1 sm:mb-2">
+            <h3 className="text-sm sm:text-lg lg:text-xl font-heading font-black text-charcoal-900 leading-snug mb-1 sm:mb-2">
               Apparel Crafted for Real Businesses
             </h3>
-            <p className="text-[10.5px] sm:text-sm text-charcoal-600 leading-snug sm:leading-relaxed font-normal line-clamp-4 sm:line-clamp-none">
+            <p className="text-xs sm:text-sm text-charcoal-600 leading-snug sm:leading-relaxed font-normal line-clamp-4 sm:line-clamp-none">
               From corporate executives to collegiate sports champions, every garment undergoes rigorous colorfastness, GSM density verification, and custom branding in Tiruppur.
             </p>
           </div>
@@ -251,13 +251,13 @@ export const ClientReviews3DGallery: React.FC<ClientReviews3DGalleryProps> = () 
 
           {/* Cell 7: Text Card 2 (Row 3 Right) */}
           <div className="flex flex-col justify-center p-3 sm:p-6 lg:p-7 bg-white/80 backdrop-blur-xs border border-[#80011F]/15 shadow-2xs text-left overflow-hidden">
-            <span className="text-[9px] sm:text-xs font-heading font-extrabold uppercase tracking-widest text-burgundy-700 mb-1 sm:mb-2 block">
+            <span className="text-[10.5px] sm:text-xs font-heading font-extrabold uppercase tracking-widest text-burgundy-700 mb-1 sm:mb-2 block">
               PAN-INDIA TRUST
             </span>
-            <h3 className="text-xs sm:text-lg lg:text-xl font-heading font-black text-charcoal-900 leading-snug mb-1 sm:mb-2">
+            <h3 className="text-sm sm:text-lg lg:text-xl font-heading font-black text-charcoal-900 leading-snug mb-1 sm:mb-2">
               500+ Organizations Nationwide
             </h3>
-            <p className="text-[10.5px] sm:text-sm text-charcoal-600 leading-snug sm:leading-relaxed font-normal line-clamp-4 sm:line-clamp-none">
+            <p className="text-xs sm:text-sm text-charcoal-600 leading-snug sm:leading-relaxed font-normal line-clamp-4 sm:line-clamp-none">
               Reliable delivery schedules, zero MOQ compromises for custom batches, and direct factory pricing trusted across India.
             </p>
           </div>
@@ -318,13 +318,13 @@ export const ClientReviews3DGallery: React.FC<ClientReviews3DGalleryProps> = () 
 
           {/* Cell 10: Text Card 3 (Row 5 Left) */}
           <div className="flex flex-col justify-center p-3 sm:p-6 lg:p-7 bg-white/80 backdrop-blur-xs border border-[#80011F]/15 shadow-2xs text-left overflow-hidden">
-            <span className="text-[9px] sm:text-xs font-heading font-extrabold uppercase tracking-widest text-burgundy-700 mb-1 sm:mb-2 block">
+            <span className="text-[10.5px] sm:text-xs font-heading font-extrabold uppercase tracking-widest text-burgundy-700 mb-1 sm:mb-2 block">
               TIRUPPUR DIRECT
             </span>
-            <h3 className="text-xs sm:text-lg lg:text-xl font-heading font-black text-charcoal-900 leading-snug mb-1 sm:mb-2">
+            <h3 className="text-sm sm:text-lg lg:text-xl font-heading font-black text-charcoal-900 leading-snug mb-1 sm:mb-2">
               Factory Direct Quality
             </h3>
-            <p className="text-[10.5px] sm:text-sm text-charcoal-600 leading-snug sm:leading-relaxed font-normal line-clamp-4 sm:line-clamp-none">
+            <p className="text-xs sm:text-sm text-charcoal-600 leading-snug sm:leading-relaxed font-normal line-clamp-4 sm:line-clamp-none">
               State-of-the-art Japanese embroidery, automated screen printing, and certified reactive dyeing from our own production hubs.
             </p>
           </div>

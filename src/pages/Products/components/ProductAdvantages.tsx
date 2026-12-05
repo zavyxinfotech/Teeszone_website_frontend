@@ -50,7 +50,7 @@ export const ProductAdvantages: React.FC = () => {
                     <h2 className="text-sm sm:text-base font-heading font-bold text-charcoal-900 group-hover:text-burgundy-700 transition-colors leading-tight">
                       {item.title}
                     </h2>
-                    <p className="text-xs sm:text-[13px] text-charcoal-600 font-normal leading-relaxed pt-0.5">
+                    <p className="text-xs sm:text-sm text-charcoal-600 font-normal leading-relaxed pt-0.5">
                       {item.description}
                     </p>
                   </div>

@@ -195,7 +195,7 @@ export const App: React.FC = () => {
               ) : (
                 <div>
                   <div className="mb-5">
-                    <span className="text-[11px] font-heading font-bold uppercase tracking-wider text-burgundy-700 bg-burgundy-50 px-2.5 py-0.5 rounded-full">
+                    <span className="text-xs font-heading font-bold uppercase tracking-wider text-burgundy-700 bg-burgundy-50 px-2.5 py-0.5 rounded-full">
                       Instant Factory Quote
                     </span>
                     <h3
