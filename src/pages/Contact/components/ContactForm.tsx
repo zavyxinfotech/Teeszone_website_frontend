@@ -122,7 +122,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       });
     } catch {
       setSubmitError(
-        'We could not open WhatsApp right now. Please retry or message us directly at +91 77500 67704.'
+        'We could not open WhatsApp right now. Please retry or message us directly at +91 75500 67704.'
       );
     } finally {
       setIsSubmitting(false);
@@ -156,7 +156,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
         </p>
         <div className="p-4 rounded-2xl bg-warm-50 border border-burgundy-100 text-xs text-charcoal-700 max-w-md mx-auto mb-6 text-left space-y-1">
           <p>
-            <strong>Next Steps:</strong> Your enquiry has been opened in WhatsApp (+91 77500 67704). Our apparel team will review your quantity, fabric and branding specification and respond shortly.
+            <strong>Next Steps:</strong> Your enquiry has been opened in WhatsApp (+91 75500 67704). Our apparel team will review your quantity, fabric and branding specification and respond shortly.
           </p>
           <p>
             <strong>Reference Email:</strong> {formData.email}

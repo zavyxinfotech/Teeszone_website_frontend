@@ -1,4 +1,4 @@
-export const QUOTE_WHATSAPP_NUMBER = '917750067704';
+export const QUOTE_WHATSAPP_NUMBER = '917550067704';
 
 export interface QuoteWhatsappPayload {
   sourceLabel: string;
@@ -14,7 +14,7 @@ export interface QuoteWhatsappPayload {
 }
 
 /**
- * Builds a structured WhatsApp prefill URL targeting +91 77500 67704.
+ * Builds a structured WhatsApp prefill URL targeting +91 75500 67704.
  */
 export function buildQuoteWhatsappUrl(payload: QuoteWhatsappPayload): string {
   const lines = [

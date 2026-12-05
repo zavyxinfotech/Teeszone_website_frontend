@@ -63,8 +63,8 @@ export const ProductCategories: React.FC = () => {
   }, []);
 
   return (
-    <section className="pt-6 sm:pt-10 lg:pt-16 pb-4 sm:pb-6 lg:pb-10 bg-[#FAF6F4] overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4 sm:mb-6 text-center sm:text-left">
+    <section className="pt-4 sm:pt-8 lg:pt-14 pb-3 sm:pb-6 lg:pb-10 bg-[#FAF6F4] overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-3 sm:mb-6 text-center sm:text-left">
         <div className="max-w-3xl lg:max-w-4xl xl:max-w-5xl">
           {/* Standardized Eyebrow: — EXPLORE OUR APPAREL COLLECTIONS — */}
           <div className="inline-flex items-center justify-center sm:justify-start gap-2 sm:gap-2.5 mb-2.5 sm:mb-3 mx-auto sm:mx-0">
@@ -98,7 +98,7 @@ export const ProductCategories: React.FC = () => {
           {marqueeItems.map((item, idx) => (
             <div
               key={`${item.id}-${idx}`}
-              className="w-[210px] sm:w-[230px] md:w-[250px] lg:w-[265px] shrink-0"
+              className="w-[235px] sm:w-[250px] md:w-[270px] lg:w-[290px] shrink-0"
               onMouseEnter={() => {
                 isHoveredRef.current = true;
               }}
@@ -108,14 +108,15 @@ export const ProductCategories: React.FC = () => {
             >
               <Link
                 to={`/category/${item.category}`}
-                className="group block p-2 sm:p-2.5 hover:-translate-y-1.5 transition-all duration-300"
+                className="group block p-1.5 sm:p-2.5 hover:-translate-y-1.5 transition-all duration-300"
               >
-                <div className="relative h-[200px] sm:h-[220px] md:h-[245px] lg:h-[265px] w-full flex items-center justify-center mb-3 overflow-hidden bg-transparent">
+                <div className="relative h-[235px] sm:h-[250px] md:h-[275px] lg:h-[295px] w-full flex items-center justify-center mb-2 sm:mb-3 overflow-hidden bg-transparent">
                   <img
                     src={HOMEPAGE_CARD_IMAGES[item.category] ?? item.image}
                     alt={HOMEPAGE_CARD_TITLES[item.category] ?? item.name}
-                    className="w-full h-full object-contain group-hover:scale-106 transition-transform duration-500 pointer-events-none"
-                    loading="lazy"
+                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 pointer-events-none"
+                    loading="eager"
+                    decoding="async"
                   />
                   {/* Arrow on image top corner without background color and border, visible only on hover */}
                   <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 text-burgundy-700 opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:translate-x-0.5 pointer-events-none">
@@ -123,7 +124,7 @@ export const ProductCategories: React.FC = () => {
                   </div>
                 </div>
                 <div className="space-y-1 text-center">
-                  <div className="min-h-[2.5rem] sm:min-h-[2.75rem] flex items-center justify-center">
+                  <div className="min-h-[2.25rem] sm:min-h-[2.75rem] flex items-center justify-center">
                     <h3 className="font-heading font-bold text-base sm:text-lg text-charcoal-900 group-hover:text-burgundy-700 transition-colors leading-snug">
                       {HOMEPAGE_CARD_TITLES[item.category] ?? item.name}
                     </h3>

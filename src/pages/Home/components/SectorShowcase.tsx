@@ -438,7 +438,7 @@ export const SectorShowcase: React.FC = () => {
                   >
                     <Link
                       to={`/category/${activeMobileCard.categorySlug}`}
-                      className="w-full h-full max-h-[260px] min-[375px]:max-h-[295px] sm:max-h-[340px] flex items-end justify-center overflow-hidden bg-transparent border-none shadow-none px-1"
+                      className="w-full h-full max-h-[300px] min-[375px]:max-h-[340px] sm:max-h-[390px] flex items-end justify-center overflow-hidden bg-transparent border-none shadow-none px-1"
                     >
                       <img
                         src={activeMobileCard.image}

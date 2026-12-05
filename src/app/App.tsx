@@ -80,7 +80,7 @@ export const App: React.FC = () => {
         closeQuote();
       }, 3000);
     } catch {
-      setModalError('Unable to open WhatsApp right now. Please message us directly on +91 77500 67704.');
+      setModalError('Unable to open WhatsApp right now. Please message us directly on +91 75500 67704.');
     } finally {
       setModalSubmitting(false);
     }
@@ -116,7 +116,7 @@ export const App: React.FC = () => {
           onClick={() => trackEvent('whatsapp_click', { cta_location: 'floating_whatsapp' })}
           className="group relative flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 bg-[#25D366] hover:bg-[#20ba5a] text-white rounded-full shadow-[0_8px_24px_rgba(37,211,102,0.45)] hover:shadow-[0_12px_28px_rgba(37,211,102,0.6)] transition-all duration-300 hover:scale-110 active:scale-95 animate-bounce [animation-duration:2.6s]"
           aria-label="Chat with Our Apparel Team on WhatsApp"
-          title="Chat with Our Apparel Team (+91 77500 67704)"
+          title="Chat with Our Apparel Team (+91 75500 67704)"
         >
           {/* Alert Ping Ring */}
           <span
@@ -179,7 +179,7 @@ export const App: React.FC = () => {
                     Redirecting to WhatsApp!
                   </h3>
                   <p className="text-xs text-charcoal-600 mb-4">
-                    Your requirement is ready to send to our team at +91 77500 67704.
+                    Your requirement is ready to send to our team at +91 75500 67704.
                   </p>
                   {modalWhatsappUrl && (
                     <a
