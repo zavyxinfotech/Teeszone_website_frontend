@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
@@ -7,12 +7,15 @@ import { useQuoteModal } from './providers';
 import { companyContact } from '@/data/navigation';
 import { trackEvent } from '@/utils/analytics';
 import { openQuoteWhatsapp } from '@/utils/whatsapp';
+import { scheduleIdleMediaPrefetch } from '@/utils/mediaPreload';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { X, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/common/Button';
 
 export const App: React.FC = () => {
   const { isOpen, productPrefill, openQuote, closeQuote } = useQuoteModal();
+
+  useEffect(() => scheduleIdleMediaPrefetch(), []);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 120,

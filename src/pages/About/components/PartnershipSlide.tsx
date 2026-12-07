@@ -150,6 +150,8 @@ export const PartnershipSlide: React.FC<PartnershipSlideProps> = ({
                 alt="TeesZone - Custom Apparel Manufacturing with Trust, Quality & Partnerships at 50 Years of Ilaiyaraaja Celebration"
                 className="w-full h-full object-cover object-center filter saturate-[1.04] contrast-[1.03]"
                 loading="eager"
+                decoding="async"
+                fetchPriority="high"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-[#FAF6F4]/30 via-transparent to-[#FAF6F4]/25 pointer-events-none" />
             </motion.div>
@@ -204,6 +206,8 @@ export const PartnershipSlide: React.FC<PartnershipSlideProps> = ({
               alt="TeesZone Custom Apparel Manufacturing with Trust, Quality & Partnerships"
               className="w-full h-full object-cover object-center filter saturate-[1.04] contrast-[1.03]"
               loading="eager"
+              decoding="async"
+              fetchPriority="high"
             />
           </motion.div>
 

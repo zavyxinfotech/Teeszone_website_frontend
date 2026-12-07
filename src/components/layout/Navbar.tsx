@@ -6,6 +6,7 @@ import { MobileMenu } from './MobileMenu';
 import { Menu } from 'lucide-react';
 import { useScrollProgress } from '@/hooks/useScrollProgress';
 import { trackEvent } from '@/utils/analytics';
+import { prefetchRouteResources } from '@/utils/mediaPreload';
 
 interface NavbarProps {
   onOpenQuote?: () => void;
@@ -50,6 +51,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
                 <NavLink
                   key={item.path}
                   to={item.path}
+                  onMouseEnter={() => prefetchRouteResources(item.path)}
+                  onFocus={() => prefetchRouteResources(item.path)}
                   className={({ isActive }) =>
                     `px-2 md:px-2.5 lg:px-4 xl:px-5 py-1.5 lg:py-2.5 rounded-full font-heading text-[14px] md:text-[14.5px] lg:text-[16.5px] xl:text-[17.5px] font-medium transition-all duration-200 whitespace-nowrap ${
                       isActive

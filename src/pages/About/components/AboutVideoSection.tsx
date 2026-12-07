@@ -31,6 +31,7 @@ export const AboutVideoSection: React.FC = () => {
           loop
           muted
           playsInline
+          preload="metadata"
           className="w-full h-[calc(100%+90px)] -mt-12 md:-mt-16 lg:-mt-20 object-cover block"
           src="/assets/videos/teeszone-text-animation-desktop.mp4"
         />
@@ -80,6 +81,7 @@ export const AboutVideoSection: React.FC = () => {
           loop
           muted
           playsInline
+          preload="metadata"
           className="w-full h-auto -mt-4 sm:-mt-5 block bg-[#6B0018]"
           src="/assets/videos/teeszone-text-animation-mobile.mp4"
         />

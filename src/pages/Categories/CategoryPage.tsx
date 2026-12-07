@@ -27,6 +27,15 @@ interface CategoryPageProps {
 }
 
 const renderH1 = (text: string) => {
+  if (text.startsWith('AeroSoft Polo T-Shirts ')) {
+    const rest = text.slice('AeroSoft Polo T-Shirts '.length);
+    return (
+      <>
+        AeroSoft Polo T-Shirts <br className="hidden sm:inline" />
+        <span className="text-burgundy-700">{rest}</span>
+      </>
+    );
+  }
   if (text.startsWith('Premium AeroSoft Polo T-Shirts ')) {
     const rest = text.slice('Premium AeroSoft Polo T-Shirts '.length);
     return (
@@ -206,7 +215,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
       <section className="relative w-full pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24 overflow-hidden bg-[#FAF6F4] select-none">
         {/* Full-width Category Hero Background */}
         <div className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden">
-          <img loading="lazy" decoding="async" src={category.heroBg}
+          <img loading="eager" decoding="async" fetchPriority="high" src={category.heroBg}
             alt={`${category.title} Hero Background`}
             className="w-full h-full object-cover object-[72%_center] lg:object-center pointer-events-none select-none"
           />
@@ -226,12 +235,24 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
               </div>
 
               {/* H1 Headline with Two-Tone Burgundy Accent */}
-              <h1 className="text-3xl sm:text-4xl lg:text-[48px] xl:text-[54px] font-heading font-extrabold text-charcoal-900 leading-[1.12] tracking-tight">
+              <h1
+                className={
+                  slug === 'corporate'
+                    ? 'text-2xl sm:text-3xl lg:text-[40px] xl:text-[44px] font-heading font-extrabold text-charcoal-900 leading-[1.14] tracking-tight'
+                    : 'text-3xl sm:text-4xl lg:text-[48px] xl:text-[54px] font-heading font-extrabold text-charcoal-900 leading-[1.12] tracking-tight'
+                }
+              >
                 {renderH1(category.h1)}
               </h1>
 
               {/* Subtitle / Overview */}
-              <p className="text-base sm:text-lg lg:text-[19px] text-charcoal-700 leading-relaxed max-w-2xl font-normal">
+              <p
+                className={
+                  slug === 'corporate'
+                    ? 'text-sm sm:text-base lg:text-[17px] text-charcoal-700 leading-relaxed max-w-xl font-normal'
+                    : 'text-base sm:text-lg lg:text-[19px] text-charcoal-700 leading-relaxed max-w-2xl font-normal'
+                }
+              >
                 {category.overview}
               </p>
 

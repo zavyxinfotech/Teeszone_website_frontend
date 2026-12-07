@@ -160,7 +160,7 @@ export const AeroSoftSpecsInfographic: React.FC<AeroSoftSpecsInfographicProps> =
         className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8"
       >
         {/* Restrained Section Header Preserving Hierarchy */}
-        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 lg:mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-6 lg:mb-12">
           <span className="text-[11px] sm:text-xs font-heading font-bold uppercase tracking-[0.2em] text-[#80011F] inline-flex items-center gap-2.5">
             <span className="w-6 h-[1.5px] bg-[#80011F]/40 rounded-full" />
             <span>CUSTOM LOGO &amp; SPECIFICATIONS</span>
@@ -173,7 +173,7 @@ export const AeroSoftSpecsInfographic: React.FC<AeroSoftSpecsInfographicProps> =
             Personalize Your Polo T-Shirts with{' '}
             <span className="text-[#80011F]">Your Brand Identity</span>
           </h2>
-          <p className="text-xs sm:text-sm lg:text-base text-charcoal-600 mt-2 leading-relaxed">
+          <p className="hidden lg:block text-xs sm:text-sm lg:text-base text-charcoal-600 mt-2 leading-relaxed">
             Create professional corporate apparel with custom logo placement and branding options
             tailored to your organization&apos;s identity.
           </p>
@@ -499,50 +499,15 @@ export const AeroSoftSpecsInfographic: React.FC<AeroSoftSpecsInfographicProps> =
               />
             </motion.div>
           </div>
-
-          {/* Bottom 2-Column Customization Capabilities Below Fabric Wave */}
-          <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-x-3 sm:gap-x-4 gap-y-4">
-            {AEROSOFT_BRANDING_CAPABILITIES.map((cap, idx) => {
-              const IconComp = CUSTOMIZATION_ICONS[idx % CUSTOMIZATION_ICONS.length];
-              return (
-                <motion.div
-                  key={cap.id}
-                  initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-                  animate={isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-                  transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: 0.2 + idx * 0.06 }}
-                  className={`flex items-start gap-2.5 sm:gap-3 pb-3 border-b border-burgundy-100/80 ${
-                    idx % 2 === 0
-                      ? 'min-[380px]:pr-2 min-[380px]:border-r min-[380px]:border-burgundy-100/60'
-                      : 'min-[380px]:pl-1'
-                  }`}
-                >
-                  <div
-                    className="w-10 h-10 rounded-full shrink-0 flex items-center justify-center bg-gradient-to-br from-[#FFF9FA] via-[#FCECEF] to-[#F6DAE1] border-2 border-white shadow-[0_6px_14px_rgba(128,1,31,0.14)] text-[#80011F] mt-0.5"
-                    aria-hidden="true"
-                  >
-                    <IconComp className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="font-heading font-bold text-sm sm:text-base text-[#80011F]">
-                      {cap.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-charcoal-600 mt-0.5 leading-relaxed">
-                      {cap.description}
-                    </p>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
         </div>
 
         {/* ========================================================================
             BOTTOM INLINE SUMMARY PILLS + PRESERVED ORDERING SPECS & CTAS
             (Preserves all 13 Specs, Suitability Note & Functional Buttons Without Boxy Grids)
             ======================================================================== */}
-        <div className="max-w-[1160px] mx-auto mt-8 sm:mt-10 space-y-5">
-          {/* Dual Signature Infographic Strip Matching Bottom of Image 3 & Image 5 */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-5">
+        <div className="max-w-[1160px] mx-auto mt-4 lg:mt-10 space-y-5">
+          {/* Dual Signature Infographic Strip Matching Bottom of Image 3 & Image 5 (Desktop only) */}
+          <div className="hidden lg:flex lg:flex-row items-center justify-center gap-5">
             <div className="inline-flex flex-wrap sm:flex-nowrap items-center justify-center sm:justify-start gap-2 sm:gap-3 px-4 py-2.5 sm:px-5 rounded-2xl sm:rounded-full bg-white/90 border border-burgundy-100 shadow-2xs text-center sm:text-left">
               <InfinityIcon className="w-4 h-4 text-[#80011F] shrink-0" />
               <span className="text-[11px] font-heading font-extrabold uppercase tracking-wider text-[#80011F] shrink-0">

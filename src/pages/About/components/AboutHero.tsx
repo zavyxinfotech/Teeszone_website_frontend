@@ -4,6 +4,7 @@ import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { FabricWave3D } from './FabricWave3D';
 import { BNIMemberSlide } from './BNIMemberSlide';
 import { PartnershipSlide, featureHighlights } from './PartnershipSlide';
+import { preloadImage } from '@/utils/mediaPreload';
 
 interface AboutHeroProps {
   onOpenQuote?: () => void;
@@ -47,6 +48,14 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
     setDirection(idx > currentSlide ? 1 : -1);
     setCurrentSlide(idx);
   };
+
+  // Preload all carousel slide images on mount to prevent slide-switch flickering
+  useEffect(() => {
+    preloadImage('/assets/images/about/event-partnership-stage.webp');
+    preloadImage('/assets/images/about/bni-team-award.webp');
+    preloadImage('/assets/images/about/about-hero-team-quartet.webp');
+    preloadImage('/assets/images/about/bni-proud-member-logo.webp');
+  }, []);
 
   // Autoplay timer (7s cycle, pauses on user hover)
   useEffect(() => {
@@ -307,6 +316,7 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                       alt="TeesZone Branded Apparel Collection - Polo, Hoodie, Sports Jersey and Blank Tee"
                       className="w-full max-w-[600px] xl:max-w-[680px] h-auto max-h-[72svh] xl:max-h-[78svh] object-contain object-center rounded-3xl drop-shadow-[0_10px_18px_rgba(70,0,20,0.12)]"
                       loading="eager"
+                      decoding="async"
                     />
                   </div>
                 </div>
@@ -352,6 +362,7 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenQuote }) => {
                       alt="TeesZone Branded Apparel Collection - Polo, Hoodie, Sports Jersey and Blank Tee"
                       className="w-full h-full object-contain object-center rounded-2xl drop-shadow-[0_8px_16px_rgba(70,0,20,0.12)]"
                       loading="eager"
+                      decoding="async"
                     />
                   </motion.div>
 

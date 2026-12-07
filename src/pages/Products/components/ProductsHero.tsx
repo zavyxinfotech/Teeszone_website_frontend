@@ -11,6 +11,15 @@ export const ProductsHero: React.FC<ProductsHeroProps> = ({ onExploreClick }) =>
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
+  const [isVideoReady, setIsVideoReady] = useState<boolean>(false);
+
+  // Mark ready immediately if browser already cached video metadata/frames
+  useEffect(() => {
+    const video = videoRef.current;
+    if (video && video.readyState >= 2) {
+      setIsVideoReady(true);
+    }
+  }, []);
 
   // Play once on scroll into hero section; pause when scrolling away
   useEffect(() => {
@@ -24,8 +33,9 @@ export const ProductsHero: React.FC<ProductsHeroProps> = ({ onExploreClick }) =>
           if (!video) return;
 
           if (entry.isIntersecting) {
-            // Replay from beginning once when scrolled into view
-            video.currentTime = 0;
+            if (video.ended) {
+              video.currentTime = 0;
+            }
             const playPromise = video.play();
             if (playPromise !== undefined) {
               playPromise
@@ -135,8 +145,12 @@ export const ProductsHero: React.FC<ProductsHeroProps> = ({ onExploreClick }) =>
           muted
           playsInline
           preload="auto"
+          onLoadedData={() => setIsVideoReady(true)}
+          onCanPlay={() => setIsVideoReady(true)}
           onEnded={handleVideoEnded}
-          className="absolute inset-0 w-full h-full object-cover object-[78%_center] lg:object-right pointer-events-none z-[1] [mask-image:linear-gradient(to_bottom,transparent_0%,transparent_32%,black_58%,black_100%)] lg:[mask-image:linear-gradient(to_right,transparent_0%,transparent_32%,black_58%,black_100%)]"
+          className={`absolute inset-0 w-full h-full object-cover object-[78%_center] lg:object-right pointer-events-none z-[1] transition-opacity duration-500 [mask-image:linear-gradient(to_bottom,transparent_0%,transparent_32%,black_58%,black_100%)] lg:[mask-image:linear-gradient(to_right,transparent_0%,transparent_32%,black_58%,black_100%)] ${
+            isVideoReady ? 'opacity-100' : 'opacity-0'
+          }`}
         />
 
         {/* Decorative Royal Burgundy Satin Fabric Wave at Top Right Corner (Desktop ONLY - Hidden on Mobile) */}

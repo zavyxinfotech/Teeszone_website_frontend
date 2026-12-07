@@ -61,7 +61,11 @@ const FeaturePoint: React.FC<FeatureBlockProps> = ({
         <span className="block font-heading font-extrabold text-xs sm:text-[13px] lg:text-sm uppercase tracking-wider text-[#80011F] leading-snug">
           {feature.subtitle}
         </span>
-        <p className="text-xs min-[380px]:text-[13px] sm:text-sm lg:text-base text-charcoal-600 leading-[1.35] sm:leading-relaxed font-normal break-words">
+        <p
+          className={`${
+            compactMobile ? 'hidden sm:block ' : ''
+          }text-xs min-[380px]:text-[13px] sm:text-sm lg:text-base text-charcoal-600 leading-[1.35] sm:leading-relaxed font-normal break-words`}
+        >
           {feature.description}
         </p>
       </div>
@@ -134,14 +138,6 @@ export const AeroSoftFabricShowcase: React.FC = () => {
       >
         {/* Header Matching Home Section Typography & Reference Composition */}
         <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-7 lg:mb-6">
-          <div className="inline-flex items-center justify-center gap-2 sm:gap-3 mb-2">
-            <span className="w-6 sm:w-10 h-[1.5px] bg-[#80011F]/45 rounded-full" />
-            <span className="text-xs sm:text-sm font-heading font-extrabold uppercase tracking-[0.2em] text-[#80011F]">
-              AEROSOFT FABRIC PERFORMANCE
-            </span>
-            <span className="w-6 sm:w-10 h-[1.5px] bg-[#80011F]/45 rounded-full" />
-          </div>
-
           <h2
             id="aerosoft-features-heading"
             className="text-2xl sm:text-4xl lg:text-[44px] font-heading font-black tracking-tight text-charcoal-900 leading-[1.12]"
@@ -149,7 +145,7 @@ export const AeroSoftFabricShowcase: React.FC = () => {
             <span className="italic text-[#80011F]">AeroSoft</span> Micro Polyester Features
           </h2>
 
-          <p className="text-xs sm:text-sm lg:text-base text-charcoal-600 mt-2 max-w-2xl mx-auto leading-relaxed">
+          <p className="hidden sm:block text-xs sm:text-sm lg:text-base text-charcoal-600 mt-2 max-w-2xl mx-auto leading-relaxed">
             Brochure-specified fabric properties engineered for corporate office staff, hospitality
             crews, retail teams, and everyday branded uniform wear.
           </p>

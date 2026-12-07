@@ -38,7 +38,7 @@ export const categoryDetails: Record<ProductCategory, CategoryDetail> = {
     slug: 'corporate',
     title: 'AeroSoft Polo T-Shirts',
     badge: 'CORPORATE & WORKPLACE APPAREL',
-    h1: 'Premium AeroSoft Polo T-Shirts for Corporate Uniforms & Branding',
+    h1: 'AeroSoft Polo T-Shirts for Custom Corporate Uniforms',
     tagline: '100% micro polyester 200 GSM corporate polo uniforms in 20 brochure colours',
     metaDescription:
       'Explore custom AeroSoft Polo T-Shirts from TeesZone. Choose 100% micro polyester corporate polo uniforms with embroidery, printing, multiple colours, fit options and bulk manufacturing.',
@@ -53,7 +53,7 @@ export const categoryDetails: Record<ProductCategory, CategoryDetail> = {
     primaryCtaText: 'Get a Bulk Price Quote',
     secondaryCtaText: 'Request a Paid Sample',
     overview:
-      'Upgrade your corporate identity with TeesZone AeroSoft Polo T-Shirts, crafted from 100% micro polyester for professional comfort and everyday performance. Designed for corporate uniforms, hospitality teams, office staff, retail employees, and branded apparel requirements, our custom polo T-shirts offer versatile colour choices, fit options, and logo customization for bulk orders.',
+      'Trusted corporate uniform manufacturers crafting custom corporate polo T-shirts in 100% micro polyester. Ideal for bulk corporate apparel, office teams, and hospitality wear with custom logo branding.',
     detailsBadge: 'POLO CUSTOMIZATION & DETAILS',
     detailsHeading: 'Fabric, Fit & Branding Details',
     detailsSubtitle:

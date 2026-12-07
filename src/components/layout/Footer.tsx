@@ -68,47 +68,47 @@ export const Footer: React.FC = () => {
 
   const privacyPoints = [
     {
-      title: 'Proprietary Artwork & Tech Pack Security',
-      desc: 'All custom artwork, vector logos, embroidery designs, and tech packs submitted to TeesZone remain strictly confidential and are protected against unauthorized reproduction or third-party sharing.',
+      title: 'Artwork & Tech Pack Confidentiality',
+      desc: 'All custom logos, embroidery files, and tech packs stay strictly confidential and are never shared or reproduced without authorization.',
     },
     {
-      title: 'Corporate & Client Data Protection',
-      desc: 'Corporate contact credentials, employee sizing rosters, GST registration details, and delivery locations are used exclusively for quotation, order manufacturing, and tax-compliant dispatch logistics.',
+      title: 'Client & Corporate Data Use',
+      desc: 'Contact details, sizing rosters, GST information, and delivery addresses are used solely for quotes, uniform production, and dispatch.',
     },
     {
-      title: 'Design Rights & Intellectual Property',
-      desc: 'Clients retain 100% intellectual property ownership of their brand identity and emblems. TeesZone will only display finished production photography in client showcases with mutual consent.',
+      title: 'Brand IP Ownership',
+      desc: 'Clients retain full ownership of their logos and brand assets. Completed apparel is showcased only with prior client consent.',
     },
     {
-      title: 'Encrypted Digital Payments & Invoicing',
-      desc: 'Commercial transactions, invoice settlements, and advance booking deposits are conducted through PCI-DSS certified encrypted gateways with strict security standards.',
+      title: 'Secure Payments & GST Invoicing',
+      desc: 'All commercial invoices and advance deposits are processed through PCI-DSS compliant encrypted payment gateways.',
     },
     {
-      title: 'Zero Spam & Confidentiality Protocol',
-      desc: 'TeesZone never sells, leases, rents, or exchanges corporate contact numbers or email databases with outside lead generation networks or third-party marketing entities.',
+      title: 'Zero Data Sharing Policy',
+      desc: 'TeesZone never sells, rents, or shares corporate contact details with third-party marketers or external lead networks.',
     },
   ];
 
   const termsPoints = [
     {
-      title: 'Digital Mockup & Pre-Production Sign-Off',
-      desc: 'Bulk apparel manufacturing commences solely following explicit written sign-off on digital mockups or physical fabric samples, validating precise fabric GSM, Pantone shades, and print placements.',
+      title: 'Mockup & Sample Approval',
+      desc: 'Bulk apparel production begins only after written approval of digital mockups or physical samples, confirming GSM, colours, and logo placement.',
     },
     {
-      title: 'Production Timelines & Tiered Volumes',
-      desc: 'Manufacturing cycles follow standard 7–14 business day turnarounds across South India based on confirmed order quantities, custom finishes (embroidery, screen printing, sublimation), and proforma schedules.',
+      title: 'Production Turnaround',
+      desc: 'Standard manufacturing takes 7–14 business days across South India, depending on order volume, custom printing or embroidery, and schedule.',
     },
     {
-      title: 'Commercial Milestones & Payment Terms',
-      desc: 'Custom manufacturing orders initiate upon receipt of a 50% mobilization advance, with the remaining 50% balance cleared prior to final quality dispatch from our Tiruppur facility.',
+      title: 'Payment Terms',
+      desc: 'Orders start upon a 50% advance payment, with the remaining 50% balance settled before dispatch from our Tiruppur facility.',
     },
     {
-      title: 'AQL Quality Assurance & Defect Remediation',
-      desc: 'Every production lot undergoes rigorous AQL multi-point inspection for dimensional stability, stitching strength, and wash-fastness. Any genuine manufacturing defects reported within 7 days receive priority replacement.',
+      title: 'AQL Quality Inspection',
+      desc: 'Each batch passes multi-point AQL checks for sizing, stitching, and wash-fastness. Verified defects reported within 7 days are replaced promptly.',
     },
     {
-      title: 'Insured Pan-India Logistics & Delivery',
-      desc: 'Shipments are packed in protective moisture-resistant packaging and dispatched via reputed courier networks with real-time tracking IDs provided immediately upon dispatch.',
+      title: 'Pan-India Dispatch & Tracking',
+      desc: 'Orders ship in moisture-resistant packaging via insured courier partners, with tracking details shared immediately upon dispatch.',
     },
   ];
 
