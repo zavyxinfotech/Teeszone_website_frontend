@@ -259,8 +259,6 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
           </picture>
           {/* Subtle ambient light gradient for optimal text contrast on left (desktop) */}
           <div className="hidden sm:block absolute inset-0 bg-gradient-to-r from-[#FAF6F4]/90 via-[#FAF6F4]/55 sm:via-[#FAF6F4]/30 to-transparent lg:w-[54%] pointer-events-none" />
-          {/* Top-down ambient gradient for mobile text contrast while keeping lower subjects clear */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#FAF6F4] via-[#FAF6F4]/85 via-38% to-transparent sm:hidden pointer-events-none" />
         </div>
 
         <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
