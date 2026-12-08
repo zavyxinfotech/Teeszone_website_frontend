@@ -211,35 +211,68 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
 
   return (
     <div className="flex flex-col min-h-screen bg-[#FFFDF9]">
-      {/* 1. HERO WITH LUXURY SATIN BACKDROP (Exact Layout from Reference Image 2) */}
-      <section className="relative w-full pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24 overflow-hidden bg-[#FAF6F4] select-none">
+      {/* 1. HERO WITH LUXURY SATIN BACKDROP */}
+      <section className="relative w-full min-h-[100svh] sm:min-h-[min(100svh,620px)] lg:min-h-[min(100svh,640px)] flex flex-col justify-start sm:justify-center pt-[68px] pb-[54vw] sm:pt-24 sm:pb-14 lg:pt-24 lg:pb-14 overflow-hidden bg-[#FAF6F4] select-none">
         {/* Full-width Category Hero Background */}
         <div className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden">
-          <img loading="eager" decoding="async" fetchPriority="high" src={category.heroBg}
-            alt={`${category.title} Hero Background`}
-            className="w-full h-full object-cover object-[72%_center] lg:object-center pointer-events-none select-none"
-          />
-          {/* Subtle ambient light gradient for optimal text contrast on left */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#FAF6F4]/90 via-[#FAF6F4]/60 sm:via-[#FAF6F4]/40 to-transparent lg:w-[62%] pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#FAF6F4]/80 via-transparent to-[#FAF6F4]/40 sm:hidden pointer-events-none" />
+          <picture className="block w-full h-full">
+            <source
+              media="(max-width: 639px)"
+              type="image/avif"
+              srcSet={`${category.heroBgBase}-mobile-480.avif 480w, ${category.heroBgBase}-mobile-768.avif 768w`}
+              sizes="100vw"
+            />
+            <source
+              media="(max-width: 639px)"
+              type="image/webp"
+              srcSet={`${category.heroBgBase}-mobile-480.webp 480w, ${category.heroBgBase}-mobile-768.webp 768w`}
+              sizes="100vw"
+            />
+            <source
+              media="(max-width: 639px)"
+              type="image/jpeg"
+              srcSet={`${category.heroBgBase}-mobile-480.jpg 480w, ${category.heroBgBase}-mobile-768.jpg 768w`}
+              sizes="100vw"
+            />
+            <source
+              media="(min-width: 640px)"
+              type="image/avif"
+              srcSet={`${category.heroBgBase}-desktop-768.avif 768w, ${category.heroBgBase}-desktop-1024.avif 1024w`}
+              sizes="100vw"
+            />
+            <source
+              media="(min-width: 640px)"
+              type="image/webp"
+              srcSet={`${category.heroBgBase}-desktop-768.webp 768w, ${category.heroBgBase}-desktop-1024.webp 1024w`}
+              sizes="100vw"
+            />
+            <img
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              src={category.heroBg}
+              width={1024}
+              height={528}
+              alt={`${category.title} Hero Background`}
+              className="w-full h-full object-cover object-bottom sm:object-[78%_center] lg:object-center pointer-events-none select-none"
+            />
+          </picture>
+          {/* Subtle ambient light gradient for optimal text contrast on left (desktop) */}
+          <div className="hidden sm:block absolute inset-0 bg-gradient-to-r from-[#FAF6F4]/95 via-[#FAF6F4]/75 sm:via-[#FAF6F4]/50 to-transparent lg:w-[62%] pointer-events-none" />
+          {/* Top-down ambient gradient for mobile text contrast while keeping lower subjects clear */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#FAF6F4] via-[#FAF6F4]/90 via-45% to-transparent sm:hidden pointer-events-none" />
         </div>
 
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-2 sm:gap-6 lg:gap-8 items-center">
             {/* Left Content Column */}
-            <div className="lg:col-span-8 space-y-4 sm:space-y-5 text-left">
-              {/* Badge Pill with Sparkle (Positioned at Top) */}
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FCECEF]/90 border border-[#80011F]/20 text-burgundy-700 text-xs sm:text-sm font-heading font-bold tracking-wider uppercase shadow-2xs">
-                <Sparkles className="w-3.5 h-3.5 text-burgundy-700" />
-                <span>{category.badge}</span>
-              </div>
-
+            <div className="lg:col-span-7 space-y-2 sm:space-y-4 text-left">
               {/* H1 Headline with Two-Tone Burgundy Accent */}
               <h1
                 className={
                   slug === 'corporate'
-                    ? 'text-2xl sm:text-3xl lg:text-[40px] xl:text-[44px] font-heading font-extrabold text-charcoal-900 leading-[1.14] tracking-tight'
-                    : 'text-3xl sm:text-4xl lg:text-[48px] xl:text-[54px] font-heading font-extrabold text-charcoal-900 leading-[1.12] tracking-tight'
+                    ? 'text-[22px] sm:text-3xl lg:text-[38px] xl:text-[42px] font-heading font-extrabold text-charcoal-900 leading-[1.14] tracking-tight'
+                    : 'text-[22px] sm:text-3xl lg:text-[40px] xl:text-[46px] font-heading font-extrabold text-charcoal-900 leading-[1.12] tracking-tight'
                 }
               >
                 {renderH1(category.h1)}
@@ -249,15 +282,15 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
               <p
                 className={
                   slug === 'corporate'
-                    ? 'text-sm sm:text-base lg:text-[17px] text-charcoal-700 leading-relaxed max-w-xl font-normal'
-                    : 'text-base sm:text-lg lg:text-[19px] text-charcoal-700 leading-relaxed max-w-2xl font-normal'
+                    ? 'text-[13px] sm:text-base lg:text-[16px] text-charcoal-700 leading-snug sm:leading-relaxed max-w-xl font-normal'
+                    : 'text-[13px] sm:text-base lg:text-[17px] text-charcoal-700 leading-snug sm:leading-relaxed max-w-xl font-normal'
                 }
               >
                 {category.overview}
               </p>
 
               {/* Metrics on Desktop: Category-specific 4-Column Layout */}
-              <div className="hidden sm:grid grid-cols-4 gap-4 lg:gap-6 pt-3 pb-2 max-w-2xl border-t border-burgundy-100/60">
+              <div className="hidden sm:grid grid-cols-4 gap-3 lg:gap-4 pt-2 pb-1 max-w-xl border-t border-burgundy-100/60">
                 {category.heroMetrics.map((metric, idx) => {
                   const IconComp =
                     metric.icon === 'layers'
@@ -307,10 +340,10 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
 
             {/* T-shirt hero cutout removed across all product details pages */}
 
-            {/* Mobile View: Vertical Metrics & Full-Width Action Buttons */}
-            <div className="sm:hidden col-span-1 space-y-4 pt-2">
-              {/* Vertical Metrics List */}
-              <div className="space-y-2.5 py-3 border-y border-burgundy-100/60">
+            {/* Mobile View: Compact 2-Column Metrics & Action Buttons */}
+            <div className="sm:hidden col-span-1 space-y-2 pt-0.5">
+              {/* Compact 2x2 Metrics Grid */}
+              <div className="grid grid-cols-2 gap-x-2.5 gap-y-1.5 py-1.5 border-y border-burgundy-100/60">
                 {category.heroMetrics.map((metric, idx) => {
                   const IconComp =
                     metric.icon === 'layers'
@@ -325,30 +358,35 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
                               ? Factory
                               : Sparkles;
                   return (
-                    <div key={idx} className="flex items-center gap-3">
-                      <IconComp className="w-5 h-5 text-burgundy-700 shrink-0 stroke-[1.8]" />
-                      <span className="text-xs text-charcoal-600 font-medium">
-                        {metric.label}: <strong className="text-charcoal-900 font-bold">{metric.value}</strong>
-                      </span>
+                    <div key={idx} className="flex items-start gap-1.5 min-w-0">
+                      <IconComp className="w-3.5 h-3.5 text-burgundy-700 shrink-0 stroke-[1.8] mt-0.5" />
+                      <div className="min-w-0 leading-tight">
+                        <span className="text-[10px] text-charcoal-500 font-medium block">
+                          {metric.label}
+                        </span>
+                        <strong className="text-[11px] text-charcoal-900 font-bold block">
+                          {metric.value}
+                        </strong>
+                      </div>
                     </div>
                   );
                 })}
               </div>
 
-              {/* Action Buttons (Full-Width on Mobile) */}
-              <div className="flex flex-col gap-3 pt-1">
+              {/* Action Buttons (Side-by-Side on Mobile for Compact Fit) */}
+              <div className="grid grid-cols-2 gap-2 pt-0.5">
                 <button
                   onClick={handleQuoteClick}
-                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-burgundy-700 hover:bg-burgundy-800 text-white font-heading font-semibold text-sm shadow-soft transition-all cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-burgundy-700 hover:bg-burgundy-800 text-white font-heading font-semibold text-[11px] leading-tight shadow-soft transition-all cursor-pointer text-center"
                 >
                   <span>{category.primaryCtaText}</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-3 h-3 shrink-0" />
                 </button>
 
                 <Link
                   to={secondaryContactPath}
                   onClick={handleSecondaryClick}
-                  className="w-full inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-white text-burgundy-700 border border-burgundy-700/50 font-heading font-semibold text-sm shadow-2xs transition-all cursor-pointer text-center"
+                  className="w-full inline-flex items-center justify-center px-3 py-2 rounded-full bg-white text-burgundy-700 border border-burgundy-700/50 font-heading font-semibold text-[11px] leading-tight shadow-2xs transition-all cursor-pointer text-center"
                 >
                   {category.secondaryCtaText}
                 </Link>

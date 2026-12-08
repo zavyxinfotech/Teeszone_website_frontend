@@ -17,6 +17,7 @@ export interface CategoryDetail {
   metaDescription: string;
   heroImage: string;
   heroBg: string;
+  heroBgBase: string;
   heroMetrics: CategoryHeroMetric[];
   primaryCtaText: string;
   secondaryCtaText: string;
@@ -43,7 +44,8 @@ export const categoryDetails: Record<ProductCategory, CategoryDetail> = {
     metaDescription:
       'Explore custom AeroSoft Polo T-Shirts from TeesZone. Choose 100% micro polyester corporate polo uniforms with embroidery, printing, multiple colours, fit options and bulk manufacturing.',
     heroImage: '/assets/products/polo-cream.webp',
-    heroBg: '/assets/images/products/bg-corporate.webp',
+    heroBg: '/assets/images/products/hero/corporate-desktop-1024.webp',
+    heroBgBase: '/assets/images/products/hero/corporate',
     heroMetrics: [
       { icon: 'layers', label: 'Fabric', value: '100% Micro Polyester' },
       { icon: 'sparkles', label: 'Weight & UV', value: '200 GSM · UPF 50+' },
@@ -141,7 +143,8 @@ export const categoryDetails: Record<ProductCategory, CategoryDetail> = {
     metaDescription:
       'Explore custom corporate uniforms, branded polo T-shirts and bulk workwear from TeesZone. Choose garment styles, logo customization and wholesale uniform solutions.',
     heroImage: '/assets/images/home/collection-corporate.webp',
-    heroBg: '/assets/images/products/bg-corporate.webp',
+    heroBg: '/assets/images/products/hero/corporate-uniforms-desktop-1024.webp',
+    heroBgBase: '/assets/images/products/hero/corporate-uniforms',
     heroMetrics: [
       { icon: 'factory', label: 'Applications', value: 'Offices, Retail & Ops' },
       { icon: 'layers', label: 'Garment Styles', value: 'Polos, Tees & Hoodies' },
@@ -231,7 +234,8 @@ export const categoryDetails: Record<ProductCategory, CategoryDetail> = {
     metaDescription:
       'Shop wholesale blank T-shirts, oversized tees, polos and hoodies from TeesZone. Explore fabric options, GSM, colours, sizes and bulk apparel enquiries.',
     heroImage: '/assets/products/oversized-maroon.webp',
-    heroBg: '/assets/images/products/bg-blank.webp',
+    heroBg: '/assets/images/products/hero/blank-desktop-1024.webp',
+    heroBgBase: '/assets/images/products/hero/blank',
     heroMetrics: [
       { icon: 'layers', label: 'Catalogue Range', value: '6 Categories · 13 Styles' },
       { icon: 'sparkles', label: 'Fabric & GSM', value: '180 to 370 GSM' },
@@ -317,7 +321,8 @@ export const categoryDetails: Record<ProductCategory, CategoryDetail> = {
     metaDescription:
       'Promotional and event T-shirts with fabric options, printing methods and availability-dependent delivery planned around your event deadlines.',
     heroImage: '/assets/products/hoodie-white.webp',
-    heroBg: '/assets/images/products/bg-promotional.webp',
+    heroBg: '/assets/images/products/hero/promotional-events-desktop-1024.webp',
+    heroBgBase: '/assets/images/products/hero/promotional-events',
     heroMetrics: [
       { icon: 'layers', label: 'Fabric Options', value: 'Cotton & Poly Blends' },
       { icon: 'sparkles', label: 'Printing Methods', value: 'Screen, DTF & Heat' },
@@ -403,7 +408,8 @@ export const categoryDetails: Record<ProductCategory, CategoryDetail> = {
     metaDescription:
       'School and institutional apparel including uniform types, branding options, size ranges and streamlined repeat-order support. Send an institutional enquiry.',
     heroImage: '/assets/products/polo-maroon.webp',
-    heroBg: '/assets/images/products/bg-school.webp',
+    heroBg: '/assets/images/products/hero/school-desktop-1024.webp',
+    heroBgBase: '/assets/images/products/hero/school',
     heroMetrics: [
       { icon: 'layers', label: 'Uniform Types', value: 'Polos, House & PE Tees' },
       { icon: 'sparkles', label: 'Branding Options', value: 'Crest & House Print' },
@@ -489,7 +495,8 @@ export const categoryDetails: Record<ProductCategory, CategoryDetail> = {
     metaDescription:
       'Custom sportswear including team jerseys and athletic apparel with breathable performance fabrics, fit choices and sublimation or print branding. Enquire for bulk orders.',
     heroImage: '/assets/products/sportswear-jersey.webp',
-    heroBg: '/assets/images/products/bg-sports.webp',
+    heroBg: '/assets/images/products/hero/sports-academics-desktop-1024.webp',
+    heroBgBase: '/assets/images/products/hero/sports-academics',
     heroMetrics: [
       { icon: 'layers', label: 'Performance Fabric', value: 'Dry-Fit & Micro-Mesh' },
       { icon: 'sparkles', label: 'Garment Types', value: 'Jerseys & Team Kits' },
