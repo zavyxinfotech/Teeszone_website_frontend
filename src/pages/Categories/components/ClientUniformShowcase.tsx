@@ -870,7 +870,7 @@ export const ClientUniformShowcase: React.FC<ClientUniformShowcaseProps> = ({
                       setProgress(0);
                       setCurrentIndex(pos1Idx);
                     }}
-                    className="flex flex-col items-center justify-end w-[15%] xl:w-[16%] max-w-[170px] xl:max-w-[195px] mb-8 xl:mb-10 cursor-pointer group shrink-0"
+                    className="flex flex-col items-center justify-end w-[15%] xl:w-[16%] max-w-[170px] xl:max-w-[195px] h-[215px] xl:h-[245px] mb-8 xl:mb-10 cursor-pointer group shrink-0"
                     style={{
                       filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.06)) blur(0.5px) grayscale(15%)',
                     }}
@@ -878,7 +878,7 @@ export const ClientUniformShowcase: React.FC<ClientUniformShowcaseProps> = ({
                   >
                     <img loading="lazy" decoding="async" src={slides[pos1Idx].modelImage}
                       alt={slides[pos1Idx].brand}
-                      className="w-full h-auto max-h-[220px] xl:max-h-[250px] object-contain select-none transition-opacity duration-300 group-hover:opacity-100 pointer-events-none"
+                      className="w-full h-full object-contain object-bottom select-none transition-opacity duration-300 group-hover:opacity-100 pointer-events-none"
                     />
                   </motion.div>
                 )}
@@ -894,7 +894,7 @@ export const ClientUniformShowcase: React.FC<ClientUniformShowcaseProps> = ({
                       setProgress(0);
                       setCurrentIndex(pos2Idx);
                     }}
-                    className="flex flex-col items-center justify-end w-[20%] xl:w-[21%] max-w-[220px] xl:max-w-[250px] mb-5 xl:mb-7 cursor-pointer group shrink-0"
+                    className="flex flex-col items-center justify-end w-[20%] xl:w-[21%] max-w-[220px] xl:max-w-[250px] h-[280px] xl:h-[315px] mb-5 xl:mb-7 cursor-pointer group shrink-0"
                     style={{
                       filter: 'drop-shadow(0 6px 12px rgba(0,0,0,0.08)) blur(0.2px) grayscale(8%)',
                     }}
@@ -902,7 +902,7 @@ export const ClientUniformShowcase: React.FC<ClientUniformShowcaseProps> = ({
                   >
                     <img loading="lazy" decoding="async" src={slides[pos2Idx].modelImage}
                       alt={slides[pos2Idx].brand}
-                      className="w-full h-auto max-h-[285px] xl:max-h-[320px] object-contain select-none transition-opacity duration-300 group-hover:opacity-100 pointer-events-none"
+                      className="w-full h-full object-contain object-bottom select-none transition-opacity duration-300 group-hover:opacity-100 pointer-events-none"
                     />
                   </motion.div>
                 )}
@@ -918,7 +918,7 @@ export const ClientUniformShowcase: React.FC<ClientUniformShowcaseProps> = ({
                       setProgress(0);
                       setCurrentIndex(pos3Idx);
                     }}
-                    className="flex flex-col items-center justify-end w-[25%] xl:w-[26%] max-w-[280px] xl:max-w-[315px] mb-2 xl:mb-3 cursor-pointer group shrink-0"
+                    className="flex flex-col items-center justify-end w-[25%] xl:w-[26%] max-w-[280px] xl:max-w-[315px] h-[350px] xl:h-[390px] mb-2 xl:mb-3 cursor-pointer group shrink-0"
                     style={{
                       filter: 'drop-shadow(0 10px 18px rgba(0,0,0,0.12))',
                     }}
@@ -926,7 +926,7 @@ export const ClientUniformShowcase: React.FC<ClientUniformShowcaseProps> = ({
                   >
                     <img loading="lazy" decoding="async" src={slides[pos3Idx].modelImage}
                       alt={slides[pos3Idx].brand}
-                      className="w-full h-auto max-h-[355px] xl:max-h-[395px] object-contain select-none transition-opacity duration-300 group-hover:opacity-100 pointer-events-none"
+                      className="w-full h-full object-contain object-bottom select-none transition-opacity duration-300 group-hover:opacity-100 pointer-events-none"
                     />
                   </motion.div>
                 )}
@@ -937,12 +937,12 @@ export const ClientUniformShowcase: React.FC<ClientUniformShowcaseProps> = ({
                   initial={{ opacity: 0.75, x: 35, scale: 0.95 }}
                   animate={{ opacity: 1, x: 0, scale: 1 }}
                   transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                  className="flex flex-col items-center justify-end w-[31%] xl:w-[32%] max-w-[340px] xl:max-w-[385px] mb-0 z-30 shrink-0"
+                  className="flex flex-col items-center justify-end w-[31%] xl:w-[32%] max-w-[340px] xl:max-w-[385px] h-[415px] xl:h-[465px] mb-0 z-30 shrink-0"
                 >
                   <img loading="lazy" decoding="async"
                     src={slides[pos4Idx].modelImage}
                     alt={`${slides[pos4Idx].brand} showcase`}
-                    className="w-full h-auto max-h-[425px] xl:max-h-[475px] object-contain drop-shadow-[0_16px_30px_rgba(0,0,0,0.18)] select-none pointer-events-none"
+                    className="w-full h-full object-contain object-bottom drop-shadow-[0_16px_30px_rgba(0,0,0,0.18)] select-none pointer-events-none"
                   />
                 </motion.div>
               </div>
@@ -1040,9 +1040,9 @@ export const ClientUniformShowcase: React.FC<ClientUniformShowcaseProps> = ({
             ))}
           </div>
 
-          {/* Mobile Stage: Evenly Spaced Runway Models Following Image 2 */}
+          {/* Mobile Stage: Fixed-Height Runway Models Container */}
           <div
-            className="relative py-2 flex items-end justify-center min-h-[300px] xs:min-h-[330px] w-full px-1"
+            className="relative py-1 flex items-end justify-center h-[280px] xs:h-[310px] sm:h-[330px] w-full px-1 overflow-hidden"
           >
             {/* Mobile Backward Button */}
             <button
@@ -1066,7 +1066,7 @@ export const ClientUniformShowcase: React.FC<ClientUniformShowcaseProps> = ({
                     setProgress(0);
                     setCurrentIndex(pos2Idx);
                   }}
-                  className="hidden sm:flex flex-col items-center justify-end w-[24%] max-w-[120px] mb-4 cursor-pointer"
+                  className="hidden sm:flex flex-col items-center justify-end w-[24%] max-w-[120px] h-[195px] mb-4 cursor-pointer"
                   style={{
                     filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.08)) blur(0.4px)',
                   }}
@@ -1074,7 +1074,7 @@ export const ClientUniformShowcase: React.FC<ClientUniformShowcaseProps> = ({
                 >
                   <img loading="lazy" decoding="async" src={slides[pos2Idx].modelImage}
                     alt={slides[pos2Idx].brand}
-                    className="w-full h-auto max-h-[200px] object-contain select-none pointer-events-none"
+                    className="w-full h-full object-contain object-bottom select-none pointer-events-none"
                   />
                 </motion.div>
               )}
@@ -1090,7 +1090,7 @@ export const ClientUniformShowcase: React.FC<ClientUniformShowcaseProps> = ({
                     setProgress(0);
                     setCurrentIndex(pos3Idx);
                   }}
-                  className="flex flex-col items-center justify-end w-[40%] sm:w-[32%] max-w-[155px] mb-2 cursor-pointer"
+                  className="flex flex-col items-center justify-end w-[40%] sm:w-[32%] max-w-[155px] h-[225px] xs:h-[250px] mb-2 cursor-pointer"
                   style={{
                     filter: 'drop-shadow(0 6px 14px rgba(0,0,0,0.10))',
                   }}
@@ -1098,7 +1098,7 @@ export const ClientUniformShowcase: React.FC<ClientUniformShowcaseProps> = ({
                 >
                   <img loading="lazy" decoding="async" src={slides[pos3Idx].modelImage}
                     alt={slides[pos3Idx].brand}
-                    className="w-full h-auto max-h-[245px] xs:max-h-[270px] object-contain select-none pointer-events-none"
+                    className="w-full h-full object-contain object-bottom select-none pointer-events-none"
                   />
                 </motion.div>
               )}
@@ -1109,12 +1109,12 @@ export const ClientUniformShowcase: React.FC<ClientUniformShowcaseProps> = ({
                 initial={{ opacity: 0.75, x: 25, scale: 0.95 }}
                 animate={{ opacity: 1, x: 0, scale: 1 }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className="flex flex-col items-center justify-end w-[56%] sm:w-[44%] max-w-[215px] xs:max-w-[235px] mb-0"
+                className="flex flex-col items-center justify-end w-[56%] sm:w-[44%] max-w-[215px] xs:max-w-[235px] h-[270px] xs:h-[300px] mb-0"
               >
                 <img loading="lazy" decoding="async"
                   src={slides[pos4Idx].modelImage}
                   alt={`${slides[pos4Idx].brand} showcase`}
-                  className="w-full h-auto max-h-[305px] xs:max-h-[335px] object-contain drop-shadow-[0_12px_22px_rgba(0,0,0,0.16)] select-none pointer-events-none"
+                  className="w-full h-full object-contain object-bottom drop-shadow-[0_12px_22px_rgba(0,0,0,0.16)] select-none pointer-events-none"
                 />
               </motion.div>
             </div>

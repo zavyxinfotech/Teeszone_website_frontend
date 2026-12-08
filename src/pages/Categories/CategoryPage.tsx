@@ -212,7 +212,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
   return (
     <div className="flex flex-col min-h-screen bg-[#FFFDF9]">
       {/* 1. HERO WITH LUXURY SATIN BACKDROP */}
-      <section className="relative w-full min-h-[100svh] sm:min-h-[min(100svh,620px)] lg:min-h-[min(100svh,640px)] flex flex-col justify-start sm:justify-center pt-[68px] pb-[54vw] sm:pt-24 sm:pb-14 lg:pt-24 lg:pb-14 overflow-hidden bg-[#FAF6F4] select-none">
+      <section className="relative w-full min-h-[100svh] flex flex-col justify-start sm:justify-center pt-[68px] pb-[54vw] sm:pt-24 sm:pb-14 lg:pt-24 lg:pb-14 overflow-hidden bg-[#FAF6F4] select-none">
         {/* Full-width Category Hero Background */}
         <div className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden">
           <picture className="block w-full h-full">
@@ -254,13 +254,13 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
               width={1024}
               height={528}
               alt={`${category.title} Hero Background`}
-              className="w-full h-full object-cover object-bottom sm:object-[78%_center] lg:object-center pointer-events-none select-none"
+              className="w-full h-full object-cover object-bottom sm:object-[80%_top] lg:object-[85%_top] pointer-events-none select-none"
             />
           </picture>
           {/* Subtle ambient light gradient for optimal text contrast on left (desktop) */}
-          <div className="hidden sm:block absolute inset-0 bg-gradient-to-r from-[#FAF6F4]/95 via-[#FAF6F4]/75 sm:via-[#FAF6F4]/50 to-transparent lg:w-[62%] pointer-events-none" />
+          <div className="hidden sm:block absolute inset-0 bg-gradient-to-r from-[#FAF6F4]/90 via-[#FAF6F4]/55 sm:via-[#FAF6F4]/30 to-transparent lg:w-[54%] pointer-events-none" />
           {/* Top-down ambient gradient for mobile text contrast while keeping lower subjects clear */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#FAF6F4] via-[#FAF6F4]/90 via-45% to-transparent sm:hidden pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#FAF6F4] via-[#FAF6F4]/85 via-38% to-transparent sm:hidden pointer-events-none" />
         </div>
 
         <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

@@ -54,11 +54,17 @@ const FeaturePoint: React.FC<FeatureBlockProps> = ({
       }
     >
       <FeatureIconMedallion iconKey={feature.icon} />
-      <div className="min-w-0 space-y-0.5 sm:space-y-1">
+      <div className="w-full min-w-0 space-y-0.5 sm:space-y-1">
         <h3 className="font-heading font-extrabold text-sm sm:text-lg lg:text-xl text-charcoal-900 leading-tight">
           {feature.title}
         </h3>
-        <span className="block font-heading font-extrabold text-xs sm:text-[13px] lg:text-sm uppercase tracking-wider text-[#80011F] leading-snug">
+        <span
+          className={`block font-heading font-extrabold uppercase text-[#80011F] leading-snug break-words ${
+            compactMobile
+              ? 'text-[10px] min-[390px]:text-[11px] sm:text-[13px] lg:text-sm tracking-normal sm:tracking-wider'
+              : 'text-xs sm:text-[13px] lg:text-sm tracking-wider'
+          }`}
+        >
           {feature.subtitle}
         </span>
         <p
@@ -134,7 +140,7 @@ export const AeroSoftFabricShowcase: React.FC = () => {
 
       <div
         ref={stageRef}
-        className="relative z-10 max-w-[1400px] w-full mx-auto px-3 sm:px-6 lg:px-8"
+        className="relative z-10 max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8"
       >
         {/* Header Matching Home Section Typography & Reference Composition */}
         <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-7 lg:mb-6">
@@ -386,7 +392,7 @@ export const AeroSoftFabricShowcase: React.FC = () => {
                 src="/assets/images/products/aerosoft-pedestal.webp"
                 alt=""
                 aria-hidden="true"
-                loading="eager"
+                loading="lazy"
                 decoding="async"
                 className="relative z-[10] w-[290px] xl:w-[330px] h-auto object-contain drop-shadow-[0_14px_24px_rgba(88,8,25,0.18)] pointer-events-none -mb-2"
               />
@@ -445,7 +451,7 @@ export const AeroSoftFabricShowcase: React.FC = () => {
                     <img
                       src="/assets/images/products/aerosoft-polo-white-3d.webp"
                       alt="TeesZone White AeroSoft 100% Micro Polyester Polo Shirt"
-                      loading="eager"
+                      loading="lazy"
                       decoding="async"
                       style={{
                         backfaceVisibility: 'hidden',
@@ -553,7 +559,7 @@ export const AeroSoftFabricShowcase: React.FC = () => {
             MOBILE & TABLET RADIAL COMPOSITION (< lg): Preserves Exact Concept Around Centered Shirt
             ======================================================================== */}
         <div className="lg:hidden relative w-full max-w-[780px] mx-auto pt-1 pb-2">
-          <div className="grid grid-cols-[minmax(0,1fr)_128px_minmax(0,1fr)] min-[380px]:grid-cols-[minmax(0,1fr)_152px_minmax(0,1fr)] sm:grid-cols-[minmax(0,1fr)_240px_minmax(0,1fr)] items-center gap-1.5 min-[380px]:gap-2 sm:gap-4 relative">
+          <div className="grid grid-cols-[minmax(0,1fr)_118px_minmax(0,1fr)] min-[380px]:grid-cols-[minmax(0,1fr)_136px_minmax(0,1fr)] sm:grid-cols-[minmax(0,1fr)_240px_minmax(0,1fr)] items-center gap-1.5 min-[380px]:gap-2 sm:gap-4 relative">
             {/* Curved Connector SVG Behind Mobile Shirt */}
             <svg
               className="absolute inset-0 w-full h-full pointer-events-none z-[4]"
@@ -665,14 +671,14 @@ export const AeroSoftFabricShowcase: React.FC = () => {
                 src="/assets/images/products/aerosoft-pedestal.webp"
                 alt=""
                 aria-hidden="true"
-                loading="eager"
+                loading="lazy"
                 decoding="async"
-                className="relative z-[10] w-[116px] min-[380px]:w-[138px] sm:w-[220px] h-auto object-contain drop-shadow-[0_10px_18px_rgba(88,8,25,0.18)] pointer-events-none"
+                className="relative z-[10] w-[114px] min-[380px]:w-[132px] sm:w-[220px] h-auto object-contain drop-shadow-[0_10px_18px_rgba(88,8,25,0.18)] pointer-events-none"
               />
 
-              {/* Centered Rotating & Floating Polo */}
+              {/* Centered Rotating & Floating Polo (Touching Pedestal Disc Directly) */}
               <div
-                className="absolute inset-x-0 top-2 bottom-[24px] sm:bottom-[42px] flex items-center justify-center z-[16]"
+                className="absolute inset-x-0 bottom-[16px] min-[380px]:bottom-[20px] sm:bottom-[34px] flex items-end justify-center z-[16]"
                 style={{ perspective: '900px' }}
               >
                 <motion.div
@@ -701,7 +707,7 @@ export const AeroSoftFabricShowcase: React.FC = () => {
                         src="/assets/images/products/aerosoft-polo-white-3d.webp"
                         alt=""
                         aria-hidden="true"
-                        loading="eager"
+                        loading="lazy"
                         decoding="async"
                         style={{
                           transform: 'rotateY(180deg)',
@@ -714,7 +720,7 @@ export const AeroSoftFabricShowcase: React.FC = () => {
                     <img
                       src="/assets/images/products/aerosoft-polo-white-3d.webp"
                       alt="TeesZone White AeroSoft 100% Micro Polyester Polo Shirt"
-                      loading="eager"
+                      loading="lazy"
                       decoding="async"
                       style={{
                         backfaceVisibility: 'hidden',

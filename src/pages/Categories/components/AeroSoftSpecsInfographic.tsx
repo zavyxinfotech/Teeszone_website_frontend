@@ -1,5 +1,4 @@
 import React, { useRef } from 'react';
-import { Link } from 'react-router-dom';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import {
   Shirt,
@@ -12,14 +11,12 @@ import {
   Printer,
   FileImage,
   Palette,
-  Info,
   Infinity as InfinityIcon,
 } from 'lucide-react';
-import { Button } from '@/components/common/Button';
 import { AEROSOFT_BRANDING_CAPABILITIES } from '@/data/aerosoftPolo';
 
 interface AeroSoftSpecsInfographicProps {
-  onQuoteClick: () => void;
+  onQuoteClick?: () => void;
 }
 
 interface LeftSpecNode {
@@ -136,9 +133,7 @@ const SpecMedallion: React.FC<{ icon: LeftSpecNode['icon']; size?: 'sm' | 'md' }
   );
 };
 
-export const AeroSoftSpecsInfographic: React.FC<AeroSoftSpecsInfographicProps> = ({
-  onQuoteClick,
-}) => {
+export const AeroSoftSpecsInfographic: React.FC<AeroSoftSpecsInfographicProps> = () => {
   const stageRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
   const inView = useInView(stageRef, { once: true, amount: 0.18 });
@@ -343,7 +338,7 @@ export const AeroSoftSpecsInfographic: React.FC<AeroSoftSpecsInfographicProps> =
                   <img
                     src="/assets/images/products/aerosoft-wave-fabric.webp"
                     alt="Macro texture of AeroSoft 200 GSM 100% micro polyester fabric wave"
-                    loading="eager"
+                    loading="lazy"
                     decoding="async"
                     className="w-full h-auto object-contain drop-shadow-[0_20px_34px_rgba(88,8,25,0.14)]"
                   />
@@ -493,7 +488,7 @@ export const AeroSoftSpecsInfographic: React.FC<AeroSoftSpecsInfographicProps> =
               <img
                 src="/assets/images/products/aerosoft-wave-fabric.webp"
                 alt="Macro texture of AeroSoft 200 GSM 100% micro polyester fabric"
-                loading="eager"
+                loading="lazy"
                 decoding="async"
                 className="w-full h-auto object-contain drop-shadow-[0_14px_24px_rgba(88,8,25,0.14)]"
               />
@@ -501,112 +496,32 @@ export const AeroSoftSpecsInfographic: React.FC<AeroSoftSpecsInfographicProps> =
           </div>
         </div>
 
-        {/* ========================================================================
-            BOTTOM INLINE SUMMARY PILLS + PRESERVED ORDERING SPECS & CTAS
-            (Preserves all 13 Specs, Suitability Note & Functional Buttons Without Boxy Grids)
-            ======================================================================== */}
-        <div className="max-w-[1160px] mx-auto mt-4 lg:mt-10 space-y-5">
-          {/* Dual Signature Infographic Strip Matching Bottom of Image 3 & Image 5 (Desktop only) */}
-          <div className="hidden lg:flex lg:flex-row items-center justify-center gap-5">
-            <div className="inline-flex flex-wrap sm:flex-nowrap items-center justify-center sm:justify-start gap-2 sm:gap-3 px-4 py-2.5 sm:px-5 rounded-2xl sm:rounded-full bg-white/90 border border-burgundy-100 shadow-2xs text-center sm:text-left">
-              <InfinityIcon className="w-4 h-4 text-[#80011F] shrink-0" />
-              <span className="text-[11px] font-heading font-extrabold uppercase tracking-wider text-[#80011F] shrink-0">
-                LOGO CUSTOMIZATION
-              </span>
-              <span className="hidden sm:inline text-burgundy-200" aria-hidden="true">
-                |
-              </span>
-              <span className="text-xs sm:text-sm font-medium text-charcoal-900">
-                Embroidery Available
-              </span>
-            </div>
-
-            <div className="inline-flex flex-wrap sm:flex-nowrap items-center justify-center sm:justify-start gap-2 sm:gap-3 px-4 py-2.5 sm:px-5 rounded-2xl sm:rounded-full bg-white/90 border border-burgundy-100 shadow-2xs text-center sm:text-left">
-              <Printer className="w-4 h-4 text-[#80011F] shrink-0" />
-              <span className="text-[11px] font-heading font-extrabold uppercase tracking-wider text-[#80011F] shrink-0">
-                PRINTING METHODS
-              </span>
-              <span className="hidden sm:inline text-burgundy-200" aria-hidden="true">
-                |
-              </span>
-              <span className="text-xs sm:text-sm font-medium text-charcoal-900">
-                Screen Printing, DTF Printing, Sublimation
-              </span>
-            </div>
+        {/* Dual Signature Infographic Strip (Desktop only) */}
+        <div className="hidden lg:flex lg:flex-row items-center justify-center gap-5 max-w-[1160px] mx-auto mt-10">
+          <div className="inline-flex flex-wrap sm:flex-nowrap items-center justify-center sm:justify-start gap-2 sm:gap-3 px-4 py-2.5 sm:px-5 rounded-2xl sm:rounded-full bg-white/90 border border-burgundy-100 shadow-2xs text-center sm:text-left">
+            <InfinityIcon className="w-4 h-4 text-[#80011F] shrink-0" />
+            <span className="text-[11px] font-heading font-extrabold uppercase tracking-wider text-[#80011F] shrink-0">
+              LOGO CUSTOMIZATION
+            </span>
+            <span className="hidden sm:inline text-burgundy-200" aria-hidden="true">
+              |
+            </span>
+            <span className="text-xs sm:text-sm font-medium text-charcoal-900">
+              Embroidery Available
+            </span>
           </div>
 
-          {/* Hairline Preserved Order & Production Parameters Strip */}
-          <dl className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-4 py-4 border-y border-burgundy-100/80 text-center sm:text-left">
-            <div>
-              <dt className="text-xs font-heading font-bold uppercase tracking-wider text-charcoal-500">
-                Available Colours
-              </dt>
-              <dd className="text-xs sm:text-sm font-semibold text-charcoal-900 mt-0.5">
-                20 colour options
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs font-heading font-bold uppercase tracking-wider text-charcoal-500">
-                Size Range
-              </dt>
-              <dd className="text-xs sm:text-sm font-semibold text-charcoal-900 mt-0.5">
-                S to 3XL
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs font-heading font-bold uppercase tracking-wider text-charcoal-500">
-                Minimum Order Quantity
-              </dt>
-              <dd className="text-xs sm:text-sm font-semibold text-charcoal-900 mt-0.5">
-                100 Pieces Per Colour
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs font-heading font-bold uppercase tracking-wider text-charcoal-500">
-                Sampling
-              </dt>
-              <dd className="text-xs sm:text-sm font-semibold text-charcoal-900 mt-0.5">
-                Paid Sample Available
-              </dd>
-            </div>
-            <div className="col-span-2 sm:col-span-4 lg:col-span-1">
-              <dt className="text-xs font-heading font-bold uppercase tracking-wider text-charcoal-500">
-                Bulk Production Timeline
-              </dt>
-              <dd className="text-xs sm:text-sm font-medium text-charcoal-700 mt-0.5 leading-snug">
-                Depends on the customer&apos;s confirmed order quantity and production requirements.
-                Final delivery timeline will be provided during quotation.
-              </dd>
-            </div>
-          </dl>
-
-          {/* Production Confirmation Note & Preserved CTA Buttons */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-1">
-            <div className="flex items-start gap-2.5 max-w-2xl">
-              <Info className="w-4 h-4 text-[#80011F] shrink-0 mt-0.5" />
-              <p className="text-xs text-charcoal-600 leading-relaxed">
-                Printing and embroidery suitability depends on selected garment shade, artwork
-                colours, and placement size. Our production team confirms compatibility during
-                sample and quotation review.
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-              <Button
-                variant="primary"
-                size="md"
-                onClick={onQuoteClick}
-                className="justify-center rounded-full bg-burgundy-700 hover:bg-burgundy-800 text-white font-semibold px-6 py-3 text-sm"
-              >
-                Get a Bulk Price Quote
-              </Button>
-              <Link
-                to="/contact?product=Corporate%20Polo%20T-shirts&mode=sample"
-                className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-white hover:bg-burgundy-50 text-burgundy-700 border border-burgundy-700/40 font-heading font-semibold text-sm transition-colors text-center"
-              >
-                Request a Paid Sample
-              </Link>
-            </div>
+          <div className="inline-flex flex-wrap sm:flex-nowrap items-center justify-center sm:justify-start gap-2 sm:gap-3 px-4 py-2.5 sm:px-5 rounded-2xl sm:rounded-full bg-white/90 border border-burgundy-100 shadow-2xs text-center sm:text-left">
+            <Printer className="w-4 h-4 text-[#80011F] shrink-0" />
+            <span className="text-[11px] font-heading font-extrabold uppercase tracking-wider text-[#80011F] shrink-0">
+              PRINTING METHODS
+            </span>
+            <span className="hidden sm:inline text-burgundy-200" aria-hidden="true">
+              |
+            </span>
+            <span className="text-xs sm:text-sm font-medium text-charcoal-900">
+              Screen Printing, DTF Printing, Sublimation
+            </span>
           </div>
         </div>
       </div>
