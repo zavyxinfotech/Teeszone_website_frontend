@@ -163,8 +163,9 @@ export const CorporateApplicationsCarousel: React.FC = () => {
     ? 'none'
     : 'transform 0.85s cubic-bezier(0.22, 1, 0.36, 1)';
 
-  // Curved cylindrical panel SVG outline matching the card's concave top/bottom arc
-  const borderPathD = 'M 2,2 Q 100,14 198,2 L 198,258 Q 100,246 2,258 Z';
+  // Organic liquid/colloidal closed contour with smooth flowing curves
+  const borderPathD =
+    'M 30,8 C 74,1 126,1 170,8 C 191,11 196,26 195,54 C 198,104 198,156 195,206 C 196,234 191,249 170,252 C 126,259 74,259 30,252 C 9,249 4,234 5,206 C 2,156 2,104 5,54 C 4,26 9,11 30,8 Z';
 
   return (
     <div
@@ -262,12 +263,13 @@ export const CorporateApplicationsCarousel: React.FC = () => {
                       </linearGradient>
                     </defs>
 
-                    {/* Progressive Border Draw-In on Viewport Entry */}
+                    {/* Progressive Liquid Border Draw-In on Viewport Entry */}
                     <motion.path
                       d={borderPathD}
                       fill="none"
                       stroke={`url(#burgundyShine-${app.id})`}
                       strokeWidth={isActive ? '2.2' : '1.4'}
+                      vectorEffect="non-scaling-stroke"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       initial={
@@ -297,6 +299,7 @@ export const CorporateApplicationsCarousel: React.FC = () => {
                         fill="none"
                         stroke="#F47292"
                         strokeWidth="2.4"
+                        vectorEffect="non-scaling-stroke"
                         strokeLinecap="round"
                         strokeDasharray="65 860"
                         animate={{ strokeDashoffset: [0, -925] }}

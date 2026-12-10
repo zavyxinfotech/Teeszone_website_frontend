@@ -1,8 +1,7 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   motion,
-  useScroll,
   useTransform,
   useSpring,
   useReducedMotion,
@@ -24,7 +23,7 @@ interface FanFeatherProps {
   index: number;
   orientation: 'up' | 'down';
   isSelected: boolean;
-  isActivePreview: boolean;
+  isHovered: boolean;
   progress: MotionValue<number>;
   shouldReduceMotion: boolean | null;
   onSelect: (colour: AeroSoftColour) => void;
@@ -37,23 +36,23 @@ const FanFeather: React.FC<FanFeatherProps> = ({
   index,
   orientation,
   isSelected,
-  isActivePreview,
+  isHovered,
   progress,
   shouldReduceMotion,
   onSelect,
   onHoverStart,
   onHoverEnd,
 }) => {
-  // Desktop ("up"): fans upward from bottom-center hub (-85.5° left -> +85.5° right)
-  // Mobile ("down"): fans downward from top-center edge (+85.5° left -> -85.5° right)
+  // Desktop ("up"): fans upward from bottom-center pivot (-85.5° left -> +85.5° right)
+  // Mobile ("down"): fans downward from top-center pivot (+85.5° left -> -85.5° right)
   const targetDeg =
     orientation === 'up'
       ? START_ANGLE + index * ANGLE_STEP
       : -(START_ANGLE + index * ANGLE_STEP);
   const initialDeg = orientation === 'up' ? START_ANGLE : -START_ANGLE;
 
-  const startAt = (index / (TOTAL_COLOURS - 1)) * 0.45;
-  const endAt = Math.min(1, startAt + 0.55);
+  const startAt = (index / (TOTAL_COLOURS - 1)) * 0.42;
+  const endAt = Math.min(1, startAt + 0.58);
 
   const animatedRotate = useTransform(
     progress,
@@ -63,16 +62,17 @@ const FanFeather: React.FC<FanFeatherProps> = ({
   const animatedRotateX = useTransform(
     progress,
     [0, startAt, endAt, 1],
-    [orientation === 'up' ? 18 : -18, orientation === 'up' ? 18 : -18, 0, 0]
+    [orientation === 'up' ? 16 : -16, orientation === 'up' ? 16 : -16, 0, 0]
   );
   const animatedOpacity = useTransform(
     progress,
-    [0, startAt, Math.min(1, startAt + 0.22)],
-    [0.45, 0.65, 1]
+    [0, startAt, Math.min(1, startAt + 0.2)],
+    [0.5, 0.72, 1]
   );
 
-  const isElevated = isActivePreview || isSelected;
-  const zIndex = isActivePreview ? 45 : isSelected ? 35 : index + 5;
+  // Only active hover elevates slightly; resting selected state keeps all 20 feathers equal length
+  const zIndex = isHovered ? 45 : isSelected ? 35 : index + 5;
+  const isWhite = colour.swatchHex.toUpperCase() === '#F3F4F6';
 
   return (
     <motion.div
@@ -80,8 +80,8 @@ const FanFeather: React.FC<FanFeatherProps> = ({
         position: 'absolute',
         left: '50%',
         ...(orientation === 'up'
-          ? { bottom: 0, transformOrigin: '50% 100%' }
-          : { top: 0, transformOrigin: '50% 0%' }),
+          ? { bottom: '12px', transformOrigin: '50% 92%' }
+          : { top: '12px', transformOrigin: '50% 8%' }),
         rotate: shouldReduceMotion ? targetDeg : animatedRotate,
         rotateX: shouldReduceMotion ? 0 : animatedRotateX,
         opacity: shouldReduceMotion ? 1 : animatedOpacity,
@@ -90,8 +90,8 @@ const FanFeather: React.FC<FanFeatherProps> = ({
       }}
       className={
         orientation === 'up'
-          ? '-ml-[22px] xl:-ml-[24px] w-[44px] xl:w-[48px] h-[215px] xl:h-[245px]'
-          : '-ml-[17px] sm:-ml-[21px] w-[34px] sm:w-[42px] h-[168px] sm:h-[205px]'
+          ? '-ml-[21px] xl:-ml-[23px] w-[42px] xl:w-[46px] h-[200px] xl:h-[224px]'
+          : '-ml-[15px] sm:-ml-[18px] w-[30px] sm:w-[36px] h-[146px] sm:h-[176px]'
       }
     >
       <motion.button
@@ -110,26 +110,32 @@ const FanFeather: React.FC<FanFeatherProps> = ({
           shouldReduceMotion
             ? undefined
             : {
-                y: isElevated ? (orientation === 'up' ? -14 : 12) : 0,
-                scale: isElevated ? 1.07 : 1,
+                y: isHovered ? (orientation === 'up' ? -9 : 9) : 0,
+                scale: isHovered ? 1.03 : 1,
               }
         }
-        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-        className="relative w-full h-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-burgundy-700"
+        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+        className={`relative w-full h-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-burgundy-700 ${
+          orientation === 'up'
+            ? 'rounded-t-xl rounded-b-lg'
+            : 'rounded-b-xl rounded-t-lg'
+        }`}
         style={{
           backgroundColor: colour.swatchHex,
-          clipPath:
-            orientation === 'up'
-              ? 'polygon(30% 100%, 70% 100%, 100% 3%, 95% 0%, 5% 0%, 0% 3%)'
-              : 'polygon(30% 0%, 70% 0%, 100% 97%, 95% 100%, 5% 100%, 0% 97%)',
-          boxShadow: isElevated
-            ? '0 14px 28px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.35)'
-            : '0 4px 12px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.2)',
+          boxShadow: isHovered
+            ? '0 12px 24px rgba(0,0,0,0.24), inset 0 1px 0 rgba(255,255,255,0.35)'
+            : isSelected
+              ? '0 8px 18px rgba(128,1,31,0.22), inset 0 0 0 2px rgba(255,255,255,0.85)'
+              : '0 3px 10px rgba(0,0,0,0.14), inset 0 1px 0 rgba(255,255,255,0.2)',
         }}
       >
         {/* Subtle 3D fabric sheen & depth reflection */}
         <span
-          className="absolute inset-0 pointer-events-none"
+          className={`absolute inset-0 pointer-events-none ${
+            orientation === 'up'
+              ? 'rounded-t-xl rounded-b-lg'
+              : 'rounded-b-xl rounded-t-lg'
+          }`}
           style={{
             background:
               'linear-gradient(90deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.03) 45%, rgba(0,0,0,0.14) 100%)',
@@ -137,9 +143,13 @@ const FanFeather: React.FC<FanFeatherProps> = ({
           aria-hidden="true"
         />
         {/* Crisp outer border for light swatches like White */}
-        {colour.swatchHex.toUpperCase() === '#F3F4F6' && (
+        {isWhite && (
           <span
-            className="absolute inset-0 pointer-events-none border border-charcoal-300/60"
+            className={`absolute inset-0 pointer-events-none border border-charcoal-300/70 ${
+              orientation === 'up'
+                ? 'rounded-t-xl rounded-b-lg'
+                : 'rounded-b-xl rounded-t-lg'
+            }`}
             aria-hidden="true"
           />
         )}
@@ -156,19 +166,41 @@ export const AeroSoftColoursSection: React.FC<AeroSoftColoursSectionProps> = ({
 
   const [selectedColour, setSelectedColour] = useState<AeroSoftColour>(AEROSOFT_COLOURS[0]);
   const [hoveredColour, setHoveredColour] = useState<AeroSoftColour | null>(null);
+  const [isInSection, setIsInSection] = useState(false);
 
   const displayColour = hoveredColour ?? selectedColour;
 
-  // Scroll-linked 3D peacock-fan progress: opens smoothly on scroll down, reverses on scroll up
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start 0.92', 'center 0.52'],
+  // Section-level IntersectionObserver: opens on enter, stays open while inside, closes only on full exit
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setIsInSection(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) {
+          setIsInSection(entry.isIntersecting);
+        }
+      },
+      { threshold: 0.08 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const fanProgress = useSpring(isInSection ? 1 : 0, {
+    stiffness: 110,
+    damping: 22,
+    mass: 0.65,
   });
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 150,
-    damping: 26,
-    mass: 0.45,
-  });
+
+  useEffect(() => {
+    fanProgress.set(isInSection ? 1 : 0);
+  }, [isInSection, fanProgress]);
 
   // Light-tinted section background derived from the active/hovered colour (8% tint over #FFFDF9)
   const tintedBackground = `color-mix(in srgb, ${displayColour.swatchHex} 8%, #FFFDF9 92%)`;
@@ -179,16 +211,16 @@ export const AeroSoftColoursSection: React.FC<AeroSoftColoursSectionProps> = ({
       id="aerosoft-colours"
       aria-labelledby="aerosoft-colours-heading"
       style={{ backgroundColor: tintedBackground }}
-      className="relative py-10 sm:py-14 lg:py-20 border-y border-burgundy-100/60 transition-colors duration-500 overflow-hidden select-none"
+      className="relative py-10 sm:py-14 lg:py-16 border-y border-burgundy-100/60 transition-colors duration-500 overflow-hidden select-none"
     >
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center">
           {/* ========================================================================
-              DESKTOP FAN (lg+): Semicircular 20-Colour Peacock Fan on Left
+              DESKTOP FAN (lg+): Semicircular 20-Colour Peacock Fan on Left (No Logo)
               ======================================================================== */}
-          <div className="hidden lg:flex lg:col-span-6 justify-center items-end pt-6 pb-2">
+          <div className="hidden lg:flex lg:col-span-6 justify-center items-end pt-4 pb-2">
             <div
-              className="relative w-[470px] xl:w-[530px] h-[250px] xl:h-[280px] flex items-end justify-center"
+              className="relative w-[460px] xl:w-[510px] h-[240px] xl:h-[268px] flex items-end justify-center"
               style={{ perspective: '1100px' }}
               role="list"
               aria-label="20 AeroSoft Polo T-Shirt Colours"
@@ -200,8 +232,8 @@ export const AeroSoftColoursSection: React.FC<AeroSoftColoursSectionProps> = ({
                   index={idx}
                   orientation="up"
                   isSelected={selectedColour.number === colour.number}
-                  isActivePreview={displayColour.number === colour.number}
-                  progress={smoothProgress}
+                  isHovered={hoveredColour?.number === colour.number}
+                  progress={fanProgress}
                   shouldReduceMotion={shouldReduceMotion}
                   onSelect={setSelectedColour}
                   onHoverStart={setHoveredColour}
@@ -209,19 +241,11 @@ export const AeroSoftColoursSection: React.FC<AeroSoftColoursSectionProps> = ({
                 />
               ))}
 
-              {/* Center White Semicircular Hub with TeesZone Emblem */}
+              {/* Subtle Minimal Pivot Pin (Matches Reference Image 1 Rivet, No Logo) */}
               <div
-                className="relative z-[60] w-[112px] xl:w-[126px] h-[56px] xl:h-[63px] rounded-t-full bg-white shadow-[0_-6px_22px_rgba(0,0,0,0.14)] border border-b-0 border-charcoal-100 flex items-end justify-center pb-2.5 pointer-events-none"
+                className="relative z-[60] mb-[18px] w-5 h-5 rounded-full bg-gradient-to-br from-white to-charcoal-200 border border-charcoal-300/80 shadow-[0_2px_6px_rgba(0,0,0,0.22)] pointer-events-none"
                 aria-hidden="true"
-              >
-                <img
-                  src="/assets/logo/teeszone-emblem.webp"
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  className="w-8 h-8 xl:w-9 xl:h-9 object-contain"
-                />
-              </div>
+              />
             </div>
           </div>
 
@@ -230,7 +254,7 @@ export const AeroSoftColoursSection: React.FC<AeroSoftColoursSectionProps> = ({
               ======================================================================== */}
           <div className="lg:hidden -mt-10 sm:-mt-14 flex justify-center">
             <div
-              className="relative w-full max-w-[380px] sm:max-w-[460px] h-[195px] sm:h-[235px] flex items-start justify-center overflow-visible"
+              className="relative w-full max-w-[340px] sm:max-w-[420px] h-[175px] sm:h-[210px] flex items-start justify-center overflow-visible"
               style={{ perspective: '900px' }}
               role="list"
               aria-label="20 AeroSoft Polo T-Shirt Colours"
@@ -242,14 +266,20 @@ export const AeroSoftColoursSection: React.FC<AeroSoftColoursSectionProps> = ({
                   index={idx}
                   orientation="down"
                   isSelected={selectedColour.number === colour.number}
-                  isActivePreview={displayColour.number === colour.number}
-                  progress={smoothProgress}
+                  isHovered={hoveredColour?.number === colour.number}
+                  progress={fanProgress}
                   shouldReduceMotion={shouldReduceMotion}
                   onSelect={setSelectedColour}
                   onHoverStart={setHoveredColour}
                   onHoverEnd={() => setHoveredColour(null)}
                 />
               ))}
+
+              {/* Subtle Top Pivot Pin */}
+              <div
+                className="relative z-[60] mt-[16px] w-4 h-4 rounded-full bg-gradient-to-br from-white to-charcoal-200 border border-charcoal-300/80 shadow-[0_2px_6px_rgba(0,0,0,0.22)] pointer-events-none"
+                aria-hidden="true"
+              />
             </div>
           </div>
 
@@ -272,8 +302,8 @@ export const AeroSoftColoursSection: React.FC<AeroSoftColoursSectionProps> = ({
               </p>
             </div>
 
-            {/* Selected Colour Details + Compact Action Icons */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-5 pt-1">
+            {/* Selected Colour Details + Action Icons (Below on Mobile, Inline on Desktop) */}
+            <div className="flex flex-col lg:flex-row items-center lg:items-center justify-center lg:justify-start gap-4 sm:gap-5 pt-1">
               <div className="flex items-center gap-4">
                 <div
                   className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-4 border-white shadow-[0_10px_26px_rgba(0,0,0,0.13)] ring-1 ring-charcoal-200/50 transition-colors duration-300 shrink-0"
@@ -299,8 +329,8 @@ export const AeroSoftColoursSection: React.FC<AeroSoftColoursSectionProps> = ({
                 </div>
               </div>
 
-              {/* Compact Meaningful Action Icons Retaining Full CTA Functionality */}
-              <div className="flex items-center gap-2.5 sm:ml-2">
+              {/* Compact Action Icons: Directly Below Colour Info on Mobile, Beside on Desktop */}
+              <div className="flex items-center justify-center gap-3 lg:ml-2">
                 <Link
                   to={`/contact?product=Corporate%20Polo%20T-shirts&mode=sample&colour=${encodeURIComponent(displayColour.name)}`}
                   aria-label={`Request Paid Sample (${displayColour.name})`}
