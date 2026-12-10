@@ -163,9 +163,9 @@ export const CorporateApplicationsCarousel: React.FC = () => {
     ? 'none'
     : 'transform 0.85s cubic-bezier(0.22, 1, 0.36, 1)';
 
-  // Organic liquid/colloidal closed contour with smooth flowing curves
+  // Organic liquid-inspired closed contour flowing smoothly around the card
   const borderPathD =
-    'M 30,8 C 74,1 126,1 170,8 C 191,11 196,26 195,54 C 198,104 198,156 195,206 C 196,234 191,249 170,252 C 126,259 74,259 30,252 C 9,249 4,234 5,206 C 2,156 2,104 5,54 C 4,26 9,11 30,8 Z';
+    'M 26,4 C 72,10 132,1 174,6 C 192,8 197,22 197,46 C 196,105 199,165 196,218 C 195,244 188,255 166,256 C 118,250 72,259 28,254 C 10,252 4,238 4,214 C 5,156 2,96 4,42 C 5,18 12,2 26,4 Z';
 
   return (
     <div
@@ -263,13 +263,12 @@ export const CorporateApplicationsCarousel: React.FC = () => {
                       </linearGradient>
                     </defs>
 
-                    {/* Progressive Liquid Border Draw-In on Viewport Entry */}
+                    {/* Progressive Border Draw-In on Viewport Entry */}
                     <motion.path
                       d={borderPathD}
                       fill="none"
                       stroke={`url(#burgundyShine-${app.id})`}
                       strokeWidth={isActive ? '2.2' : '1.4'}
-                      vectorEffect="non-scaling-stroke"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       initial={
@@ -299,7 +298,6 @@ export const CorporateApplicationsCarousel: React.FC = () => {
                         fill="none"
                         stroke="#F47292"
                         strokeWidth="2.4"
-                        vectorEffect="non-scaling-stroke"
                         strokeLinecap="round"
                         strokeDasharray="65 860"
                         animate={{ strokeDashoffset: [0, -925] }}
