@@ -32,46 +32,34 @@ export const AeroSoftPoloSections: React.FC<AeroSoftPoloSectionsProps> = ({ onQu
       {/* 7. CORPORATE APPLICATIONS */}
       <section
         aria-labelledby="aerosoft-applications-heading"
-        className="py-14 sm:py-18 bg-[#FFFDF9]"
+        className="py-10 sm:py-12 lg:py-14 bg-[#FFFDF9]"
       >
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 sm:mb-10">
-            <div className="max-w-2xl">
-              <span className="text-xs font-heading font-bold uppercase tracking-wider text-burgundy-700 bg-burgundy-50 px-3.5 py-1 rounded-full inline-block">
-                INDUSTRY APPLICATIONS
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Left Column: Badge, Heading & Description */}
+            <div className="lg:col-span-5 space-y-3 text-left">
+              <span className="text-[11px] sm:text-xs font-heading font-bold uppercase tracking-[0.2em] text-[#80011F] inline-flex items-center gap-2.5">
+                <span className="w-6 h-[1.5px] bg-[#80011F]/40 rounded-full" />
+                <span>INDUSTRY APPLICATIONS</span>
+                <span className="w-6 h-[1.5px] bg-[#80011F]/40 rounded-full" />
               </span>
               <h2
                 id="aerosoft-applications-heading"
-                className="text-2xl sm:text-3xl font-heading font-bold text-charcoal-900 mt-2.5"
+                className="text-2xl sm:text-3xl xl:text-[36px] font-heading font-bold text-charcoal-900 leading-[1.15]"
               >
                 Corporate Polo T-Shirts for Every Professional Environment
               </h2>
-              <p className="text-sm sm:text-base text-charcoal-600 mt-1.5 leading-relaxed">
+              <p className="text-sm sm:text-base text-charcoal-600 leading-relaxed max-w-xl">
                 Trusted custom corporate polo T-shirts engineered for diverse workplace teams,
                 hospitality roles, retail floors, and branded corporate events.
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-3 text-xs sm:text-sm font-heading font-semibold">
-              <Link
-                to="/category/corporate-uniforms"
-                className="text-burgundy-700 hover:text-burgundy-800 underline underline-offset-4"
-              >
-                Explore Custom Corporate Uniforms
-              </Link>
-              <span className="text-charcoal-300" aria-hidden="true">
-                |
-              </span>
-              <Link
-                to="/gallery"
-                className="text-burgundy-700 hover:text-burgundy-800 underline underline-offset-4"
-              >
-                View Client Portfolio
-              </Link>
+            {/* Right Column: 3D Cylindrical Cards Carousel */}
+            <div className="lg:col-span-7">
+              <CorporateApplicationsCarousel />
             </div>
           </div>
-
-          <CorporateApplicationsCarousel />
         </div>
       </section>
 

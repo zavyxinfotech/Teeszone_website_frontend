@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
 import {
   Briefcase,
   Building2,
@@ -10,8 +10,6 @@ import {
   Megaphone,
   ChevronLeft,
   ChevronRight,
-  Pause,
-  Play,
 } from 'lucide-react';
 import { AEROSOFT_APPLICATIONS } from '@/data/aerosoftPolo';
 
@@ -38,23 +36,26 @@ interface ViewportMetrics {
 
 function getViewportMetrics(width: number): ViewportMetrics {
   if (width >= 1280) {
-    return { cardW: 320, cardH: 410, radius: 440, perspective: 1180, stageH: 555 };
+    return { cardW: 270, cardH: 345, radius: 345, perspective: 1100, stageH: 410 };
   }
   if (width >= 1024) {
-    return { cardW: 290, cardH: 385, radius: 395, perspective: 1080, stageH: 520 };
+    return { cardW: 245, cardH: 330, radius: 310, perspective: 980, stageH: 390 };
   }
   if (width >= 768) {
-    return { cardW: 265, cardH: 365, radius: 350, perspective: 960, stageH: 495 };
+    return { cardW: 250, cardH: 325, radius: 320, perspective: 920, stageH: 385 };
   }
   if (width >= 390) {
-    return { cardW: 236, cardH: 340, radius: 295, perspective: 820, stageH: 465 };
+    return { cardW: 224, cardH: 300, radius: 265, perspective: 780, stageH: 350 };
   }
-  // 360px and narrow mobile
-  return { cardW: 216, cardH: 325, radius: 270, perspective: 760, stageH: 445 };
+  return { cardW: 206, cardH: 290, radius: 245, perspective: 720, stageH: 340 };
 }
 
 export const CorporateApplicationsCarousel: React.FC = () => {
+  const stageRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
+  const inView = useInView(stageRef, { once: true, amount: 0.2 });
+  const isRevealed = Boolean(shouldReduceMotion || inView);
+
   const [rotationIndex, setRotationIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isUserInteracting, setIsUserInteracting] = useState(false);
@@ -82,7 +83,7 @@ export const CorporateApplicationsCarousel: React.FC = () => {
     setIsUserInteracting(true);
     resumeTimerRef.current = window.setTimeout(() => {
       setIsUserInteracting(false);
-    }, 4500);
+    }, 4000);
   }, []);
 
   useEffect(() => {
@@ -93,12 +94,12 @@ export const CorporateApplicationsCarousel: React.FC = () => {
     };
   }, []);
 
-  // Continuous automatic cylindrical rotation (pauses on hover, focus, manual pause, or reduced motion)
+  // Auto-scroll one by one; pause on hover/focus/interaction
   useEffect(() => {
     if (shouldReduceMotion || isPaused || isUserInteracting) return;
     const id = window.setInterval(() => {
       setRotationIndex((prev) => prev + 1);
-    }, 3400);
+    }, 3200);
     return () => window.clearInterval(id);
   }, [shouldReduceMotion, isPaused, isUserInteracting]);
 
@@ -136,6 +137,7 @@ export const CorporateApplicationsCarousel: React.FC = () => {
   };
 
   const handleTouchStart = (e: React.TouchEvent) => {
+    setIsPaused(true);
     touchStartX.current = e.touches[0].clientX;
     touchEndX.current = null;
   };
@@ -145,6 +147,7 @@ export const CorporateApplicationsCarousel: React.FC = () => {
   };
 
   const handleTouchEnd = () => {
+    setIsPaused(false);
     if (touchStartX.current === null || touchEndX.current === null) return;
     const delta = touchStartX.current - touchEndX.current;
     if (delta > 36) {
@@ -156,17 +159,17 @@ export const CorporateApplicationsCarousel: React.FC = () => {
     touchEndX.current = null;
   };
 
-  const activeApp = AEROSOFT_APPLICATIONS[activeIndex];
   const transitionStyle = shouldReduceMotion
     ? 'none'
     : 'transform 0.85s cubic-bezier(0.22, 1, 0.36, 1)';
 
-  // Orbiting circular text string synchronized with cylindrical rotation
-  const orbitLabels = AEROSOFT_APPLICATIONS.map((a) => a.title).join('   •   ') + '   •   ';
+  // Curved cylindrical panel SVG outline matching the card's concave top/bottom arc
+  const borderPathD = 'M 2,2 Q 100,14 198,2 L 198,258 Q 100,246 2,258 Z';
 
   return (
     <div
-      className="relative w-full rounded-3xl bg-[#14090C] border border-burgundy-900/40 shadow-[0_24px_60px_rgba(20,9,12,0.22)] overflow-hidden select-none"
+      ref={stageRef}
+      className="relative w-full overflow-hidden select-none"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocusCapture={() => setIsPaused(true)}
@@ -180,28 +183,13 @@ export const CorporateApplicationsCarousel: React.FC = () => {
       aria-label="Corporate Polo Applications 3D Showcase"
       tabIndex={0}
     >
-      {/* Hidden SVG clipPath defining curved top & bottom cylindrical panel edges */}
-      <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
-        <defs>
-          <clipPath id="teeszone-cylinder-panel-clip" clipPathUnits="objectBoundingBox">
-            <path d="M 0,0 Q 0.5,0.075 1,0 L 1,1 Q 0.5,0.925 0,1 Z" />
-          </clipPath>
-        </defs>
-      </svg>
-
-      {/* Subtle burgundy ambient depth glow inside dark cylindrical stage */}
-      <div
-        className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(128,1,31,0.28)_0%,rgba(20,9,12,0.92)_62%,#0D0507_100%)]"
-        aria-hidden="true"
-      />
-
       {/* 3D Cylindrical Stage */}
       <div
         className="relative w-full flex items-center justify-center overflow-hidden"
         style={{
           height: `${metrics.stageH}px`,
           perspective: `${metrics.perspective}px`,
-          perspectiveOrigin: '50% 46%',
+          perspectiveOrigin: '50% 50%',
         }}
       >
         {/* Rotating 3D Cylinder */}
@@ -213,7 +201,6 @@ export const CorporateApplicationsCarousel: React.FC = () => {
             transformStyle: 'preserve-3d',
             transform: `translateZ(${-metrics.radius}px) rotateY(${-rotationIndex * STEP_DEG}deg)`,
             transition: transitionStyle,
-            marginBottom: '68px',
           }}
         >
           {AEROSOFT_APPLICATIONS.map((app, idx) => {
@@ -225,15 +212,10 @@ export const CorporateApplicationsCarousel: React.FC = () => {
 
             const isActive = diff === 0;
             const isAdjacent = absDiff === 1;
-            const isFar = absDiff === 2;
 
-            // Peripheral blur & depth dimming matching reference video
-            const panelOpacity = isActive ? 1 : isAdjacent ? 0.78 : isFar ? 0.32 : 0;
-            const panelFilter = isActive
-              ? 'blur(0px) brightness(1)'
-              : isAdjacent
-                ? 'blur(1.2px) brightness(0.86)'
-                : 'blur(2.8px) brightness(0.68)';
+            // Hide far/back cards cleanly so transparent center card stays unobstructed
+            const panelOpacity = isActive ? 1 : isAdjacent ? 0.58 : 0;
+            const panelFilter = isActive ? 'blur(0px)' : 'blur(1px)';
 
             return (
               <div
@@ -243,13 +225,9 @@ export const CorporateApplicationsCarousel: React.FC = () => {
                 aria-label={`${idx + 1} of ${TOTAL}: ${app.title}`}
                 aria-hidden={!isActive && !isAdjacent}
                 onClick={() => {
-                  if (!isActive && absDiff <= 2) {
-                    goToIndex(idx);
-                  }
+                  if (isAdjacent) goToIndex(idx);
                 }}
-                className={`absolute inset-0 ${
-                  !isActive && isAdjacent ? 'cursor-pointer' : ''
-                }`}
+                className={`absolute inset-0 bg-transparent ${isAdjacent ? 'cursor-pointer' : ''}`}
                 style={{
                   transform: `rotateY(${idx * STEP_DEG}deg) translateZ(${metrics.radius}px)`,
                   backfaceVisibility: 'hidden',
@@ -262,47 +240,81 @@ export const CorporateApplicationsCarousel: React.FC = () => {
                     : 'opacity 0.65s ease, filter 0.65s ease',
                 }}
               >
-                {/* Curved Top & Bottom Edge Panel */}
-                <div
-                  className={`w-full h-full flex flex-col justify-between px-5 pt-8 pb-10 sm:px-7 sm:pt-10 sm:pb-12 transition-colors duration-500 ${
-                    isActive
-                      ? 'bg-gradient-to-b from-[#FFFDF9] via-[#FFFFFF] to-[#FAF3F0] shadow-[0_20px_50px_rgba(0,0,0,0.45)]'
-                      : 'bg-gradient-to-b from-[#F5EFEA] via-[#EFE7E1] to-[#E6DCD5]'
-                  }`}
-                  style={{
-                    clipPath: 'url(#teeszone-cylinder-panel-clip)',
-                    WebkitClipPath: 'url(#teeszone-cylinder-panel-clip)',
-                  }}
-                >
-                  {/* Top Badge & Icon */}
-                  <div className="flex items-center justify-between pt-2">
-                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-burgundy-50 border border-burgundy-100 flex items-center justify-center text-burgundy-700 shadow-2xs">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <span className="text-[11px] font-heading font-extrabold tracking-widest text-burgundy-700/80 bg-burgundy-50/80 px-2.5 py-1 rounded-full">
-                      0{idx + 1} / 0{TOTAL}
-                    </span>
-                  </div>
+                {/* Transparent Card with Animated Glowing Burgundy Border */}
+                <div className="relative w-full h-full bg-transparent flex flex-col justify-center px-6 py-8 sm:px-7 sm:py-9">
+                  {/* Animated SVG Burgundy Border Outline + Subtle Glow */}
+                  <svg
+                    viewBox="0 0 200 260"
+                    preserveAspectRatio="none"
+                    className="absolute inset-0 w-full h-full pointer-events-none overflow-visible"
+                    style={{
+                      filter: isActive
+                        ? 'drop-shadow(0 0 8px rgba(128, 1, 31, 0.35))'
+                        : 'drop-shadow(0 0 3px rgba(128, 1, 31, 0.18))',
+                    }}
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient id={`burgundyShine-${app.id}`} x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#80011F" stopOpacity="0.95" />
+                        <stop offset="50%" stopColor="#C81E4A" stopOpacity="1" />
+                        <stop offset="100%" stopColor="#80011F" stopOpacity="0.9" />
+                      </linearGradient>
+                    </defs>
 
-                  {/* Center Editorial Content */}
-                  <div className="my-auto py-3 space-y-2.5 sm:space-y-3 text-left">
-                    <div className="w-8 h-0.5 bg-burgundy-700/70 rounded-full" aria-hidden="true" />
-                    <h3 className="font-heading font-extrabold text-lg sm:text-xl lg:text-[22px] text-charcoal-900 leading-snug">
+                    {/* Progressive Border Draw-In on Viewport Entry */}
+                    <motion.path
+                      d={borderPathD}
+                      fill="none"
+                      stroke={`url(#burgundyShine-${app.id})`}
+                      strokeWidth={isActive ? '2.2' : '1.4'}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      initial={
+                        shouldReduceMotion
+                          ? { pathLength: 1, opacity: 1 }
+                          : { pathLength: 0, opacity: 0.25 }
+                      }
+                      animate={
+                        isRevealed
+                          ? { pathLength: 1, opacity: 1 }
+                          : { pathLength: 0, opacity: 0.25 }
+                      }
+                      transition={{
+                        pathLength: {
+                          duration: shouldReduceMotion ? 0 : 1.05,
+                          delay: shouldReduceMotion ? 0 : idx * 0.06,
+                          ease: [0.22, 1, 0.36, 1],
+                        },
+                        opacity: { duration: 0.35 },
+                      }}
+                    />
+
+                    {/* Subtle Animated Shining Highlight Traveling Along Active Border */}
+                    {isActive && !shouldReduceMotion && isRevealed && (
+                      <motion.path
+                        d={borderPathD}
+                        fill="none"
+                        stroke="#F47292"
+                        strokeWidth="2.4"
+                        strokeLinecap="round"
+                        strokeDasharray="65 860"
+                        animate={{ strokeDashoffset: [0, -925] }}
+                        transition={{ duration: 4.2, repeat: Infinity, ease: 'linear' }}
+                      />
+                    )}
+                  </svg>
+
+                  {/* Minimal Card Content (No Icon Bg/Border, No Shadows, No Counters) */}
+                  <div className="relative z-10 space-y-3 text-left">
+                    <Icon className="w-6 h-6 text-[#80011F] stroke-[1.75]" aria-hidden="true" />
+                    <div className="w-8 h-0.5 bg-[#80011F]/65 rounded-full" aria-hidden="true" />
+                    <h3 className="font-heading font-extrabold text-lg sm:text-xl text-charcoal-900 leading-snug">
                       {app.title}
                     </h3>
                     <p className="text-xs sm:text-sm text-charcoal-600 leading-relaxed">
                       {app.description}
                     </p>
-                  </div>
-
-                  {/* Bottom Brand Accent */}
-                  <div className="flex items-center justify-between border-t border-burgundy-100/70 pt-2.5 gap-2">
-                    <span className="text-[10px] sm:text-[11px] font-heading font-bold uppercase tracking-wider text-burgundy-700 whitespace-nowrap">
-                      AeroSoft 200 GSM
-                    </span>
-                    <span className="text-[10px] sm:text-[11px] font-medium text-charcoal-500 whitespace-nowrap">
-                      TeesZone
-                    </span>
                   </div>
                 </div>
               </div>
@@ -310,102 +322,24 @@ export const CorporateApplicationsCarousel: React.FC = () => {
           })}
         </div>
 
-        {/* Orbiting Circular Curved Text Below Carousel (Synchronized with Rotation) */}
-        <div
-          className="absolute inset-x-0 bottom-0 h-[92px] sm:h-[108px] pointer-events-none flex items-end justify-center overflow-hidden z-20"
-          aria-hidden="true"
-        >
-          <svg
-            viewBox="0 0 800 140"
-            className="w-[540px] sm:w-[760px] lg:w-[900px] h-full overflow-visible"
-          >
-            <defs>
-              <path
-                id="teeszone-orbit-text-arc"
-                d="M 40,118 A 460,150 0 0,1 760,118"
-                fill="none"
-              />
-            </defs>
-            <g
-              style={{
-                transformOrigin: '400px 260px',
-                transform: `rotate(${-((rotationIndex % TOTAL) * 4)}deg)`,
-                transition: transitionStyle,
-              }}
-            >
-              <text
-                fill="#FAF3F0"
-                fillOpacity="0.82"
-                fontSize="11.5"
-                fontWeight="700"
-                letterSpacing="1.8"
-                className="font-heading uppercase"
-              >
-                <textPath href="#teeszone-orbit-text-arc" startOffset="50%" textAnchor="middle">
-                  {activeApp.title}  •  {AEROSOFT_APPLICATIONS[(activeIndex + 1) % TOTAL].title}
-                </textPath>
-              </text>
-            </g>
-          </svg>
-          {/* Subtle active subtitle centered below arc */}
-          <span className="sr-only">{orbitLabels}</span>
-        </div>
-
-        {/* Left / Right Navigation Arrows */}
+        {/* Minimal Left / Right Navigation Buttons */}
         <button
           type="button"
           onClick={goPrev}
           aria-label="Previous corporate application"
-          className="absolute left-1.5 sm:left-5 top-[42%] -translate-y-1/2 z-30 w-8 h-8 sm:w-11 sm:h-11 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white backdrop-blur-sm flex items-center justify-center transition-all duration-200 hover:scale-105 cursor-pointer"
+          className="absolute left-1 sm:left-2 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full border border-[#80011F]/30 bg-white/80 hover:bg-[#80011F] text-[#80011F] hover:text-white flex items-center justify-center transition-colors duration-200 cursor-pointer"
         >
-          <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+          <ChevronLeft className="w-4 h-4" />
         </button>
 
         <button
           type="button"
           onClick={goNext}
           aria-label="Next corporate application"
-          className="absolute right-1.5 sm:right-5 top-[42%] -translate-y-1/2 z-30 w-8 h-8 sm:w-11 sm:h-11 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white backdrop-blur-sm flex items-center justify-center transition-all duration-200 hover:scale-105 cursor-pointer"
+          className="absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full border border-[#80011F]/30 bg-white/80 hover:bg-[#80011F] text-[#80011F] hover:text-white flex items-center justify-center transition-colors duration-200 cursor-pointer"
         >
-          <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+          <ChevronRight className="w-4 h-4" />
         </button>
-      </div>
-
-      {/* Bottom Interactive Controls & Slide Indicators */}
-      <div className="relative z-30 flex items-center justify-between gap-4 px-4 sm:px-8 py-3.5 bg-[#0D0507]/85 border-t border-white/10">
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
-          {AEROSOFT_APPLICATIONS.map((app, idx) => {
-            const isCurrent = idx === activeIndex;
-            return (
-              <button
-                key={app.id}
-                type="button"
-                onClick={() => goToIndex(idx)}
-                aria-label={`Show ${app.title}`}
-                aria-current={isCurrent ? 'true' : undefined}
-                className={`h-2 rounded-full transition-all duration-300 cursor-pointer shrink-0 ${
-                  isCurrent
-                    ? 'w-7 bg-burgundy-500'
-                    : 'w-2 bg-white/30 hover:bg-white/55'
-                }`}
-              />
-            );
-          })}
-        </div>
-
-        <div className="flex items-center gap-3 shrink-0">
-          <span className="hidden sm:inline text-xs font-heading font-semibold text-white/75">
-            {activeIndex + 1} / {TOTAL} · {activeApp.title}
-          </span>
-          <button
-            type="button"
-            onClick={() => setIsPaused((p) => !p)}
-            aria-label={isPaused ? 'Resume rotation' : 'Pause rotation'}
-            className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center transition-colors cursor-pointer"
-          >
-            {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
-          </button>
-        </div>
       </div>
     </div>
   );
