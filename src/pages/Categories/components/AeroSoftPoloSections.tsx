@@ -1,41 +1,17 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  Briefcase,
-  Building2,
-  Store,
-  TrendingUp,
-  Factory,
-  Headphones,
-  Megaphone,
-  ChevronDown,
-  ArrowRight,
-} from 'lucide-react';
+import { ChevronDown, ArrowRight } from 'lucide-react';
 import { AeroSoftFabricShowcase } from './AeroSoftFabricShowcase';
 import { AeroSoftSpecsInfographic } from './AeroSoftSpecsInfographic';
-import {
-  AEROSOFT_COLOURS,
-  AEROSOFT_APPLICATIONS,
-  AEROSOFT_FAQS,
-  AeroSoftColour,
-} from '@/data/aerosoftPolo';
+import { AeroSoftColoursSection } from './AeroSoftColoursSection';
+import { CorporateApplicationsCarousel } from './CorporateApplicationsCarousel';
+import { AEROSOFT_FAQS } from '@/data/aerosoftPolo';
 
 interface AeroSoftPoloSectionsProps {
   onQuoteClick: () => void;
 }
 
-const APPLICATION_ICONS = [
-  Briefcase,
-  Building2,
-  Store,
-  TrendingUp,
-  Factory,
-  Headphones,
-  Megaphone,
-] as const;
-
 export const AeroSoftPoloSections: React.FC<AeroSoftPoloSectionsProps> = ({ onQuoteClick }) => {
-  const [selectedColour, setSelectedColour] = useState<AeroSoftColour>(AEROSOFT_COLOURS[0]);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   const toggleFaq = (idx: number) => {
@@ -50,92 +26,8 @@ export const AeroSoftPoloSections: React.FC<AeroSoftPoloSectionsProps> = ({ onQu
       {/* 3. PRODUCT SPECIFICATIONS & CUSTOM LOGO INFOGRAPHIC */}
       <AeroSoftSpecsInfographic onQuoteClick={onQuoteClick} />
 
-      {/* 4. EXACT AEROSOFT 20-COLOUR COLLECTION (Matches Corporate Uniforms Colour Layout) */}
-      <section
-        id="aerosoft-colours"
-        aria-labelledby="aerosoft-colours-heading"
-        className="py-14 sm:py-18 bg-[#FAF7F2] border-y border-burgundy-100/60"
-      >
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="max-w-3xl">
-            <span className="text-xs font-heading font-bold uppercase tracking-wider text-burgundy-700 bg-burgundy-50 px-3.5 py-1 rounded-full inline-block">
-              BROCHURE COLOUR OPTIONS · MOQ 100 PCS / COLOUR
-            </span>
-            <h2
-              id="aerosoft-colours-heading"
-              className="text-2xl sm:text-3xl font-heading font-bold text-charcoal-900 mt-2.5"
-            >
-              Explore 20 Colours of AeroSoft Polo T-Shirts
-            </h2>
-            <p className="text-sm sm:text-base text-charcoal-600 mt-1.5 leading-relaxed">
-              Reference shades visually matched to the AeroSoft Polo brochure swatch sheet. Colour
-              availability is subject to active production batch and stock confirmation.
-            </p>
-          </div>
-
-          {/* 20 Brochure Swatch Cards Matching Corporate Uniforms Visual Presentation */}
-          <div
-            className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4"
-            role="list"
-            aria-label="20 AeroSoft Polo T-Shirt Colours"
-          >
-            {AEROSOFT_COLOURS.map((colour) => {
-              const isSelected = selectedColour.number === colour.number;
-              return (
-                <button
-                  key={colour.number}
-                  type="button"
-                  role="listitem"
-                  aria-pressed={isSelected}
-                  onClick={() => setSelectedColour(colour)}
-                  className={`text-left rounded-2xl p-3 bg-white border transition-all cursor-pointer flex items-center gap-3 ${
-                    isSelected
-                      ? 'border-burgundy-700 ring-2 ring-burgundy-700/20 shadow-soft'
-                      : 'border-burgundy-100/80 hover:border-burgundy-400 shadow-2xs'
-                  }`}
-                >
-                  <span
-                    className="w-10 h-10 rounded-xl border border-charcoal-200/80 shrink-0 shadow-2xs"
-                    style={{ backgroundColor: colour.swatchHex }}
-                    aria-hidden="true"
-                  />
-                  <span className="min-w-0">
-                    <span className="text-xs font-heading font-bold text-charcoal-400 block">
-                      #{colour.number}
-                    </span>
-                    <span className="text-xs sm:text-sm font-heading font-bold text-charcoal-900 block leading-tight">
-                      {colour.name}
-                    </span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Compact Selected Colour Action Row (Preserves Functionality Without Selected Reference #01 Box) */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-            <p className="text-xs sm:text-sm text-charcoal-600">
-              MOQ: 100 Pieces Per Colour · Batch availability confirmed prior to order approval.
-            </p>
-            <div className="flex flex-wrap items-center gap-3">
-              <Link
-                to={`/contact?product=Corporate%20Polo%20T-shirts&mode=sample&colour=${encodeURIComponent(selectedColour.name)}`}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-burgundy-700 hover:bg-burgundy-800 text-white font-heading font-semibold text-xs sm:text-sm shadow-2xs transition-colors"
-              >
-                <span>Request Paid Sample ({selectedColour.name})</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-              <button
-                type="button"
-                onClick={onQuoteClick}
-                className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-white hover:bg-burgundy-50 text-burgundy-700 border border-burgundy-700/40 font-heading font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
-              >
-                Get Bulk Quote for This Colour
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 4. EXACT AEROSOFT 20-COLOUR PEACOCK-FAN PALETTE */}
+      <AeroSoftColoursSection onQuoteClick={onQuoteClick} />
 
       {/* 7. CORPORATE APPLICATIONS */}
       <section
@@ -179,27 +71,7 @@ export const AeroSoftPoloSections: React.FC<AeroSoftPoloSectionsProps> = ({ onQu
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-            {AEROSOFT_APPLICATIONS.map((app, idx) => {
-              const Icon = APPLICATION_ICONS[idx % APPLICATION_ICONS.length];
-              return (
-                <div
-                  key={app.id}
-                  className="bg-white rounded-2xl p-5 border border-burgundy-100/80 shadow-2xs hover:shadow-soft transition-shadow duration-300"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-burgundy-50 flex items-center justify-center text-burgundy-700 mb-3.5">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <h3 className="font-heading font-bold text-base text-charcoal-900">
-                    {app.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-charcoal-600 mt-1.5 leading-relaxed">
-                    {app.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
+          <CorporateApplicationsCarousel />
         </div>
       </section>
 
