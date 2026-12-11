@@ -200,13 +200,13 @@ export const BlankApparelShowcase3D: React.FC = () => {
 
       <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-full flex flex-col justify-center">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-          {/* RIGHT COLUMN ON DESKTOP (Top on Mobile): Single-Line Heading Near Image + Clean 3D Stage */}
-          <div className="order-1 lg:order-2 lg:col-span-6 flex flex-col items-center justify-center lg:h-[660px] gap-2">
-            {/* Section Heading Positioned Near Product Image on One Line */}
+          {/* RIGHT COLUMN ON DESKTOP (Top on Mobile): One-Line Heading Near Image + Clean 3D Stage */}
+          <div className="order-1 lg:order-2 lg:col-span-6 flex flex-col items-center justify-center gap-3 lg:h-[660px]">
+            {/* Single-Line Section Heading Positioned Right Near the Product Showcase Image */}
             <div className="w-full flex items-center justify-center">
               <h2
                 id="blank-collection-heading"
-                className="text-xl sm:text-2xl lg:text-[27px] xl:text-[31px] lg:whitespace-nowrap font-heading font-extrabold text-charcoal-900 leading-tight tracking-tight text-center"
+                className="text-xl sm:text-2xl lg:text-[28px] xl:text-[32px] lg:whitespace-nowrap font-heading font-extrabold text-charcoal-900 leading-tight tracking-tight text-center"
               >
                 Explore Our Blank{' '}
                 <span className="text-burgundy-700">Apparel Collection</span>
@@ -228,7 +228,7 @@ export const BlankApparelShowcase3D: React.FC = () => {
                 }
               }}
               style={{ perspective: '1200px' }}
-              className="relative w-full max-w-[600px] h-[330px] sm:h-[410px] lg:h-[490px] flex items-center justify-center cursor-pointer select-none"
+              className="relative w-full max-w-[600px] h-[340px] sm:h-[420px] lg:h-[500px] flex items-center justify-center cursor-pointer select-none"
             >
               {/* Soft Ambient Radial Aura */}
               <div
@@ -335,7 +335,7 @@ export const BlankApparelShowcase3D: React.FC = () => {
               </AnimatePresence>
             </div>
 
-            {/* Subtle Pagination Dots Below Image (No Product Name on Right) */}
+            {/* Subtle Pagination Dots (Product Name Below Image Removed) */}
             <div className="flex items-center justify-center gap-2 pt-1">
               {BLANK_CATEGORY_GROUPS.map((grp, idx) => (
                 <button
@@ -371,7 +371,7 @@ export const BlankApparelShowcase3D: React.FC = () => {
                       {activeGroup.name}
                     </h3>
                     {activeProduct.name !== activeGroup.name && (
-                      <p className="text-sm sm:text-[15px] font-heading font-semibold text-burgundy-700 mt-1">
+                      <p className="text-sm sm:text-[15px] font-heading font-semibold italic text-burgundy-700 mt-1">
                         {activeProduct.name}
                       </p>
                     )}

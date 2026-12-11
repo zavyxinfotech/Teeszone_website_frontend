@@ -10,7 +10,7 @@ import { ClientUniformShowcase } from './components/ClientUniformShowcase';
 import { AeroSoftPoloSections } from './components/AeroSoftPoloSections';
 import { CorporateUniformsSections } from './components/CorporateUniformsSections';
 import { BlankApparelSections } from './components/BlankApparelSections';
-import { Specs3DCarousel } from './components/Specs3DCarousel';
+import { SpecCardCarousel3D } from './components/SpecCardCarousel3D';
 import {
   Sparkles,
   ChevronDown,
@@ -453,19 +453,19 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
         <BlankApparelSections onQuoteClick={handleQuoteClick} />
       ) : (
         <>
-          {/* 4. BRANDING TECHNIQUES (3D CAROUSEL) & SPECIFICATIONS */}
-          <section className="py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-[#FAF7F2] via-[#FDF7F8] to-[#FAF7F2] border-y border-burgundy-100/60 overflow-x-clip">
-            <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12 lg:space-y-14">
-              {/* Full-Width 3D Perspective Card Carousel */}
-              <Specs3DCarousel
+          {/* 4. 3D SPECIFICATIONS CAROUSEL + CATEGORY SPECIFICATIONS */}
+          <section className="py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-[#FAF7F2] via-[#FDF9F6] to-[#FAF7F2] border-y border-burgundy-100/60">
+            <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-14">
+              <SpecCardCarousel3D
+                slug={slug}
                 badge={category.detailsBadge}
                 heading={category.detailsHeading}
                 subtitle={category.detailsSubtitle}
-                cards={category.brandingTechniques}
+                techniques={category.brandingTechniques}
               />
 
               {/* Category Specifications Card */}
-              <div className="max-w-4xl mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-burgundy-100 shadow-soft">
+              <div className="max-w-3xl mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-burgundy-100 shadow-soft">
                 <h3 className="font-heading font-bold text-xl text-charcoal-900 mb-4 pb-3 border-b border-burgundy-100">
                   {category.specsHeading}
                 </h3>
@@ -487,7 +487,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
                     variant="primary"
                     size="md"
                     onClick={handleQuoteClick}
-                    className="w-full sm:w-auto sm:px-10 justify-center rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-white font-medium py-3 text-sm"
+                    className="w-full justify-center rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-white font-medium py-3 text-sm"
                   >
                     {category.specsCtaText}
                   </Button>
