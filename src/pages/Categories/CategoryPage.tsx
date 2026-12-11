@@ -10,6 +10,7 @@ import { ClientUniformShowcase } from './components/ClientUniformShowcase';
 import { AeroSoftPoloSections } from './components/AeroSoftPoloSections';
 import { CorporateUniformsSections } from './components/CorporateUniformsSections';
 import { BlankApparelSections } from './components/BlankApparelSections';
+import { Specs3DCarousel } from './components/Specs3DCarousel';
 import {
   Sparkles,
   ChevronDown,
@@ -452,74 +453,44 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
         <BlankApparelSections onQuoteClick={handleQuoteClick} />
       ) : (
         <>
-          {/* 4. BRANDING TECHNIQUES & SPECIFICATIONS */}
-          <section className="py-14 sm:py-18 bg-[#FAF7F2] border-y border-burgundy-100/60">
-            <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-                {/* Left: Category Details & Customization */}
-                <div className="lg:col-span-7 space-y-6">
-                  <div>
-                    <span className="text-xs font-heading font-bold uppercase tracking-wider text-burgundy-700 bg-burgundy-50 px-3.5 py-1 rounded-full inline-block">
-                      {category.detailsBadge}
-                    </span>
-                    <h2 className="text-2xl sm:text-3xl font-heading font-bold text-charcoal-900 mt-2">
-                      {category.detailsHeading}
-                    </h2>
-                    <p className="text-sm sm:text-base text-charcoal-600 mt-1">
-                      {category.detailsSubtitle}
-                    </p>
-                  </div>
+          {/* 4. BRANDING TECHNIQUES (3D CAROUSEL) & SPECIFICATIONS */}
+          <section className="py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-[#FAF7F2] via-[#FDF7F8] to-[#FAF7F2] border-y border-burgundy-100/60 overflow-x-clip">
+            <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12 lg:space-y-14">
+              {/* Full-Width 3D Perspective Card Carousel */}
+              <Specs3DCarousel
+                badge={category.detailsBadge}
+                heading={category.detailsHeading}
+                subtitle={category.detailsSubtitle}
+                cards={category.brandingTechniques}
+              />
 
-                  <div className="space-y-4">
-                    {category.brandingTechniques.map((tech, idx) => (
-                      <div
-                        key={idx}
-                        className="bg-white rounded-2xl p-5 border border-burgundy-100/80 shadow-2xs flex items-start gap-4"
-                      >
-                        <div className="w-9 h-9 rounded-full bg-burgundy-50 flex items-center justify-center text-burgundy-700 shrink-0 mt-0.5">
-                          <Sparkles className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <h3 className="font-heading font-bold text-base text-charcoal-900">
-                            {tech.name}
-                          </h3>
-                          <p className="text-xs sm:text-sm text-charcoal-600 mt-1 leading-relaxed">
-                            {tech.description}
-                          </p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+              {/* Category Specifications Card */}
+              <div className="max-w-4xl mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-burgundy-100 shadow-soft">
+                <h3 className="font-heading font-bold text-xl text-charcoal-900 mb-4 pb-3 border-b border-burgundy-100">
+                  {category.specsHeading}
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3.5">
+                  {category.specs.map((spec, idx) => (
+                    <div key={idx} className="pb-2.5 border-b border-burgundy-50">
+                      <span className="text-xs font-heading font-semibold text-charcoal-500 block uppercase tracking-wider">
+                        {spec.label}
+                      </span>
+                      <span className="text-sm sm:text-base font-medium text-charcoal-900 block mt-0.5">
+                        {spec.value}
+                      </span>
+                    </div>
+                  ))}
                 </div>
 
-                {/* Right: Category Specifications Card */}
-                <div className="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-7 border border-burgundy-100 shadow-soft">
-                  <h3 className="font-heading font-bold text-xl text-charcoal-900 mb-4 pb-3 border-b border-burgundy-100">
-                    {category.specsHeading}
-                  </h3>
-                  <div className="space-y-3.5">
-                    {category.specs.map((spec, idx) => (
-                      <div key={idx} className="pb-2.5 border-b border-burgundy-50 last:border-none">
-                        <span className="text-xs font-heading font-semibold text-charcoal-500 block uppercase tracking-wider">
-                          {spec.label}
-                        </span>
-                        <span className="text-sm sm:text-base font-medium text-charcoal-900 block mt-0.5">
-                          {spec.value}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="mt-6 pt-4 border-t border-burgundy-100">
-                    <Button
-                      variant="primary"
-                      size="md"
-                      onClick={handleQuoteClick}
-                      className="w-full justify-center rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-white font-medium py-3 text-sm"
-                    >
-                      {category.specsCtaText}
-                    </Button>
-                  </div>
+                <div className="mt-6 pt-4 border-t border-burgundy-100">
+                  <Button
+                    variant="primary"
+                    size="md"
+                    onClick={handleQuoteClick}
+                    className="w-full sm:w-auto sm:px-10 justify-center rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-white font-medium py-3 text-sm"
+                  >
+                    {category.specsCtaText}
+                  </Button>
                 </div>
               </div>
             </div>

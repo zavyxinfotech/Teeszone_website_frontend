@@ -19,8 +19,6 @@ import {
   ArrowRight,
   Sparkles,
   AlertCircle,
-  Play,
-  Pause,
   X,
 } from 'lucide-react';
 import {
@@ -202,40 +200,20 @@ export const BlankApparelShowcase3D: React.FC = () => {
 
       <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-full flex flex-col justify-center">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-          {/* RIGHT COLUMN ON DESKTOP (Top on Mobile): Heading Above Product Image + Elliptical 3D Stage */}
-          <div className="order-1 lg:order-2 lg:col-span-6 flex flex-col items-center justify-between lg:h-[660px]">
-            {/* Section Heading Positioned Above Product Showcase Image */}
-            <div className="w-full flex items-center justify-center lg:justify-between gap-4">
+          {/* RIGHT COLUMN ON DESKTOP (Top on Mobile): Single-Line Heading Near Image + Clean 3D Stage */}
+          <div className="order-1 lg:order-2 lg:col-span-6 flex flex-col items-center justify-center lg:h-[660px] gap-2">
+            {/* Section Heading Positioned Near Product Image on One Line */}
+            <div className="w-full flex items-center justify-center">
               <h2
                 id="blank-collection-heading"
-                className="text-2xl sm:text-3xl lg:text-[36px] xl:text-[40px] font-heading font-extrabold text-charcoal-900 leading-[1.12] tracking-tight text-center lg:text-left"
+                className="text-xl sm:text-2xl lg:text-[27px] xl:text-[31px] lg:whitespace-nowrap font-heading font-extrabold text-charcoal-900 leading-tight tracking-tight text-center"
               >
                 Explore Our Blank{' '}
                 <span className="text-burgundy-700">Apparel Collection</span>
               </h2>
-
-              {/* Minimal Auto-Play Status Control */}
-              <button
-                type="button"
-                onClick={() => setIsUserPaused((p) => !p)}
-                aria-label={isUserPaused ? 'Resume automatic showcase' : 'Pause automatic showcase'}
-                className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/75 hover:bg-white text-burgundy-700 text-xs font-heading font-semibold transition-colors cursor-pointer shrink-0"
-              >
-                {isUserPaused || isHovered ? (
-                  <>
-                    <Play className="w-3.5 h-3.5 fill-current" />
-                    <span>{isUserPaused ? 'Resume' : 'Paused'}</span>
-                  </>
-                ) : (
-                  <>
-                    <Pause className="w-3.5 h-3.5" />
-                    <span>Auto</span>
-                  </>
-                )}
-              </button>
             </div>
 
-            {/* Prominent 3D Garment Stage with Elliptical Outline & Animated Glow Tracing */}
+            {/* Prominent 3D Garment Stage (No Round/Elliptical Frame) */}
             <div
               onMouseEnter={() => setIsHovered(true)}
               onMouseLeave={() => setIsHovered(false)}
@@ -250,59 +228,13 @@ export const BlankApparelShowcase3D: React.FC = () => {
                 }
               }}
               style={{ perspective: '1200px' }}
-              className="relative w-full max-w-[600px] h-[340px] sm:h-[420px] lg:h-[510px] flex items-center justify-center cursor-pointer select-none"
+              className="relative w-full max-w-[600px] h-[330px] sm:h-[410px] lg:h-[490px] flex items-center justify-center cursor-pointer select-none"
             >
               {/* Soft Ambient Radial Aura */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute w-[300px] h-[240px] sm:w-[440px] sm:h-[340px] rounded-full bg-radial from-white/95 via-[#F9E4E9]/55 to-transparent blur-2xl"
               />
-
-              {/* Subtle Elliptical Frame with Thin Outline + Slow Animated Border Glow Trace */}
-              <svg
-                viewBox="0 0 560 440"
-                className="pointer-events-none absolute inset-0 w-full h-full z-10 overflow-visible"
-                aria-hidden="true"
-              >
-                <defs>
-                  <filter id="blankEllipseGlow" x="-20%" y="-20%" width="140%" height="140%">
-                    <feGaussianBlur stdDeviation="3.5" result="blur" />
-                    <feMerge>
-                      <feMergeNode in="blur" />
-                      <feMergeNode in="SourceGraphic" />
-                    </feMerge>
-                  </filter>
-                </defs>
-                {/* Thin subtle elliptical outline */}
-                <ellipse
-                  cx="280"
-                  cy="220"
-                  rx="242"
-                  ry="178"
-                  fill="none"
-                  stroke="#80011F"
-                  strokeOpacity="0.16"
-                  strokeWidth="1.25"
-                />
-                {/* Slow animated tracing glow along the elliptical border */}
-                {!shouldReduceMotion && (
-                  <motion.ellipse
-                    cx="280"
-                    cy="220"
-                    rx="242"
-                    ry="178"
-                    fill="none"
-                    stroke="#80011F"
-                    strokeOpacity="0.55"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeDasharray="140 1190"
-                    filter="url(#blankEllipseGlow)"
-                    animate={{ strokeDashoffset: [0, -1330] }}
-                    transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
-                  />
-                )}
-              </svg>
 
               {/* Glowing Pedestal Base */}
               <div
@@ -403,36 +335,21 @@ export const BlankApparelShowcase3D: React.FC = () => {
               </AnimatePresence>
             </div>
 
-            {/* Dynamic Product Name Displayed at Bottom of Main Product Image + Subtle Pagination Dots */}
-            <div className="flex flex-col items-center gap-2 pt-1">
-              <AnimatePresence mode="wait">
-                <motion.p
-                  key={activeGroup.id}
-                  initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
-                  transition={{ duration: 0.25 }}
-                  className="text-base sm:text-lg font-heading font-extrabold text-charcoal-900 tracking-tight text-center"
-                >
-                  {activeGroup.name}
-                </motion.p>
-              </AnimatePresence>
-
-              <div className="flex items-center justify-center gap-2">
-                {BLANK_CATEGORY_GROUPS.map((grp, idx) => (
-                  <button
-                    key={grp.id}
-                    type="button"
-                    onClick={() => selectGroup(idx)}
-                    aria-label={`Select ${grp.name}`}
-                    className={`h-2 rounded-full transition-all cursor-pointer ${
-                      idx === activeGroupIndex
-                        ? 'w-6 bg-burgundy-700'
-                        : 'w-2 bg-burgundy-200 hover:bg-burgundy-400'
-                    }`}
-                  />
-                ))}
-              </div>
+            {/* Subtle Pagination Dots Below Image (No Product Name on Right) */}
+            <div className="flex items-center justify-center gap-2 pt-1">
+              {BLANK_CATEGORY_GROUPS.map((grp, idx) => (
+                <button
+                  key={grp.id}
+                  type="button"
+                  onClick={() => selectGroup(idx)}
+                  aria-label={`Select ${grp.name}`}
+                  className={`h-2 rounded-full transition-all cursor-pointer ${
+                    idx === activeGroupIndex
+                      ? 'w-6 bg-burgundy-700'
+                      : 'w-2 bg-burgundy-200 hover:bg-burgundy-400'
+                  }`}
+                />
+              ))}
             </div>
           </div>
 
@@ -448,9 +365,9 @@ export const BlankApparelShowcase3D: React.FC = () => {
                   transition={{ duration: 0.3, ease: 'easeOut' }}
                   className="space-y-5"
                 >
-                  {/* Product Category Title */}
+                  {/* Product Category Title (Italic Font Style) */}
                   <div>
-                    <h3 className="text-2xl sm:text-3xl lg:text-[32px] font-heading font-extrabold text-charcoal-900 tracking-tight leading-tight">
+                    <h3 className="text-2xl sm:text-3xl lg:text-[32px] font-heading font-extrabold italic text-charcoal-900 tracking-tight leading-tight">
                       {activeGroup.name}
                     </h3>
                     {activeProduct.name !== activeGroup.name && (
