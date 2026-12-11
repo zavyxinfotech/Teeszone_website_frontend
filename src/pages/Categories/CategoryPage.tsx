@@ -254,7 +254,11 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
               width={1024}
               height={528}
               alt={`${category.title} Hero Background`}
-              className="w-full h-full object-cover object-bottom sm:object-[80%_top] lg:object-[85%_top] pointer-events-none select-none"
+              className={`w-full h-full object-cover pointer-events-none select-none ${
+                slug === 'corporate-uniforms'
+                  ? 'object-bottom sm:object-[85%_bottom]'
+                  : 'object-bottom sm:object-[80%_top] lg:object-[85%_top]'
+              }`}
             />
           </picture>
           {/* Subtle ambient light gradient for optimal text contrast on left (desktop) */}
@@ -284,11 +288,22 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
                     : 'text-[13px] sm:text-base lg:text-[17px] text-charcoal-700 leading-snug sm:leading-relaxed max-w-xl font-normal'
                 }
               >
-                {category.overview}
+                {category.mobileOverview ? (
+                  <>
+                    <span className="sm:hidden">{category.mobileOverview}</span>
+                    <span className="hidden sm:inline">{category.overview}</span>
+                  </>
+                ) : (
+                  category.overview
+                )}
               </p>
 
               {/* Metrics on Desktop: Category-specific 4-Column Layout */}
-              <div className="hidden sm:grid grid-cols-4 gap-3 lg:gap-4 pt-2 pb-1 max-w-xl border-t border-burgundy-100/60">
+              <div
+                className={`hidden sm:grid grid-cols-4 gap-3 lg:gap-4 pt-2 pb-1 max-w-xl ${
+                  slug === 'corporate-uniforms' ? '' : 'border-t border-burgundy-100/60'
+                }`}
+              >
                 {category.heroMetrics.map((metric, idx) => {
                   const IconComp =
                     metric.icon === 'layers'
@@ -341,7 +356,11 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
             {/* Mobile View: Compact 2-Column Metrics & Action Buttons */}
             <div className="sm:hidden col-span-1 space-y-2 pt-0.5">
               {/* Compact 2x2 Metrics Grid */}
-              <div className="grid grid-cols-2 gap-x-2.5 gap-y-1.5 py-1.5 border-y border-burgundy-100/60">
+              <div
+                className={`grid grid-cols-2 gap-x-2.5 gap-y-1.5 py-1.5 ${
+                  slug === 'corporate-uniforms' ? '' : 'border-y border-burgundy-100/60'
+                }`}
+              >
                 {category.heroMetrics.map((metric, idx) => {
                   const IconComp =
                     metric.icon === 'layers'

@@ -22,6 +22,7 @@ export interface CategoryDetail {
   primaryCtaText: string;
   secondaryCtaText: string;
   overview: string;
+  mobileOverview?: string;
   detailsBadge: string;
   detailsHeading: string;
   detailsSubtitle: string;
@@ -155,6 +156,8 @@ export const categoryDetails: Record<ProductCategory, CategoryDetail> = {
     secondaryCtaText: 'Explore Customization Options',
     overview:
       'TeesZone manufactures custom corporate uniforms, branded polo T-shirts and professional workwear for businesses, offices, hospitality teams and organizations. Choose suitable fabrics, garment styles, colours and branding options to create a consistent professional identity across your workforce.',
+    mobileOverview:
+      'Custom corporate uniforms and branded polo T-shirts for offices, hospitality, retail, and teams. Bulk workwear manufacturing with custom branding.',
     detailsBadge: 'CORPORATE UNIFORM WORKFLOW',
     detailsHeading: 'Applications, Ordering & Sample Approval',
     detailsSubtitle:
@@ -246,6 +249,8 @@ export const categoryDetails: Record<ProductCategory, CategoryDetail> = {
     secondaryCtaText: 'Explore Blank Apparel',
     overview:
       'Explore TeesZone blank apparel for clothing brands, resellers, print businesses and private-label projects. Choose from ready-stock and make-to-order garments across multiple styles, fabrics, GSM options, colours and sizes for bulk purchasing and garment customization.',
+    mobileOverview:
+      'Wholesale blank T-shirts, polos, and apparel for brands and resellers. Multiple fabrics, GSM options, and colours for bulk garment sourcing.',
     detailsBadge: 'WHOLESALE BLANK DETAILS',
     detailsHeading: 'Garment Range, Fabric & Packing',
     detailsSubtitle:
@@ -333,6 +338,8 @@ export const categoryDetails: Record<ProductCategory, CategoryDetail> = {
     secondaryCtaText: 'Check Event Timeline',
     overview:
       'TeesZone supplies promotional and event T-shirts for conferences, brand activations, marathons and corporate gatherings. Share your preferred fabric options, printing methods, quantity requirements and event deadlines so we can confirm availability-dependent production and delivery schedules.',
+    mobileOverview:
+      'Custom promotional T-shirts for events, conferences, and campaigns. Choose fabrics, colours, and printing methods for bulk event apparel.',
     detailsBadge: 'EVENT APPAREL OPTIONS',
     detailsHeading: 'Fabrics, Printing & Event Scheduling',
     detailsSubtitle:
@@ -420,6 +427,8 @@ export const categoryDetails: Record<ProductCategory, CategoryDetail> = {
     secondaryCtaText: 'Enquire About Repeat Orders',
     overview:
       'TeesZone provides school and institutional apparel designed for educational campuses, colleges and academies. From house-colour T-shirts and collared polos to institutional branding, multi-age size ranges and repeat-order coordination, specifications are confirmed directly with your institution.',
+    mobileOverview:
+      'Custom school uniforms, institutional T-shirts, and branded apparel for schools and colleges. Custom colours, sizing, and repeat-order support.',
     detailsBadge: 'INSTITUTIONAL UNIFORM DETAILS',
     detailsHeading: 'Uniform Types, Sizing & Repeat Orders',
     detailsSubtitle:
@@ -507,6 +516,8 @@ export const categoryDetails: Record<ProductCategory, CategoryDetail> = {
     secondaryCtaText: 'Enquire About Team Kits',
     overview:
       'TeesZone supplies custom sportswear and team uniforms for sports academies, schools, colleges, clubs and corporate tournaments. Choose breathable performance fabrics, garment types, athletic or relaxed fits and team branding options, with exact GSM and MOQ confirmed upon enquiry.',
+    mobileOverview:
+      'Custom sportswear, athletic T-shirts, and team uniforms for clubs and tournaments. Performance fabrics with custom branding for bulk team orders.',
     detailsBadge: 'SPORTSWEAR SPECIFICATIONS',
     detailsHeading: 'Performance Fabrics, Fit & Team Branding',
     detailsSubtitle:
