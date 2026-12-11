@@ -235,25 +235,48 @@ export const AeroSoftColoursSection: React.FC<AeroSoftColoursSectionProps> = ({
     };
   }, [rawProgress, shouldReduceMotion, updateScrollProgress]);
 
-  // Light-tinted section background derived from the active/hovered colour (8% tint over #FFFDF9)
-  const tintedBackground = `color-mix(in srgb, ${displayColour.swatchHex} 8%, #FFFDF9 92%)`;
+  // Dynamic section background and subtle border glow reflecting the selected colour
+  const tintedBackground = `color-mix(in srgb, ${displayColour.swatchHex} 18%, #FFFDF9 82%)`;
+  const borderGlowStyle = {
+    backgroundColor: tintedBackground,
+    boxShadow: `inset 0 0 56px color-mix(in srgb, ${displayColour.swatchHex} 22%, transparent)`,
+    borderColor: `color-mix(in srgb, ${displayColour.swatchHex} 38%, transparent)`,
+  };
 
   return (
     <section
       ref={sectionRef}
       id="aerosoft-colours"
       aria-labelledby="aerosoft-colours-heading"
-      style={{ backgroundColor: tintedBackground }}
-      className="relative py-12 sm:py-16 lg:py-20 border-y border-burgundy-100/60 transition-colors duration-500 overflow-hidden select-none"
+      style={borderGlowStyle}
+      className="relative py-14 sm:py-16 lg:py-20 lg:min-h-[calc(100svh-72px)] flex items-center border-y transition-all duration-500 overflow-hidden select-none"
     >
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Subtle Top & Bottom Border Shine Reflecting Selected Colour */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] transition-all duration-500"
+        style={{
+          background: `linear-gradient(90deg, transparent 5%, ${displayColour.swatchHex}99 50%, transparent 95%)`,
+          boxShadow: `0 0 18px ${displayColour.swatchHex}66`,
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] transition-all duration-500"
+        style={{
+          background: `linear-gradient(90deg, transparent 5%, ${displayColour.swatchHex}99 50%, transparent 95%)`,
+          boxShadow: `0 0 18px ${displayColour.swatchHex}66`,
+        }}
+      />
+
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center">
           {/* ========================================================================
-              DESKTOP FAN (lg+): Prominent Physical 20-Colour Peacock Fan on Left (No Center Logo)
+              DESKTOP FAN (lg+): Expanded Prominent Physical 20-Colour Peacock Fan on Left
               ======================================================================== */}
-          <div className="hidden lg:flex lg:col-span-6 justify-center items-end pt-4 pb-2">
+          <div className="hidden lg:flex lg:col-span-6 justify-center items-end pt-8 pb-4">
             <div
-              className="relative w-[540px] xl:w-[620px] h-[280px] xl:h-[320px] flex items-end justify-center"
+              className="relative w-[560px] xl:w-[640px] h-[320px] xl:h-[360px] flex items-end justify-center lg:scale-110 xl:scale-[1.18] origin-bottom"
               style={{ perspective: '1200px' }}
               role="list"
               aria-label="20 AeroSoft Polo T-Shirt Colours"

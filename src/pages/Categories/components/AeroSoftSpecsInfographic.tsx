@@ -429,55 +429,6 @@ export const AeroSoftSpecsInfographic: React.FC<AeroSoftSpecsInfographicProps> =
                 fill="#80011F"
                 opacity="0.88"
               />
-              {/* Subtle vertical connector anchor lines linking specs above and branding below */}
-              <motion.line
-                x1="125"
-                y1="6"
-                x2="145"
-                y2="46"
-                stroke="#80011F"
-                strokeWidth="1.2"
-                strokeOpacity="0.45"
-                initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
-                animate={isRevealed ? { pathLength: 1 } : { pathLength: 0 }}
-                transition={{ duration: 0.5, delay: 0.35 }}
-              />
-              <motion.line
-                x1="375"
-                y1="6"
-                x2="352"
-                y2="46"
-                stroke="#80011F"
-                strokeWidth="1.2"
-                strokeOpacity="0.45"
-                initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
-                animate={isRevealed ? { pathLength: 1 } : { pathLength: 0 }}
-                transition={{ duration: 0.5, delay: 0.4 }}
-              />
-              <motion.line
-                x1="145"
-                y1="176"
-                x2="125"
-                y2="214"
-                stroke="#80011F"
-                strokeWidth="1.2"
-                strokeOpacity="0.45"
-                initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
-                animate={isRevealed ? { pathLength: 1 } : { pathLength: 0 }}
-                transition={{ duration: 0.5, delay: 0.45 }}
-              />
-              <motion.line
-                x1="352"
-                y1="176"
-                x2="375"
-                y2="214"
-                stroke="#80011F"
-                strokeWidth="1.2"
-                strokeOpacity="0.45"
-                initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
-                animate={isRevealed ? { pathLength: 1 } : { pathLength: 0 }}
-                transition={{ duration: 0.5, delay: 0.5 }}
-              />
             </svg>
 
             <motion.div

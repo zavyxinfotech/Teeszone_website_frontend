@@ -95,43 +95,6 @@ export const AeroSoftFabricShowcase: React.FC = () => {
       aria-labelledby="aerosoft-features-heading"
       className="relative w-full py-8 sm:py-10 lg:py-12 lg:min-h-[680px] flex flex-col justify-center overflow-hidden bg-gradient-to-b from-[#FAF7F2] via-[#FFFDF9] to-[#FAF6F4] border-y border-burgundy-100/60 select-none"
     >
-      {/* Subtle Decorative Burgundy Wave Corners Matching Reference & TeesZone Theme */}
-      <div
-        className="absolute inset-x-0 bottom-0 h-20 sm:h-28 lg:h-32 pointer-events-none overflow-hidden z-[1]"
-        aria-hidden="true"
-      >
-        <svg
-          viewBox="0 0 1440 160"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="w-full h-full"
-          preserveAspectRatio="none"
-        >
-          <defs>
-            <linearGradient id="aeroWaveLeft" x1="0" y1="80" x2="620" y2="160" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#650119" />
-              <stop offset="60%" stopColor="#80011F" />
-              <stop offset="100%" stopColor="#80011F" stopOpacity="0" />
-            </linearGradient>
-            <linearGradient id="aeroWaveRight" x1="1440" y1="60" x2="780" y2="160" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#5C0015" />
-              <stop offset="55%" stopColor="#80011F" />
-              <stop offset="100%" stopColor="#80011F" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M0,78 C190,46 390,124 680,160 L0,160 Z"
-            fill="url(#aeroWaveLeft)"
-            fillOpacity="0.92"
-          />
-          <path
-            d="M1440,54 C1210,72 1030,136 740,160 L1440,160 Z"
-            fill="url(#aeroWaveRight)"
-            fillOpacity="0.92"
-          />
-        </svg>
-      </div>
-
       {/* Subtle Ambient Soft Pink Center Glow Behind Product */}
       <div
         className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[460px] lg:w-[560px] h-[340px] sm:h-[460px] lg:h-[560px] rounded-full bg-[radial-gradient(circle,rgba(128,1,31,0.08)_0%,rgba(248,221,227,0.22)_42%,transparent_72%)] pointer-events-none z-0"
@@ -569,37 +532,37 @@ export const AeroSoftFabricShowcase: React.FC = () => {
               aria-hidden="true"
             >
               <motion.path
-                d="M 226 95 Q 272 95 316 142"
+                d="M 188 86 Q 260 94 334 168"
                 stroke="#80011F"
                 strokeWidth="1.4"
-                strokeOpacity="0.55"
+                strokeOpacity="0.6"
                 initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
                 animate={isRevealed ? { pathLength: 1 } : { pathLength: 0 }}
                 transition={{ duration: 0.6, delay: 0.7 }}
               />
               <motion.path
-                d="M 226 275 Q 275 275 318 312"
+                d="M 188 278 Q 260 282 336 286"
                 stroke="#80011F"
                 strokeWidth="1.4"
-                strokeOpacity="0.55"
+                strokeOpacity="0.6"
                 initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
                 animate={isRevealed ? { pathLength: 1 } : { pathLength: 0 }}
                 transition={{ duration: 0.6, delay: 0.8 }}
               />
               <motion.path
-                d="M 486 142 Q 530 95 574 95"
+                d="M 466 168 Q 540 94 612 86"
                 stroke="#80011F"
                 strokeWidth="1.4"
-                strokeOpacity="0.55"
+                strokeOpacity="0.6"
                 initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
                 animate={isRevealed ? { pathLength: 1 } : { pathLength: 0 }}
                 transition={{ duration: 0.6, delay: 0.75 }}
               />
               <motion.path
-                d="M 490 282 Q 540 250 574 275"
+                d="M 464 286 Q 540 282 612 278"
                 stroke="#80011F"
                 strokeWidth="1.4"
-                strokeOpacity="0.55"
+                strokeOpacity="0.6"
                 initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
                 animate={isRevealed ? { pathLength: 1 } : { pathLength: 0 }}
                 transition={{ duration: 0.6, delay: 0.85 }}
@@ -626,9 +589,9 @@ export const AeroSoftFabricShowcase: React.FC = () => {
 
             {/* Center Column: Floating 3D Shirt + Pedestal + Orbit Ring + Fabric Circle */}
             <div className="relative flex flex-col items-center justify-end min-h-[268px] min-[380px]:min-h-[296px] sm:min-h-[380px]">
-              {/* Back Aura & Elliptical Orbit (Centered Proportionately Behind Shirt) */}
+              {/* Back Aura & Elliptical Orbit (Centered Proportionately Behind Shirt Torso) */}
               <div
-                className="absolute left-1/2 top-[43%] -translate-x-1/2 -translate-y-1/2 w-[124px] min-[380px]:w-[144px] sm:w-[228px] h-[124px] min-[380px]:h-[144px] sm:h-[228px] pointer-events-none z-[5]"
+                className="absolute left-1/2 top-[53%] sm:top-[51%] -translate-x-1/2 -translate-y-1/2 w-[124px] min-[380px]:w-[144px] sm:w-[228px] h-[124px] min-[380px]:h-[144px] sm:h-[228px] pointer-events-none z-[5]"
                 aria-hidden="true"
               >
                 <div className="w-full h-full rounded-full bg-gradient-to-br from-[#DA97A3]/85 via-[#A53B52]/90 to-[#78021E] shadow-[0_12px_28px_rgba(128,1,31,0.2)]" />
@@ -734,7 +697,7 @@ export const AeroSoftFabricShowcase: React.FC = () => {
 
               {/* Front Orbit Passing Lower Waist */}
               <div
-                className="absolute left-1/2 top-[43%] -translate-x-1/2 -translate-y-1/2 w-[124px] min-[380px]:w-[144px] sm:w-[228px] h-[124px] min-[380px]:h-[144px] sm:h-[228px] pointer-events-none z-[22]"
+                className="absolute left-1/2 top-[53%] sm:top-[51%] -translate-x-1/2 -translate-y-1/2 w-[124px] min-[380px]:w-[144px] sm:w-[228px] h-[124px] min-[380px]:h-[144px] sm:h-[228px] pointer-events-none z-[22]"
                 style={{ clipPath: 'inset(52% -15% -15% -15%)' }}
                 aria-hidden="true"
               >

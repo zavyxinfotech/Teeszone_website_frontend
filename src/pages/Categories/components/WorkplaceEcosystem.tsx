@@ -158,26 +158,26 @@ const PetalNode: React.FC<PetalNodeProps> = ({
                 y: offsetY,
               }
         }
-        whileHover={shouldReduceMotion ? undefined : { y: -4, scale: 1.04 }}
+        whileHover={shouldReduceMotion ? undefined : { y: -3, scale: 1.04 }}
         transition={{ duration: 0.25, ease: 'easeOut' }}
         className={`group relative flex flex-col items-center justify-center text-center select-none ${
-          isMobile ? 'w-[120px] h-[88px] px-2.5' : 'w-[168px] h-[122px] px-4'
+          isMobile ? 'w-[122px] h-[86px] px-2' : 'w-[172px] h-[118px] px-4'
         }`}
       >
-        {/* Organic Radial Wedge / Petal SVG Shape oriented along the spoke */}
+        {/* Organic Radial Sector Wedge SVG Shape matching Reference Image */}
         <svg
-          viewBox="0 0 180 132"
+          viewBox="0 0 180 128"
           className="absolute inset-0 w-full h-full overflow-visible pointer-events-none drop-shadow-[0_12px_26px_rgba(32,12,18,0.12)] group-hover:drop-shadow-[0_18px_34px_rgba(128,1,31,0.18)] transition-all duration-300"
           style={{
-            transform: `rotate(${node.angleDeg * 0.65}deg)`,
+            transform: `rotate(${node.angleDeg * 0.85}deg)`,
           }}
           aria-hidden="true"
         >
           <path
-            d="M 28 30 C 20 14, 34 4, 52 6 L 146 14 C 166 16, 176 32, 174 52 L 170 84 C 168 106, 154 122, 134 124 L 46 126 C 28 126, 16 112, 22 94 Z"
+            d="M 22 36 C 18 20, 32 8, 52 10 L 146 6 C 168 6, 178 24, 176 48 L 174 80 C 172 104, 160 122, 138 122 L 50 118 C 30 116, 18 102, 22 86 Z"
             fill="#FFFFFF"
             stroke="#F3DFE4"
-            strokeWidth="1.5"
+            strokeWidth="1.25"
           />
         </svg>
 
@@ -236,21 +236,21 @@ export const WorkplaceEcosystem: React.FC = () => {
   const glowOpacity = useTransform(reveal, [0.08, 0.52], [0.18, 0.75]);
   const glowScale = useTransform(reveal, [0.08, 0.52], [0.82, 1.05]);
 
-  // Desktop SVG coordinate space: 720 x 580 (larger, balanced within desktop viewport)
-  const dW = 720;
-  const dH = 580;
+  // Desktop SVG coordinate space: 660 x 540 (cards tightly arranged around central arc)
+  const dW = 660;
+  const dH = 540;
   const dCx = 165;
-  const dCy = 290;
-  const dArcR = 176;
-  const dCardR = 328;
+  const dCy = 270;
+  const dArcR = 148;
+  const dCardR = 258;
 
-  // Mobile SVG coordinate space: 360 x 460
+  // Mobile SVG coordinate space: 360 x 440
   const mW = 360;
-  const mH = 460;
-  const mCx = 68;
-  const mCy = 230;
-  const mArcR = 104;
-  const mCardR = 204;
+  const mH = 440;
+  const mCx = 74;
+  const mCy = 220;
+  const mArcR = 94;
+  const mCardR = 180;
 
   return (
     <section
@@ -354,17 +354,7 @@ export const WorkplaceEcosystem: React.FC = () => {
                 className="absolute inset-0 w-full h-full pointer-events-none overflow-visible"
                 aria-hidden="true"
               >
-                {/* Soft outer dotted guide arc */}
-                <path
-                  d={describeArc(dCx, dCy, dArcR + 26, -72, 72)}
-                  fill="none"
-                  stroke="#80011F"
-                  strokeOpacity="0.16"
-                  strokeWidth="1.5"
-                  strokeDasharray="4 6"
-                />
-
-                {/* Main progressive burgundy curved arc */}
+                {/* Main progressive burgundy curved arc (No dotted connectors) */}
                 <motion.path
                   d={describeArc(dCx, dCy, dArcR, -67, 67)}
                   fill="none"
@@ -374,29 +364,17 @@ export const WorkplaceEcosystem: React.FC = () => {
                   style={{ pathLength: shouldReduceMotion ? 1 : arcLength }}
                 />
 
-                {/* Segmented pointer spokes aligned straight to each wedge center */}
+                {/* Circular anchor ring nodes on the arc */}
                 {ECOSYSTEM_NODES.map((node) => {
                   const rad = (node.angleDeg * Math.PI) / 180;
                   const ax = dCx + dArcR * Math.cos(rad);
                   const ay = dCy + dArcR * Math.sin(rad);
-                  const bx = dCx + (dCardR - 72) * Math.cos(rad);
-                  const by = dCy + (dCardR - 72) * Math.sin(rad);
 
                   return (
                     <motion.g
                       key={node.id}
                       style={{ opacity: shouldReduceMotion ? 1 : spokeOpacity }}
                     >
-                      <line
-                        x1={ax}
-                        y1={ay}
-                        x2={bx}
-                        y2={by}
-                        stroke="#80011F"
-                        strokeOpacity="0.4"
-                        strokeWidth="2"
-                        strokeDasharray="3.5 4.5"
-                      />
                       <circle
                         cx={ax}
                         cy={ay}
@@ -452,20 +430,12 @@ export const WorkplaceEcosystem: React.FC = () => {
             </div>
 
             {/* MOBILE RADIAL ECOSYSTEM (< sm) */}
-            <div className="sm:hidden relative w-full max-w-[360px] mx-auto aspect-[360/460]">
+            <div className="sm:hidden relative w-full max-w-[360px] mx-auto aspect-[360/440]">
               <svg
                 viewBox={`0 0 ${mW} ${mH}`}
                 className="absolute inset-0 w-full h-full pointer-events-none overflow-visible"
                 aria-hidden="true"
               >
-                <path
-                  d={describeArc(mCx, mCy, mArcR + 14, -72, 72)}
-                  fill="none"
-                  stroke="#80011F"
-                  strokeOpacity="0.16"
-                  strokeWidth="1.25"
-                  strokeDasharray="3 5"
-                />
                 <motion.path
                   d={describeArc(mCx, mCy, mArcR, -67, 67)}
                   fill="none"
@@ -479,24 +449,12 @@ export const WorkplaceEcosystem: React.FC = () => {
                   const rad = (node.angleDeg * Math.PI) / 180;
                   const ax = mCx + mArcR * Math.cos(rad);
                   const ay = mCy + mArcR * Math.sin(rad);
-                  const bx = mCx + (mCardR - 48) * Math.cos(rad);
-                  const by = mCy + (mCardR - 48) * Math.sin(rad);
 
                   return (
                     <motion.g
                       key={node.id}
                       style={{ opacity: shouldReduceMotion ? 1 : spokeOpacity }}
                     >
-                      <line
-                        x1={ax}
-                        y1={ay}
-                        x2={bx}
-                        y2={by}
-                        stroke="#80011F"
-                        strokeOpacity="0.4"
-                        strokeWidth="1.5"
-                        strokeDasharray="2.5 3.5"
-                      />
                       <circle
                         cx={ax}
                         cy={ay}
