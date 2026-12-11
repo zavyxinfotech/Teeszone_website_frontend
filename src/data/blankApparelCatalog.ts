@@ -44,36 +44,50 @@ export interface BlankApparelProduct {
 export const BLANK_CATEGORY_GROUPS: {
   id: BlankCategoryGroupId;
   name: string;
+  shortLabel: string;
+  image: string;
   description: string;
 }[] = [
   {
     id: 'mens-round-neck',
     name: "Men's Round Neck T-Shirts",
+    shortLabel: "Men's Round Neck",
+    image: '/assets/images/blank-catalog/mens-round-neck.webp',
     description: '180 GSM, 200 GSM, 200 GSM Stretch half sleeve & 180 GSM full sleeve blanks.',
   },
   {
     id: 'mens-oversized',
     name: "Men's Oversized T-Shirts",
+    shortLabel: "Men's Oversized",
+    image: '/assets/images/blank-catalog/mens-oversized.webp',
     description: '200 GSM single jersey and 240–250 GSM French Terry drop-shoulder tees.',
   },
   {
     id: 'womens-round-neck',
     name: "Women's Round Neck T-Shirts",
+    shortLabel: "Women's Round Neck",
+    image: '/assets/images/blank-catalog/womens-round-neck.webp',
     description: '180 GSM compact cotton single jersey tees in 8 ready-stock colours.',
   },
   {
     id: 'kids-round-neck',
     name: "Kids' Round Neck T-Shirts",
+    shortLabel: "Kids' Round Neck",
+    image: '/assets/images/blank-catalog/kids-round-neck.webp',
     description: '180 GSM compact cotton half sleeve tees for ages 3–12 years.',
   },
   {
     id: 'mens-polo',
     name: "Men's Polo T-Shirts",
+    shortLabel: "Men's Polo",
+    image: '/assets/images/blank-catalog/mens-polo.webp',
     description: '240 GSM pique cotton, 230–240 GSM stretch pique & 200 GSM Mars micro poly.',
   },
   {
     id: 'unisex-hoodies',
     name: 'Unisex Hoodies',
+    shortLabel: 'Unisex Hoodies',
+    image: '/assets/images/blank-catalog/unisex-hoodies.webp',
     description: '325 GSM 100% combed cotton and 360–370 GSM brushed fleece hoodies.',
   },
 ];
