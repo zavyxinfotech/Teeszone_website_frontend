@@ -5,12 +5,12 @@ import { trackEvent } from '@/utils/analytics';
 import { categoryDetails, CategoryDetail } from '@/data/categoryDetails';
 import { ProductCategory } from '@/data/products';
 import { QuoteCTA } from '@/components/sections/QuoteCTA';
-import { Button } from '@/components/common/Button';
 import { ClientUniformShowcase } from './components/ClientUniformShowcase';
 import { AeroSoftPoloSections } from './components/AeroSoftPoloSections';
 import { CorporateUniformsSections } from './components/CorporateUniformsSections';
 import { BlankApparelSections } from './components/BlankApparelSections';
 import { SpecCardCarousel3D } from './components/SpecCardCarousel3D';
+import { CategoryDetails3DSection } from './components/CategoryDetails3DSection';
 import {
   Sparkles,
   ChevronDown,
@@ -453,47 +453,28 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
         <BlankApparelSections onQuoteClick={handleQuoteClick} />
       ) : (
         <>
-          {/* 4. 3D SPECIFICATIONS CAROUSEL + CATEGORY SPECIFICATIONS */}
-          <section className="w-full overflow-x-clip bg-gradient-to-b from-[#FAF7F2] via-[#FDF9F6] to-[#FAF7F2] border-y border-burgundy-100/60">
-            <SpecCardCarousel3D
-              slug={slug}
-              badge={category.detailsBadge}
-              heading={category.detailsHeading}
-              subtitle={category.detailsSubtitle}
-              techniques={category.brandingTechniques}
-            />
-
-            {/* Category Specifications Card */}
-            <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 xl:px-20 pb-12 sm:pb-16 lg:pb-20 pt-4">
-              <div className="max-w-4xl mx-auto bg-white/95 rounded-3xl p-6 sm:p-8 lg:p-10 border border-[#D4AF37]/30 shadow-[0_14px_38px_-12px_rgba(128,0,32,0.1)]">
-                <h3 className="font-heading font-bold text-xl text-charcoal-900 mb-4 pb-3 border-b border-burgundy-100">
-                  {category.specsHeading}
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3.5">
-                  {category.specs.map((spec, idx) => (
-                    <div key={idx} className="pb-2.5 border-b border-burgundy-50">
-                      <span className="text-xs font-heading font-semibold text-charcoal-500 block uppercase tracking-wider">
-                        {spec.label}
-                      </span>
-                      <span className="text-sm sm:text-base font-medium text-charcoal-900 block mt-0.5">
-                        {spec.value}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-burgundy-100">
-                  <Button
-                    variant="primary"
-                    size="md"
-                    onClick={handleQuoteClick}
-                    className="w-full justify-center rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-white font-medium py-3 text-sm"
-                  >
-                    {category.specsCtaText}
-                  </Button>
-                </div>
-              </div>
+          {/* 4. 3D SPECIFICATIONS CAROUSEL */}
+          <section className="py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-[#FAF7F2] via-[#FDF9F6] to-[#FAF7F2] border-t border-burgundy-100/60">
+            <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+              <SpecCardCarousel3D
+                slug={slug}
+                badge={category.detailsBadge}
+                heading={category.detailsHeading}
+                subtitle={category.detailsSubtitle}
+                techniques={category.brandingTechniques}
+              />
             </div>
+          </section>
+
+          {/* 5. CINEMATIC 3D CATEGORY DETAILS */}
+          <section className="w-full bg-gradient-to-b from-[#FAF7F2] via-[#FDF9F6] to-[#FAF7F2] border-y border-burgundy-100/60">
+            <CategoryDetails3DSection
+              slug={slug}
+              heading={category.specsHeading}
+              specs={category.specs}
+              ctaText={category.specsCtaText}
+              onCtaClick={handleQuoteClick}
+            />
           </section>
 
           {/* 6. FREQUENTLY ASKED QUESTIONS */}
