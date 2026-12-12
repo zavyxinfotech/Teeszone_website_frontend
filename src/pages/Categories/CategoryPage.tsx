@@ -454,18 +454,18 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
       ) : (
         <>
           {/* 4. 3D SPECIFICATIONS CAROUSEL + CATEGORY SPECIFICATIONS */}
-          <section className="py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-[#FAF7F2] via-[#FDF9F6] to-[#FAF7F2] border-y border-burgundy-100/60">
-            <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-14">
-              <SpecCardCarousel3D
-                slug={slug}
-                badge={category.detailsBadge}
-                heading={category.detailsHeading}
-                subtitle={category.detailsSubtitle}
-                techniques={category.brandingTechniques}
-              />
+          <section className="w-full overflow-x-clip bg-gradient-to-b from-[#FAF7F2] via-[#FDF9F6] to-[#FAF7F2] border-y border-burgundy-100/60">
+            <SpecCardCarousel3D
+              slug={slug}
+              badge={category.detailsBadge}
+              heading={category.detailsHeading}
+              subtitle={category.detailsSubtitle}
+              techniques={category.brandingTechniques}
+            />
 
-              {/* Category Specifications Card */}
-              <div className="max-w-3xl mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-burgundy-100 shadow-soft">
+            {/* Category Specifications Card */}
+            <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 xl:px-20 pb-12 sm:pb-16 lg:pb-20 pt-4">
+              <div className="max-w-4xl mx-auto bg-white/95 rounded-3xl p-6 sm:p-8 lg:p-10 border border-[#D4AF37]/30 shadow-[0_14px_38px_-12px_rgba(128,0,32,0.1)]">
                 <h3 className="font-heading font-bold text-xl text-charcoal-900 mb-4 pb-3 border-b border-burgundy-100">
                   {category.specsHeading}
                 </h3>
