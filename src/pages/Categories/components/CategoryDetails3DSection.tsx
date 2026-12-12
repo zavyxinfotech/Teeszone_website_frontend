@@ -7,17 +7,7 @@ import {
   useScroll,
   useSpring,
 } from 'framer-motion';
-import {
-  Calendar,
-  Clock,
-  Layers,
-  Package,
-  Ruler,
-  ShieldCheck,
-  Shirt,
-  Sparkles,
-  Users,
-} from 'lucide-react';
+import { Clock, Layers, ShieldCheck, Shirt, Sparkles, Users } from 'lucide-react';
 import { ProductCategory } from '@/data/products';
 import { Button } from '@/components/common/Button';
 
@@ -38,16 +28,6 @@ function getLayerIcons(slug: ProductCategory) {
   if (slug === 'sports-academics') return [Sparkles, Shirt, Users] as const;
   if (slug === 'school') return [Shirt, ShieldCheck, Layers] as const;
   return [Layers, Sparkles, Clock] as const;
-}
-
-function getSpecIcons(slug: ProductCategory) {
-  if (slug === 'sports-academics') {
-    return [Sparkles, Shirt, Ruler, Users, Package] as const;
-  }
-  if (slug === 'school') {
-    return [Shirt, ShieldCheck, Ruler, Layers, Calendar] as const;
-  }
-  return [Layers, Sparkles, Package, Calendar, Clock] as const;
 }
 
 const LAYER_STYLES = [
@@ -120,15 +100,12 @@ export const CategoryDetails3DSection: React.FC<CategoryDetails3DSectionProps> =
     setProgressIndex(clamped * maxIndex);
   });
 
-  const activeIndex = shouldReduceMotion
-    ? Math.min(maxIndex, Math.round(progressIndex))
-    : Math.min(maxIndex, Math.max(0, Math.round(progressIndex)));
+  const activeIndex = Math.min(maxIndex, Math.max(0, Math.round(progressIndex)));
 
   const activeLayer =
     maxIndex > 0 ? Math.min(2, Math.floor((activeIndex / maxIndex) * 2.99)) : 0;
 
   const layerIcons = getLayerIcons(slug);
-  const specIcons = getSpecIcons(slug);
 
   const handleSelectCard = (targetIdx: number) => {
     if (shouldReduceMotion || !trackRef.current || maxIndex === 0) {
@@ -168,9 +145,6 @@ export const CategoryDetails3DSection: React.FC<CategoryDetails3DSectionProps> =
                   <div className="w-10 h-10 rounded-xl bg-burgundy-50 text-burgundy-700 flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="text-xs font-heading font-semibold uppercase tracking-wider text-charcoal-700">
-                    Layer 0{i + 1}
-                  </span>
                 </div>
               ))}
             </div>
@@ -178,30 +152,24 @@ export const CategoryDetails3DSection: React.FC<CategoryDetails3DSectionProps> =
 
           <div className="lg:col-span-7 space-y-3">
             {specs.map((spec, idx) => {
-              const Icon = specIcons[idx % specIcons.length];
               const isSelected = idx === activeIndex;
               return (
                 <button
                   key={spec.label}
                   type="button"
                   onClick={() => handleSelectCard(idx)}
-                  className={`w-full text-left rounded-2xl p-4 sm:p-5 border transition-colors flex items-start gap-4 ${
+                  className={`w-full text-left rounded-2xl p-4 sm:p-5 border transition-colors ${
                     isSelected
-                      ? 'bg-white border-burgundy-700 ring-1 ring-[#D4AF37]/60 shadow-soft'
+                      ? 'bg-white border-burgundy-700 ring-1 ring-[#D4AF37]/60'
                       : 'bg-white/80 border-burgundy-100 hover:bg-white'
                   }`}
                 >
-                  <div className="w-10 h-10 rounded-xl bg-burgundy-50 text-burgundy-700 flex items-center justify-center shrink-0">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-heading font-bold uppercase tracking-wider text-burgundy-700 block">
-                      {spec.label}
-                    </span>
-                    <span className="text-sm sm:text-base font-medium text-charcoal-900 block mt-1">
-                      {spec.value}
-                    </span>
-                  </div>
+                  <span className="text-xs font-heading font-bold uppercase tracking-wider text-burgundy-700 block">
+                    {spec.label}
+                  </span>
+                  <span className="text-sm sm:text-base font-medium text-charcoal-900 block mt-1">
+                    {spec.value}
+                  </span>
                 </button>
               );
             })}
@@ -213,7 +181,7 @@ export const CategoryDetails3DSection: React.FC<CategoryDetails3DSectionProps> =
             variant="primary"
             size="md"
             onClick={onCtaClick}
-            className="w-full sm:w-auto min-w-[260px] justify-center rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-white font-medium py-3.5 px-8 text-sm shadow-soft"
+            className="w-full sm:w-auto min-w-[260px] justify-center rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-white font-medium py-3.5 px-8 text-sm"
           >
             {ctaText}
           </Button>
@@ -233,7 +201,7 @@ export const CategoryDetails3DSection: React.FC<CategoryDetails3DSectionProps> =
       {/* Sticky Full-Viewport Composition */}
       <div
         ref={stageRef}
-        className="sticky top-[68px] lg:top-[76px] w-full min-h-[calc(100svh-76px)] flex items-center py-6 sm:py-8 lg:py-10 overflow-x-clip"
+        className="sticky top-[64px] md:top-[72px] lg:top-[76px] w-full min-h-[calc(100svh-76px)] flex items-center py-5 sm:py-7 lg:py-10 pb-8 sm:pb-10 overflow-x-clip"
       >
         {/* Subtle Ambient Burgundy & Gold Atmosphere */}
         <div
@@ -245,66 +213,72 @@ export const CategoryDetails3DSection: React.FC<CategoryDetails3DSectionProps> =
         </div>
 
         <div className="relative z-10 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Section Heading (No Badge) */}
-          <div className="mb-4 sm:mb-6 lg:mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+          {/* Section Heading (No Badge, No Count Indicator) */}
+          <div className="mb-3 sm:mb-5 lg:mb-8">
             <h2 className="text-2xl sm:text-3xl lg:text-[38px] font-heading font-extrabold text-charcoal-900 tracking-tight leading-tight">
               {heading}
             </h2>
-            <span className="text-xs font-heading font-semibold uppercase tracking-widest text-burgundy-700/80">
-              {String(activeIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-            </span>
           </div>
 
           {/* Two-Column Composition */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-center">
-            {/* LEFT: Layered 3D Floating Glass Cards */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-5 lg:gap-8 items-center">
+            {/* LEFT: Layered 3D Floating Glass Cards (Synchronized with Right Active Card) */}
             <div className="lg:col-span-5 flex items-center justify-center relative">
               <div
-                className="relative w-[220px] h-[175px] sm:w-[270px] sm:h-[220px] lg:w-[340px] lg:h-[320px] flex items-center justify-center select-none"
+                className="relative w-[210px] h-[155px] sm:w-[260px] sm:h-[200px] md:w-[290px] md:h-[225px] lg:w-[340px] lg:h-[320px] flex items-center justify-center select-none"
                 style={{ perspective: '1200px' }}
               >
                 {/* Ground Shadow Ring */}
                 <div
                   aria-hidden="true"
-                  className="absolute bottom-2 sm:bottom-3 w-[170px] sm:w-[220px] lg:w-[260px] h-[36px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(128,0,32,0.18)_0%,rgba(212,175,55,0.12)_50%,transparent_75%)] blur-md"
+                  className="absolute bottom-1 sm:bottom-2 w-[160px] sm:w-[210px] lg:w-[260px] h-[34px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(128,0,32,0.18)_0%,rgba(212,175,55,0.12)_50%,transparent_75%)] blur-md"
                 />
 
-                {/* Render bottom-to-top so top layer naturally sits above */}
                 {[2, 1, 0].map((layerIdx) => {
                   const Icon = layerIcons[layerIdx];
                   const styleCfg = LAYER_STYLES[layerIdx];
                   const isHighlighted = activeLayer === layerIdx;
 
-                  const baseOffsetsDesktop = [-56, 0, 56];
-                  const baseOffsetsMobile = [-34, 0, 34];
-                  const baseY = isDesktop
-                    ? baseOffsetsDesktop[layerIdx]
-                    : baseOffsetsMobile[layerIdx];
-                  const activeLift = isHighlighted ? (isDesktop ? -8 : -4) : 0;
+                  // Slot 0 = top/front, Slot 1 = middle, Slot 2 = bottom/rear
+                  // Active layer always pops forward and rises to Slot 0 (top/front)
+                  const slotPosition = isHighlighted
+                    ? 0
+                    : layerIdx < activeLayer
+                      ? layerIdx + 1
+                      : layerIdx;
 
-                  // Sequential slide-up from below on section entry (bottom card first -> top card)
+                  const slotOffsetsDesktop = [-62, 2, 62];
+                  const slotOffsetsMobile = [-34, 2, 36];
+                  const targetY = isDesktop
+                    ? slotOffsetsDesktop[slotPosition]
+                    : slotOffsetsMobile[slotPosition];
+
+                  const slotScales = [1.06, 0.96, 0.91];
+                  const targetScale = slotScales[slotPosition];
+
+                  // Sequential slide-up from below on section entry
                   const staggerDelay = (2 - layerIdx) * 0.14;
 
                   return (
                     <motion.div
                       key={layerIdx}
-                      initial={{ opacity: 0, y: baseY + 75, scale: 0.92 }}
+                      initial={{ opacity: 0, y: targetY + 75, scale: 0.9 }}
                       animate={
                         isInView
                           ? {
                               opacity: 1,
-                              y: baseY + activeLift,
-                              scale: isHighlighted ? 1.03 : 1,
+                              y: targetY,
+                              scale: targetScale,
                             }
-                          : { opacity: 0, y: baseY + 75, scale: 0.92 }
+                          : { opacity: 0, y: targetY + 75, scale: 0.9 }
                       }
                       transition={{
                         opacity: { duration: 0.55, delay: staggerDelay, ease: [0.22, 1, 0.36, 1] },
-                        y: { duration: 0.72, delay: staggerDelay, ease: [0.22, 1, 0.36, 1] },
-                        scale: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+                        y: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
+                        scale: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
                       }}
                       style={{
-                        zIndex: 30 - layerIdx * 10,
+                        zIndex: isHighlighted ? 40 : 30 - slotPosition * 10,
                         transformStyle: 'preserve-3d',
                       }}
                       className="absolute flex items-center justify-center"
@@ -313,14 +287,14 @@ export const CategoryDetails3DSection: React.FC<CategoryDetails3DSectionProps> =
                         style={{
                           transform: isDesktop
                             ? 'rotateX(56deg) rotateZ(-42deg)'
-                            : 'rotateX(56deg) rotateZ(-42deg) scale(0.76)',
+                            : 'rotateX(56deg) rotateZ(-42deg) scale(0.74)',
                           background: styleCfg.surface,
                           borderColor: isHighlighted ? '#800020' : styleCfg.border,
                           boxShadow: isHighlighted
-                            ? `0 10px 0 0 ${styleCfg.rim}, 0 24px 36px -10px ${styleCfg.glow}, 0 0 22px rgba(212, 175, 55, 0.35)`
-                            : `0 9px 0 0 ${styleCfg.rim}, 0 18px 28px -12px rgba(32, 12, 18, 0.18)`,
+                            ? `0 11px 0 0 ${styleCfg.rim}, 0 26px 40px -10px ${styleCfg.glow}, 0 0 24px rgba(212, 175, 55, 0.38)`
+                            : `0 8px 0 0 ${styleCfg.rim}, 0 16px 26px -12px rgba(32, 12, 18, 0.16)`,
                         }}
-                        className="relative w-[150px] h-[150px] sm:w-[175px] sm:h-[175px] lg:w-[205px] lg:h-[205px] rounded-[28px] border backdrop-blur-md flex items-center justify-center transition-[box-shadow,border-color] duration-500"
+                        className="relative w-[148px] h-[148px] sm:w-[172px] sm:h-[172px] lg:w-[205px] lg:h-[205px] rounded-[28px] border backdrop-blur-md flex items-center justify-center transition-[box-shadow,border-color] duration-500"
                       >
                         {/* Specular Glass Reflection */}
                         <span
@@ -332,7 +306,7 @@ export const CategoryDetails3DSection: React.FC<CategoryDetails3DSectionProps> =
                           aria-hidden="true"
                           className="pointer-events-none absolute inset-[6px] rounded-[22px] border border-white/50"
                         />
-                        {/* Centered Icon */}
+                        {/* Centered Icon (Exclusive to Left-Side 3D Cards) */}
                         <div
                           style={{
                             transform: 'rotateZ(42deg)',
@@ -387,14 +361,13 @@ export const CategoryDetails3DSection: React.FC<CategoryDetails3DSectionProps> =
               </div>
             </div>
 
-            {/* RIGHT: Vertical Scroll-Driven 3D Card Stack */}
+            {/* RIGHT: Vertical Scroll-Driven 3D Card Stack (No Icons, No Shadows, No Counts) */}
             <div className="lg:col-span-7 flex flex-col items-center lg:items-stretch">
               <div
                 style={{ perspective: '1200px' }}
-                className="relative w-full h-[230px] sm:h-[260px] lg:h-[340px] flex items-center justify-center"
+                className="relative w-full h-[230px] sm:h-[260px] lg:h-[340px] flex items-center justify-center overflow-hidden"
               >
                 {specs.map((spec, idx) => {
-                  const Icon = specIcons[idx % specIcons.length];
                   const delta = idx - progressIndex;
                   const absDelta = Math.abs(delta);
                   const isVisible = absDelta <= 2.25;
@@ -402,9 +375,9 @@ export const CategoryDetails3DSection: React.FC<CategoryDetails3DSectionProps> =
                   if (!isVisible) return null;
 
                   const isActive = idx === activeIndex;
-                  const translateY = delta * (isDesktop ? 112 : 82);
+                  const translateY = delta * (isDesktop ? 108 : 66);
                   const scale = Math.max(0.76, 1 - absDelta * 0.1);
-                  const opacity = Math.max(0, 1 - absDelta * 0.42);
+                  const opacity = Math.max(0, 1 - absDelta * 0.44);
                   const blurPx = absDelta < 0.18 ? 0 : Math.min(4.5, absDelta * 2.1);
                   const rotateX = delta * -6.5;
                   const zIndex = 40 - Math.round(absDelta * 12);
@@ -422,10 +395,10 @@ export const CategoryDetails3DSection: React.FC<CategoryDetails3DSectionProps> =
                         transform: `translate3d(0, ${translateY.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotateX(${rotateX.toFixed(2)}deg)`,
                         transformStyle: 'preserve-3d',
                       }}
-                      className={`absolute w-full max-w-[600px] h-[128px] sm:h-[138px] lg:h-[148px] rounded-[24px] px-5 sm:px-6 lg:px-7 py-4 text-left flex items-center gap-4 sm:gap-5 cursor-pointer transition-[border-color,box-shadow,background-color] duration-300 ${
+                      className={`absolute w-full max-w-[580px] h-[114px] sm:h-[126px] lg:h-[144px] rounded-[24px] px-5 sm:px-7 lg:px-8 py-4 text-left flex flex-col justify-center cursor-pointer transition-[border-color,background-color] duration-300 ${
                         isActive
-                          ? 'bg-white/95 backdrop-blur-md border border-[#800020]/55 ring-1 ring-[#D4AF37]/60 shadow-[0_22px_48px_-14px_rgba(128,0,32,0.22),0_0_24px_rgba(212,175,55,0.18)]'
-                          : 'bg-white/80 backdrop-blur-sm border border-[#D4AF37]/25 shadow-[0_12px_28px_-12px_rgba(32,12,18,0.12)] hover:bg-white/90'
+                          ? 'bg-white/95 backdrop-blur-md border border-[#800020]/55 ring-1 ring-[#D4AF37]/60'
+                          : 'bg-white/80 backdrop-blur-sm border border-[#D4AF37]/25 hover:bg-white/90'
                       }`}
                     >
                       {/* Top Specular Edge */}
@@ -434,19 +407,8 @@ export const CategoryDetails3DSection: React.FC<CategoryDetails3DSectionProps> =
                         className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/60 to-transparent"
                       />
 
-                      {/* Icon Medallion */}
-                      <div
-                        className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
-                          isActive
-                            ? 'bg-gradient-to-br from-[#FDF2F4] to-[#FFF7ED] text-burgundy-700 border border-[#D4AF37]/50 shadow-soft-sm'
-                            : 'bg-[#FAF7F2] text-burgundy-700/75 border border-burgundy-100/80'
-                        }`}
-                      >
-                        <Icon className="w-5 h-5 sm:w-6 sm:h-6 stroke-[1.85]" />
-                      </div>
-
-                      {/* Original Category Content */}
-                      <div className="min-w-0 flex-1">
+                      {/* Original Category Content (Text Only) */}
+                      <div className="min-w-0 w-full">
                         <span
                           className={`text-[11px] sm:text-xs font-heading font-bold uppercase tracking-wider block ${
                             isActive ? 'text-burgundy-700' : 'text-charcoal-500'
@@ -463,8 +425,8 @@ export const CategoryDetails3DSection: React.FC<CategoryDetails3DSectionProps> =
                 })}
               </div>
 
-              {/* Progress Dots + CTA Row */}
-              <div className="mt-4 sm:mt-6 w-full max-w-[600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+              {/* Progress Dots + Unobstructed CTA Row */}
+              <div className="relative z-30 mt-5 sm:mt-6 w-full max-w-[580px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div className="flex items-center gap-2" role="tablist" aria-label={heading}>
                   {specs.map((spec, idx) => {
                     const isActive = idx === activeIndex;
@@ -489,7 +451,7 @@ export const CategoryDetails3DSection: React.FC<CategoryDetails3DSectionProps> =
                   variant="primary"
                   size="md"
                   onClick={onCtaClick}
-                  className="w-full sm:w-auto justify-center rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-white font-medium py-3 px-7 text-sm shadow-soft border border-[#D4AF37]/25"
+                  className="relative z-30 w-full sm:w-auto justify-center rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-white font-medium py-3.5 px-7 text-sm border border-[#D4AF37]/25"
                 >
                   {ctaText}
                 </Button>

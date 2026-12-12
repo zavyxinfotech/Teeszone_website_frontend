@@ -31,55 +31,55 @@ const ECOSYSTEM_NODES: EcosystemNodeConfig[] = [
   {
     id: 'corporate-offices',
     label: 'Corporate Offices',
-    angleDeg: -65,
+    angleDeg: -74,
     icon: Building2,
     iconColor: 'text-blue-600',
-    iconBg: 'bg-blue-50 border-blue-200/80',
+    iconBg: 'bg-blue-50',
     ringColor: '#2563EB',
   },
   {
     id: 'business-organizations',
     label: 'Business Organizations',
-    angleDeg: -39,
+    angleDeg: -44,
     icon: Briefcase,
     iconColor: 'text-emerald-600',
-    iconBg: 'bg-emerald-50 border-emerald-200/80',
+    iconBg: 'bg-emerald-50',
     ringColor: '#059669',
   },
   {
     id: 'hospitality-teams',
     label: 'Hospitality Teams',
-    angleDeg: -13,
+    angleDeg: -15,
     icon: Bell,
     iconColor: 'text-amber-600',
-    iconBg: 'bg-amber-50 border-amber-200/80',
+    iconBg: 'bg-amber-50',
     ringColor: '#D97706',
   },
   {
     id: 'sales-field-staff',
     label: 'Sales and Field Staff',
-    angleDeg: 13,
+    angleDeg: 15,
     icon: MapPin,
     iconColor: 'text-violet-600',
-    iconBg: 'bg-violet-50 border-violet-200/80',
+    iconBg: 'bg-violet-50',
     ringColor: '#7C3AED',
   },
   {
     id: 'service-teams',
     label: 'Service Teams',
-    angleDeg: 39,
+    angleDeg: 44,
     icon: Wrench,
     iconColor: 'text-sky-600',
-    iconBg: 'bg-sky-50 border-sky-200/80',
+    iconBg: 'bg-sky-50',
     ringColor: '#0284C7',
   },
   {
     id: 'workplace-programs',
     label: 'Workplace Uniform Programs',
-    angleDeg: 65,
+    angleDeg: 74,
     icon: Layers,
     iconColor: 'text-orange-600',
-    iconBg: 'bg-orange-50 border-orange-200/80',
+    iconBg: 'bg-orange-50',
     ringColor: '#EA580C',
   },
 ];
@@ -121,7 +121,6 @@ const PetalNode: React.FC<PetalNodeProps> = ({
   canvasH,
   isMobile = false,
 }) => {
-  const Icon = node.icon;
   const rad = (node.angleDeg * Math.PI) / 180;
   const targetX = cx + cardRadius * Math.cos(rad);
   const targetY = cy + cardRadius * Math.sin(rad);
@@ -160,16 +159,18 @@ const PetalNode: React.FC<PetalNodeProps> = ({
         }
         whileHover={shouldReduceMotion ? undefined : { y: -3, scale: 1.04 }}
         transition={{ duration: 0.25, ease: 'easeOut' }}
-        className={`group relative flex flex-col items-center justify-center text-center select-none ${
-          isMobile ? 'w-[122px] h-[86px] px-2' : 'w-[172px] h-[118px] px-4'
+        className={`group relative flex items-center justify-center text-center select-none ${
+          isMobile
+            ? 'w-[126px] h-[72px] px-2.5'
+            : 'w-[160px] h-[94px] md:w-[178px] md:h-[104px] lg:w-[206px] lg:h-[118px] px-4'
         }`}
       >
-        {/* Organic Radial Sector Wedge SVG Shape matching Reference Image */}
+        {/* Organic Radial Sector Wedge SVG Shape */}
         <svg
           viewBox="0 0 180 128"
           className="absolute inset-0 w-full h-full overflow-visible pointer-events-none drop-shadow-[0_12px_26px_rgba(32,12,18,0.12)] group-hover:drop-shadow-[0_18px_34px_rgba(128,1,31,0.18)] transition-all duration-300"
           style={{
-            transform: `rotate(${node.angleDeg * 0.85}deg)`,
+            transform: `rotate(${node.angleDeg * 0.72}deg)`,
           }}
           aria-hidden="true"
         >
@@ -181,25 +182,67 @@ const PetalNode: React.FC<PetalNodeProps> = ({
           />
         </svg>
 
-        {/* Upright Content inside the Wedge */}
-        <div className="relative z-10 flex flex-col items-center justify-center gap-1.5">
-          <div
-            className={`shrink-0 rounded-full border flex items-center justify-center shadow-2xs ${node.iconBg} ${
-              isMobile ? 'w-7 h-7' : 'w-10 h-10'
-            }`}
-          >
-            <Icon className={`${node.iconColor} ${isMobile ? 'w-3.5 h-3.5' : 'w-5 h-5'}`} />
-          </div>
-
-          <span
-            className={`font-heading font-bold text-charcoal-900 leading-tight ${
-              isMobile ? 'text-[10.5px] max-w-[96px]' : 'text-[13px] max-w-[132px]'
-            }`}
-          >
-            {node.label}
-          </span>
-        </div>
+        {/* Upright Centered Label */}
+        <span
+          className={`relative z-10 font-heading font-bold text-charcoal-900 leading-snug text-center ${
+            isMobile
+              ? 'text-[10.5px] max-w-[98px]'
+              : 'text-[12px] md:text-[13px] lg:text-[14.5px] max-w-[148px]'
+          }`}
+        >
+          {node.label}
+        </span>
       </motion.div>
+    </motion.div>
+  );
+};
+
+interface ArcIconBadgeProps {
+  node: EcosystemNodeConfig;
+  opacity: MotionValue<number>;
+  shouldReduceMotion: boolean;
+  cx: number;
+  cy: number;
+  arcRadius: number;
+  canvasW: number;
+  canvasH: number;
+  isMobile?: boolean;
+}
+
+const ArcIconBadge: React.FC<ArcIconBadgeProps> = ({
+  node,
+  opacity,
+  shouldReduceMotion,
+  cx,
+  cy,
+  arcRadius,
+  canvasW,
+  canvasH,
+  isMobile = false,
+}) => {
+  const Icon = node.icon;
+  const rad = (node.angleDeg * Math.PI) / 180;
+  const ax = cx + arcRadius * Math.cos(rad);
+  const ay = cy + arcRadius * Math.sin(rad);
+
+  return (
+    <motion.div
+      style={{
+        left: `${(ax / canvasW) * 100}%`,
+        top: `${(ay / canvasH) * 100}%`,
+        x: '-50%',
+        y: '-50%',
+        opacity: shouldReduceMotion ? 1 : opacity,
+      }}
+      className={`absolute z-25 rounded-full bg-white border-2 border-[#80011F] shadow-[0_6px_14px_rgba(128,1,31,0.18)] flex items-center justify-center ${
+        isMobile ? 'w-7 h-7' : 'w-9 h-9 lg:w-11 lg:h-11'
+      }`}
+    >
+      <div
+        className={`w-[82%] h-[82%] rounded-full flex items-center justify-center ${node.iconBg}`}
+      >
+        <Icon className={`${node.iconColor} ${isMobile ? 'w-3.5 h-3.5' : 'w-4 h-4 lg:w-5 lg:h-5'}`} />
+      </div>
     </motion.div>
   );
 };
@@ -236,27 +279,27 @@ export const WorkplaceEcosystem: React.FC = () => {
   const glowOpacity = useTransform(reveal, [0.08, 0.52], [0.18, 0.75]);
   const glowScale = useTransform(reveal, [0.08, 0.52], [0.82, 1.05]);
 
-  // Desktop SVG coordinate space: 660 x 540 (cards tightly arranged around central arc)
-  const dW = 660;
-  const dH = 540;
-  const dCx = 165;
-  const dCy = 270;
-  const dArcR = 148;
-  const dCardR = 258;
+  // Desktop / Tablet SVG coordinate space
+  const dW = 760;
+  const dH = 600;
+  const dCx = 148;
+  const dCy = 300;
+  const dArcR = 166;
+  const dCardR = 326;
 
-  // Mobile SVG coordinate space: 360 x 440
-  const mW = 360;
-  const mH = 440;
-  const mCx = 74;
-  const mCy = 220;
-  const mArcR = 94;
-  const mCardR = 180;
+  // Mobile SVG coordinate space
+  const mW = 370;
+  const mH = 460;
+  const mCx = 68;
+  const mCy = 230;
+  const mArcR = 104;
+  const mCardR = 198;
 
   return (
     <section
       ref={sectionRef}
       aria-labelledby="corp-uniform-solutions-heading"
-      className="relative w-full py-12 sm:py-16 lg:py-20 bg-gradient-to-br from-[#FAF7F2] via-[#FDF9F6] to-[#F7EFF1] overflow-x-clip"
+      className="relative w-full py-10 sm:py-12 lg:py-12 bg-gradient-to-br from-[#FAF7F2] via-[#FDF9F6] to-[#F7EFF1] overflow-x-clip"
     >
       {/* Subtle ambient background accents */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -265,9 +308,9 @@ export const WorkplaceEcosystem: React.FC = () => {
       </div>
 
       <div className="relative z-10 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center">
-          {/* LEFT COLUMN: Intro Content (2-line desktop heading) + Team Image with Bottom Wavy Blend */}
-          <div className="lg:col-span-5 flex flex-col justify-between space-y-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-center">
+          {/* LEFT COLUMN: Intro Content + Team Image */}
+          <div className="lg:col-span-5 flex flex-col justify-between space-y-4">
             <div className="space-y-3">
               <span className="text-[11px] sm:text-xs font-heading font-bold uppercase tracking-wider text-burgundy-700 bg-burgundy-50 px-3.5 py-1 rounded-full inline-block">
                 WORKPLACE UNIFORM SOLUTIONS
@@ -292,7 +335,7 @@ export const WorkplaceEcosystem: React.FC = () => {
             </div>
 
             {/* Supplied Transparent Team Image with Restrained Burgundy Glow & Smooth Bottom Wavy Design */}
-            <div className="relative w-full max-w-[440px] mx-auto lg:mx-0 pt-2 overflow-hidden rounded-b-3xl">
+            <div className="relative w-full max-w-[400px] xl:max-w-[430px] mx-auto lg:mx-0 pt-1 overflow-hidden rounded-b-3xl">
               <motion.div
                 aria-hidden="true"
                 style={
@@ -348,46 +391,37 @@ export const WorkplaceEcosystem: React.FC = () => {
           {/* RIGHT COLUMN: Enlarged Circular Industry Ecosystem */}
           <div className="lg:col-span-7 w-full">
             {/* DESKTOP / TABLET RADIAL ECOSYSTEM (sm+) */}
-            <div className="hidden sm:block relative w-full max-w-[740px] mx-auto aspect-[720/580]">
+            <div className="hidden sm:block relative w-full max-w-[640px] lg:max-w-[780px] mx-auto aspect-[760/600]">
               <svg
                 viewBox={`0 0 ${dW} ${dH}`}
                 className="absolute inset-0 w-full h-full pointer-events-none overflow-visible"
                 aria-hidden="true"
               >
-                {/* Main progressive burgundy curved arc (No dotted connectors) */}
+                {/* Main progressive burgundy curved arc */}
                 <motion.path
-                  d={describeArc(dCx, dCy, dArcR, -67, 67)}
+                  d={describeArc(dCx, dCy, dArcR, -74, 74)}
                   fill="none"
                   stroke="#80011F"
                   strokeWidth="3.5"
                   strokeLinecap="round"
                   style={{ pathLength: shouldReduceMotion ? 1 : arcLength }}
                 />
-
-                {/* Circular anchor ring nodes on the arc */}
-                {ECOSYSTEM_NODES.map((node) => {
-                  const rad = (node.angleDeg * Math.PI) / 180;
-                  const ax = dCx + dArcR * Math.cos(rad);
-                  const ay = dCy + dArcR * Math.sin(rad);
-
-                  return (
-                    <motion.g
-                      key={node.id}
-                      style={{ opacity: shouldReduceMotion ? 1 : spokeOpacity }}
-                    >
-                      <circle
-                        cx={ax}
-                        cy={ay}
-                        r="6.5"
-                        fill="#FFFFFF"
-                        stroke="#80011F"
-                        strokeWidth="2.5"
-                      />
-                      <circle cx={ax} cy={ay} r="2.3" fill={node.ringColor} />
-                    </motion.g>
-                  );
-                })}
               </svg>
+
+              {/* Application Icons Integrated Directly Along the Circular Path */}
+              {ECOSYSTEM_NODES.map((node) => (
+                <ArcIconBadge
+                  key={`${node.id}-arc-icon`}
+                  node={node}
+                  opacity={spokeOpacity}
+                  shouldReduceMotion={shouldReduceMotion}
+                  cx={dCx}
+                  cy={dCy}
+                  arcRadius={dArcR}
+                  canvasW={dW}
+                  canvasH={dH}
+                />
+              ))}
 
               {/* Central Circular Node: Industry Applications */}
               <motion.div
@@ -399,20 +433,20 @@ export const WorkplaceEcosystem: React.FC = () => {
                   opacity: shouldReduceMotion ? 1 : centerOpacity,
                   scale: shouldReduceMotion ? 1 : centerScale,
                 }}
-                className="absolute z-30 w-[184px] h-[184px] lg:w-[206px] lg:h-[206px] rounded-full bg-white border-2 border-burgundy-100 shadow-[0_18px_46px_-10px_rgba(128,1,31,0.22),0_4px_14px_rgba(0,0,0,0.06)] flex flex-col items-center justify-center text-center p-4"
+                className="absolute z-30 w-[148px] h-[148px] md:w-[168px] md:h-[168px] lg:w-[200px] lg:h-[200px] rounded-full bg-white border-2 border-burgundy-100 shadow-[0_18px_46px_-10px_rgba(128,1,31,0.22),0_4px_14px_rgba(0,0,0,0.06)] flex flex-col items-center justify-center text-center p-3 lg:p-4"
               >
-                <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-blue-50 via-amber-50 to-emerald-50 border border-slate-200/80 flex items-center justify-center mb-2 shadow-2xs">
-                  <Users className="w-7 h-7 text-indigo-600" />
+                <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-2xl bg-gradient-to-br from-blue-50 via-amber-50 to-emerald-50 border border-slate-200/80 flex items-center justify-center mb-1.5 lg:mb-2 shadow-2xs">
+                  <Users className="w-5 h-5 lg:w-6 lg:h-6 text-indigo-600" />
                 </div>
-                <span className="font-heading font-extrabold text-base lg:text-lg leading-tight text-charcoal-900">
+                <span className="font-heading font-extrabold text-sm md:text-base lg:text-lg leading-tight text-charcoal-900">
                   Industry
                 </span>
-                <span className="font-heading font-extrabold text-base lg:text-lg leading-tight text-burgundy-700">
+                <span className="font-heading font-extrabold text-sm md:text-base lg:text-lg leading-tight text-burgundy-700">
                   Applications
                 </span>
               </motion.div>
 
-              {/* 6 Radial Organic Wedge Nodes */}
+              {/* 6 Enlarged Radial Organic Wedge Cards */}
               {ECOSYSTEM_NODES.map((node, index) => (
                 <PetalNode
                   key={node.id}
@@ -430,44 +464,37 @@ export const WorkplaceEcosystem: React.FC = () => {
             </div>
 
             {/* MOBILE RADIAL ECOSYSTEM (< sm) */}
-            <div className="sm:hidden relative w-full max-w-[360px] mx-auto aspect-[360/440]">
+            <div className="sm:hidden relative w-full max-w-[370px] mx-auto aspect-[370/460]">
               <svg
                 viewBox={`0 0 ${mW} ${mH}`}
                 className="absolute inset-0 w-full h-full pointer-events-none overflow-visible"
                 aria-hidden="true"
               >
                 <motion.path
-                  d={describeArc(mCx, mCy, mArcR, -67, 67)}
+                  d={describeArc(mCx, mCy, mArcR, -74, 74)}
                   fill="none"
                   stroke="#80011F"
                   strokeWidth="2.75"
                   strokeLinecap="round"
                   style={{ pathLength: shouldReduceMotion ? 1 : arcLength }}
                 />
-
-                {ECOSYSTEM_NODES.map((node) => {
-                  const rad = (node.angleDeg * Math.PI) / 180;
-                  const ax = mCx + mArcR * Math.cos(rad);
-                  const ay = mCy + mArcR * Math.sin(rad);
-
-                  return (
-                    <motion.g
-                      key={node.id}
-                      style={{ opacity: shouldReduceMotion ? 1 : spokeOpacity }}
-                    >
-                      <circle
-                        cx={ax}
-                        cy={ay}
-                        r="4.5"
-                        fill="#FFFFFF"
-                        stroke="#80011F"
-                        strokeWidth="2"
-                      />
-                      <circle cx={ax} cy={ay} r="1.8" fill={node.ringColor} />
-                    </motion.g>
-                  );
-                })}
               </svg>
+
+              {/* Mobile Application Icons Along Circular Path */}
+              {ECOSYSTEM_NODES.map((node) => (
+                <ArcIconBadge
+                  key={`${node.id}-mobile-arc-icon`}
+                  node={node}
+                  opacity={spokeOpacity}
+                  shouldReduceMotion={shouldReduceMotion}
+                  cx={mCx}
+                  cy={mCy}
+                  arcRadius={mArcR}
+                  canvasW={mW}
+                  canvasH={mH}
+                  isMobile
+                />
+              ))}
 
               {/* Central Circle Mobile */}
               <motion.div
@@ -479,15 +506,15 @@ export const WorkplaceEcosystem: React.FC = () => {
                   opacity: shouldReduceMotion ? 1 : centerOpacity,
                   scale: shouldReduceMotion ? 1 : centerScale,
                 }}
-                className="absolute z-30 w-[108px] h-[108px] rounded-full bg-white border-2 border-burgundy-100 shadow-[0_14px_32px_-8px_rgba(128,1,31,0.22)] flex flex-col items-center justify-center text-center p-2"
+                className="absolute z-30 w-[96px] h-[96px] rounded-full bg-white border-2 border-burgundy-100 shadow-[0_14px_32px_-8px_rgba(128,1,31,0.22)] flex flex-col items-center justify-center text-center p-2"
               >
-                <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-50 via-amber-50 to-emerald-50 border border-slate-200/80 flex items-center justify-center mb-1">
-                  <Users className="w-4 h-4 text-indigo-600" />
+                <div className="w-7 h-7 rounded-xl bg-gradient-to-br from-blue-50 via-amber-50 to-emerald-50 border border-slate-200/80 flex items-center justify-center mb-1">
+                  <Users className="w-3.5 h-3.5 text-indigo-600" />
                 </div>
-                <span className="font-heading font-extrabold text-[11px] leading-tight text-charcoal-900">
+                <span className="font-heading font-extrabold text-[10.5px] leading-tight text-charcoal-900">
                   Industry
                 </span>
-                <span className="font-heading font-extrabold text-[11px] leading-tight text-burgundy-700">
+                <span className="font-heading font-extrabold text-[10.5px] leading-tight text-burgundy-700">
                   Applications
                 </span>
               </motion.div>

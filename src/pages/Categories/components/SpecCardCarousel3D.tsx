@@ -37,12 +37,14 @@ export const SpecCardCarousel3D: React.FC<SpecCardCarousel3DProps> = ({
   const [isHovered, setIsHovered] = useState(false);
   const [isUserPaused, setIsUserPaused] = useState(false);
   const [isTabVisible, setIsTabVisible] = useState(true);
-  const [isDesktop, setIsDesktop] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth >= 768 : true
+  const [viewportWidth, setViewportWidth] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth : 1280
   );
+  const isDesktop = viewportWidth >= 1024;
+  const isTablet = viewportWidth >= 768 && viewportWidth < 1024;
 
   useEffect(() => {
-    const onResize = () => setIsDesktop(window.innerWidth >= 768);
+    const onResize = () => setViewportWidth(window.innerWidth);
     window.addEventListener('resize', onResize, { passive: true });
     return () => window.removeEventListener('resize', onResize);
   }, []);
@@ -108,8 +110,16 @@ export const SpecCardCarousel3D: React.FC<SpecCardCarousel3DProps> = ({
           const isCenter = offset === 0;
           const Icon = icons[idx % icons.length];
 
-          const targetX = isDesktop ? offset * 300 : offset * 185;
-          const targetScale = isCenter ? (isDesktop ? 1.05 : 1) : isDesktop ? 0.85 : 0.78;
+          const targetX = isDesktop ? offset * 300 : isTablet ? offset * 220 : offset * 175;
+          const targetScale = isCenter
+            ? isDesktop
+              ? 1.05
+              : 1
+            : isDesktop
+              ? 0.85
+              : isTablet
+                ? 0.82
+                : 0.78;
           const targetRotateY = offset * (isDesktop ? -16 : -18);
           const targetRotateZ = offset * 2.5;
           const targetOpacity = isCenter ? 1 : isDesktop ? 0.88 : 0.55;

@@ -73,9 +73,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
                 size="md"
                 onClick={handleQuoteClick}
                 withArrow
-                className="rounded-full px-4 md:px-5 lg:px-6 py-2 md:py-2.5 lg:py-3 text-[13.5px] md:text-[14px] lg:text-[15.5px] font-heading font-medium bg-burgundy-700 hover:bg-burgundy-800 text-white shadow-soft hover:shadow-soft-lg transition-all whitespace-nowrap"
+                className="rounded-full px-4 md:px-4 lg:px-6 py-2 md:py-2 lg:py-3 text-[13px] md:text-[13.5px] lg:text-[15.5px] font-heading font-medium bg-burgundy-700 hover:bg-burgundy-800 text-white shadow-soft hover:shadow-soft-lg transition-all whitespace-nowrap"
               >
-                Request a Corporate Uniform Quote
+                <span className="lg:hidden">Request Quote</span>
+                <span className="hidden lg:inline">Request a Corporate Uniform Quote</span>
               </Button>
             </div>
 
