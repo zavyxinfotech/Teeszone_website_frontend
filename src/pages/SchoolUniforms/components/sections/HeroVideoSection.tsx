@@ -67,10 +67,10 @@ export function HeroVideoSection() {
           className="video-element block h-full w-full max-w-none object-cover object-[50%_28%] lg:object-center"
         />
 
-        {/* Subtle bottom gradient scrim for pure white service text legibility */}
+        {/* Subtle centered contrast scrim for crisp white overlay text legibility */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#240008]/70 via-[#34010C]/25 to-transparent sm:h-36"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(32,0,7,0.62)_0%,rgba(52,1,12,0.34)_48%,rgba(52,1,12,0.12)_100%)]"
         />
 
         {/* Compact Circular Play / Pause Control — Bottom-Left */}
@@ -87,7 +87,7 @@ export function HeroVideoSection() {
           )}
         </button>
 
-        {/* Cinematic Bottom-Emerging Service Text Overlay */}
+        {/* Cinematic Centered Service Text Overlay */}
         <ServiceTextOverlay isPlaying={isPlaying} />
       </div>
     </section>

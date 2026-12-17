@@ -6,6 +6,7 @@ import {
   AlertCircle,
   Award,
   BadgeCheck,
+  Building2,
   CalendarCheck2,
   CalendarDays,
   Check,
@@ -15,8 +16,11 @@ import {
   Info,
   Layers,
   Loader2,
-  PencilRuler,
+  MapPin,
+  PenTool,
+  Phone,
   Send,
+  UserCheck,
 } from 'lucide-react';
 import { usePageSEO } from '@/hooks/usePageSEO';
 import '@/styles/schoolUniforms.css';
@@ -41,9 +45,9 @@ function generateSubmissionToken(): string {
 }
 
 const SectionRibbon: React.FC<{ title: string }> = ({ title }) => (
-  <div className="mb-4 flex items-stretch">
+  <div className="mb-5 flex items-stretch">
     <div
-      className="inline-flex items-center bg-[#800020] px-4 py-1.5 pr-7 font-heading text-[15px] font-bold tracking-tight text-white sm:text-[16.5px]"
+      className="inline-flex items-center bg-[#800020] px-4 py-1.5 pr-7 font-heading text-[15px] font-semibold tracking-tight text-white sm:text-[16px]"
       style={{ clipPath: 'polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%)' }}
     >
       {title}
@@ -58,7 +62,7 @@ const SectionRibbon: React.FC<{ title: string }> = ({ title }) => (
 
 const BENEFIT_HIGHLIGHTS = [
   { icon: Award, line1: 'Consistent', line2: 'Quality' },
-  { icon: PencilRuler, line1: 'Custom', line2: 'Design Support' },
+  { icon: PenTool, line1: 'Custom', line2: 'Design Support' },
   { icon: Layers, line1: 'Right', line2: 'Fabric Selection' },
   { icon: CalendarCheck2, line1: 'Planned', line2: 'Delivery' },
 ] as const;
@@ -163,7 +167,7 @@ export function SchoolUniformEnquiryPage() {
   };
 
   const inputBaseClass =
-    'w-full rounded-lg border border-[#800020]/55 bg-white/95 px-3.5 py-2.5 text-[14px] text-[#0F172A] placeholder:text-[#64748B]/75 transition-colors focus:border-[#800020] focus:outline-none focus:ring-2 focus:ring-[#800020]/15';
+    'w-full rounded-t-md border-0 border-b border-[#E2D6CA] bg-[#FDF9F3]/75 px-3 py-2.5 text-[14px] font-normal text-[#0F172A] placeholder:text-[#64748B]/75 transition-colors focus:border-[#800020] focus:bg-[#FFFDF9] focus:outline-none focus:ring-0';
 
   return (
     <div className="school-uniforms-landing min-h-screen w-full overflow-x-hidden bg-gradient-to-b from-[#FDF9F3] via-[#FCF6EE] to-[#FAF1E6] text-[#0F172A] selection:bg-[#800020] selection:text-white">
@@ -229,9 +233,9 @@ export function SchoolUniformEnquiryPage() {
         {/* Main Header Copy */}
         <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 pb-5 pt-2 sm:px-6 sm:pb-6 lg:px-10 lg:pb-8">
           <div className="max-w-xl md:max-w-[54%]">
-            <h1 className="font-heading text-[26px] font-bold leading-[1.15] tracking-tight text-[#1E293B] sm:text-[34px] lg:text-[40px]">
+            <h1 className="font-heading text-[26px] font-semibold leading-[1.15] tracking-tight text-[#1E293B] sm:text-[34px] lg:text-[40px]">
               Plan Your
-              <span className="mt-0.5 block font-extrabold text-[#800020]">
+              <span className="mt-0.5 block font-semibold text-[#800020]">
                 School Uniform Requirement
               </span>
             </h1>
@@ -241,7 +245,7 @@ export function SchoolUniformEnquiryPage() {
           </div>
 
           {/* Mobile Student Photo Banner */}
-          <div className="mt-4 overflow-hidden rounded-xl border border-[#E8DCD2] md:hidden">
+          <div className="mt-4 overflow-hidden rounded-xl md:hidden">
             <img
               src="/images/hero-school-students.jpg"
               alt="Students wearing TeesZone custom school uniforms"
@@ -250,7 +254,7 @@ export function SchoolUniformEnquiryPage() {
           </div>
 
           {/* Four Benefit Highlights Strip */}
-          <div className="mt-6 grid grid-cols-2 divide-y divide-[#E6D8CB] rounded-xl border border-[#EAE0D5] bg-white/75 backdrop-blur-xs sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+          <div className="mt-6 grid grid-cols-2 divide-y divide-[#EFE4D8] rounded-xl bg-[#FFFDF9]/85 backdrop-blur-xs sm:grid-cols-4 sm:divide-x sm:divide-y-0">
             {BENEFIT_HIGHLIGHTS.map((item) => {
               const IconComp = item.icon;
               return (
@@ -259,14 +263,14 @@ export function SchoolUniformEnquiryPage() {
                   className="flex items-center gap-3 px-4 py-3 sm:justify-center sm:px-3 sm:py-3.5"
                 >
                   <IconComp
-                    className="h-6 w-6 shrink-0 stroke-[1.6] text-[#800020] sm:h-7 sm:w-7"
+                    className="h-5 w-5 shrink-0 stroke-[1.6] text-[#800020] sm:h-6 sm:w-6"
                     aria-hidden="true"
                   />
                   <div className="leading-tight">
-                    <span className="block text-[12.5px] font-semibold text-[#1E293B] sm:text-[13px]">
+                    <span className="block text-[12.5px] font-medium text-[#1E293B] sm:text-[13px]">
                       {item.line1}
                     </span>
-                    <span className="block text-[12.5px] font-semibold text-[#1E293B] sm:text-[13px]">
+                    <span className="block text-[12.5px] font-medium text-[#1E293B] sm:text-[13px]">
                       {item.line2}
                     </span>
                   </div>
@@ -332,16 +336,18 @@ export function SchoolUniformEnquiryPage() {
           {/* Row 1: Section 1 (School Details) & Section 2 (Uniform Requirement) */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
             {/* Section 1: School Details */}
-            <section className="rounded-xl border border-[#E8DCD0] bg-white/75 p-5 sm:p-6">
+            <section className="rounded-2xl bg-[#FFFDF9]/85 p-5 sm:p-6">
               <SectionRibbon title="1. School Details" />
 
               <div className="space-y-4">
                 <div>
                   <label
                     htmlFor="schoolName"
-                    className="mb-1 block text-[13.5px] font-semibold text-[#1E293B]"
+                    className="mb-1 flex items-center gap-1.5 text-[13px] font-medium text-[#1E293B]"
                   >
-                    School Name <span className="text-[#800020]">*</span>
+                    <Building2 className="h-3.5 w-3.5 stroke-[1.6] text-[#800020]" aria-hidden="true" />
+                    <span>School Name</span>
+                    <span className="text-[#800020]">*</span>
                   </label>
                   <input
                     id="schoolName"
@@ -361,9 +367,11 @@ export function SchoolUniformEnquiryPage() {
                 <div>
                   <label
                     htmlFor="contactPerson"
-                    className="mb-1 block text-[13.5px] font-semibold text-[#1E293B]"
+                    className="mb-1 flex items-center gap-1.5 text-[13px] font-medium text-[#1E293B]"
                   >
-                    Contact Person &amp; Designation <span className="text-[#800020]">*</span>
+                    <UserCheck className="h-3.5 w-3.5 stroke-[1.6] text-[#800020]" aria-hidden="true" />
+                    <span>Contact Person &amp; Designation</span>
+                    <span className="text-[#800020]">*</span>
                   </label>
                   <input
                     id="contactPerson"
@@ -383,9 +391,11 @@ export function SchoolUniformEnquiryPage() {
                 <div>
                   <label
                     htmlFor="mobileNumber"
-                    className="mb-1 block text-[13.5px] font-semibold text-[#1E293B]"
+                    className="mb-1 flex items-center gap-1.5 text-[13px] font-medium text-[#1E293B]"
                   >
-                    Mobile Number <span className="text-[#800020]">*</span>
+                    <Phone className="h-3.5 w-3.5 stroke-[1.6] text-[#800020]" aria-hidden="true" />
+                    <span>Mobile Number</span>
+                    <span className="text-[#800020]">*</span>
                   </label>
                   <input
                     id="mobileNumber"
@@ -406,9 +416,11 @@ export function SchoolUniformEnquiryPage() {
                 <div>
                   <label
                     htmlFor="cityDistrict"
-                    className="mb-1 block text-[13.5px] font-semibold text-[#1E293B]"
+                    className="mb-1 flex items-center gap-1.5 text-[13px] font-medium text-[#1E293B]"
                   >
-                    City / District <span className="text-[#800020]">*</span>
+                    <MapPin className="h-3.5 w-3.5 stroke-[1.6] text-[#800020]" aria-hidden="true" />
+                    <span>City / District</span>
+                    <span className="text-[#800020]">*</span>
                   </label>
                   <input
                     id="cityDistrict"
@@ -428,10 +440,10 @@ export function SchoolUniformEnquiryPage() {
             </section>
 
             {/* Section 2: Uniform Requirement */}
-            <section className="rounded-xl border border-[#E8DCD0] bg-white/75 p-5 sm:p-6">
+            <section className="rounded-2xl bg-[#FFFDF9]/85 p-5 sm:p-6">
               <SectionRibbon title="2. Uniform Requirement" />
 
-              <p className="mb-3.5 text-[13.5px] font-medium text-[#334155]">
+              <p className="mb-3.5 text-[13.5px] font-normal text-[#475569]">
                 Select all that apply <span className="text-[#800020]">*</span>
               </p>
 
@@ -455,16 +467,16 @@ export function SchoolUniformEnquiryPage() {
                         <span
                           aria-hidden="true"
                           className={cn(
-                            'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 transition-colors',
+                            'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded transition-colors',
                             isChecked
-                              ? 'border-[#800020] bg-[#800020] text-white'
-                              : 'border-[#800020]/70 bg-white group-hover:border-[#800020]'
+                              ? 'bg-[#800020] text-white'
+                              : 'bg-[#F3EAE0] text-transparent group-hover:bg-[#EBDCCF]'
                           )}
                         >
-                          {isChecked && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+                          {isChecked && <Check className="h-3.5 w-3.5 stroke-[2.5]" />}
                         </span>
                         <span className="leading-snug">
-                          <span className="block text-[14px] font-semibold text-[#0F172A]">
+                          <span className="block text-[14px] font-medium text-[#0F172A]">
                             {option.title}
                           </span>
                           <span className="block text-[13px] font-normal text-[#475569]">
@@ -476,27 +488,26 @@ export function SchoolUniformEnquiryPage() {
                   })}
                 </div>
 
-                {/* Polo + Folded Uniform Line-Art Illustration matching Reference Image 1 */}
-                <div className="hidden shrink-0 sm:block sm:w-[138px] lg:w-[148px]" aria-hidden="true">
+                {/* Refined Polo + Folded Uniform Line-Art Illustration */}
+                <div className="hidden shrink-0 sm:block sm:w-[144px] lg:w-[156px]" aria-hidden="true">
                   <svg viewBox="0 0 160 185" fill="none" className="h-auto w-full">
-                    {/* Polo outline */}
+                    <circle cx="81" cy="82" r="64" fill="#FBF4E9" />
                     <path
                       d="M52 24 L24 44 L36 68 L50 58 L50 118 L112 118 L112 58 L126 68 L138 44 L110 24 C102 18, 60 18, 52 24 Z"
                       fill="#FFFDF9"
                       stroke="#800020"
-                      strokeWidth="2.5"
+                      strokeWidth="2"
                       strokeLinejoin="round"
                     />
-                    <path d="M62 22 L81 42 L100 22" stroke="#800020" strokeWidth="2.3" strokeLinejoin="round" />
-                    <path d="M81 42 L81 66" stroke="#800020" strokeWidth="2.3" strokeLinecap="round" />
-                    <circle cx="81" cy="50" r="1.8" fill="#800020" />
-                    <circle cx="81" cy="59" r="1.8" fill="#800020" />
-                    {/* Folded Uniform Stack */}
-                    <rect x="34" y="128" width="94" height="18" rx="6" fill="#FBF2D8" stroke="#800020" strokeWidth="2.4" />
-                    <rect x="30" y="146" width="102" height="18" rx="6" fill="#FFFDF9" stroke="#800020" strokeWidth="2.4" />
-                    <rect x="26" y="164" width="110" height="16" rx="6" fill="#FBF2D8" stroke="#800020" strokeWidth="2.4" />
-                    <line x1="48" y1="137" x2="114" y2="137" stroke="#800020" strokeWidth="1.6" strokeLinecap="round" />
-                    <line x1="44" y1="155" x2="118" y2="155" stroke="#800020" strokeWidth="1.6" strokeLinecap="round" />
+                    <path d="M62 22 L81 42 L100 22" stroke="#800020" strokeWidth="1.9" strokeLinejoin="round" />
+                    <path d="M81 42 L81 66" stroke="#800020" strokeWidth="1.9" strokeLinecap="round" />
+                    <circle cx="81" cy="50" r="1.7" fill="#800020" />
+                    <circle cx="81" cy="59" r="1.7" fill="#800020" />
+                    <rect x="34" y="128" width="94" height="17" rx="6" fill="#F8EED8" stroke="#800020" strokeWidth="1.9" />
+                    <rect x="30" y="145" width="102" height="17" rx="6" fill="#FFFDF9" stroke="#800020" strokeWidth="1.9" />
+                    <rect x="26" y="162" width="110" height="16" rx="6" fill="#F8EED8" stroke="#800020" strokeWidth="1.9" />
+                    <line x1="48" y1="136.5" x2="114" y2="136.5" stroke="#C8A575" strokeWidth="1.5" strokeLinecap="round" />
+                    <line x1="44" y1="153.5" x2="118" y2="153.5" stroke="#C8A575" strokeWidth="1.5" strokeLinecap="round" />
                   </svg>
                 </div>
               </div>
@@ -512,10 +523,10 @@ export function SchoolUniformEnquiryPage() {
           {/* Row 2: Section 3 (Approximate Student Strength) & Section 4 (Current Challenges) */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
             {/* Section 3: Approximate Student Strength */}
-            <section className="rounded-xl border border-[#E8DCD0] bg-white/75 p-5 sm:p-6">
+            <section className="rounded-2xl bg-[#FFFDF9]/85 p-5 sm:p-6">
               <SectionRibbon title="3. Approximate Student Strength" />
 
-              <div className="flex items-center justify-between gap-4">
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="space-y-3">
                   {STUDENT_STRENGTH_RADIO_OPTIONS.map((option) => {
                     const isSelected = selectedStrength === option;
@@ -536,10 +547,10 @@ export function SchoolUniformEnquiryPage() {
                         <span
                           aria-hidden="true"
                           className={cn(
-                            'flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors',
+                            'flex h-5 w-5 shrink-0 items-center justify-center rounded-full transition-colors',
                             isSelected
-                              ? 'border-[#800020]'
-                              : 'border-[#800020]/70 group-hover:border-[#800020]'
+                              ? 'bg-[#800020]/15'
+                              : 'bg-[#F3EAE0] group-hover:bg-[#EBDCCF]'
                           )}
                         >
                           {isSelected && <span className="h-2.5 w-2.5 rounded-full bg-[#800020]" />}
@@ -550,15 +561,128 @@ export function SchoolUniformEnquiryPage() {
                   })}
                 </div>
 
-                {/* 3-Person Silhouette Icon matching Reference Image 1 */}
-                <div className="hidden shrink-0 pr-4 sm:block sm:w-[136px]" aria-hidden="true">
-                  <svg viewBox="0 0 140 100" fill="none" className="h-auto w-full">
-                    <circle cx="34" cy="38" r="11" fill="#E5D1B8" />
-                    <path d="M14 82 C14 63, 54 63, 54 82 Z" fill="#E5D1B8" />
-                    <circle cx="106" cy="38" r="11" fill="#E5D1B8" />
-                    <path d="M86 82 C86 63, 126 63, 126 82 Z" fill="#E5D1B8" />
-                    <circle cx="70" cy="30" r="14" fill="#DCBF9D" />
-                    <path d="M44 86 C44 60, 96 60, 96 86 Z" fill="#DCBF9D" />
+                {/* Refined Architectural Three-Person Uniform Composition */}
+                <div
+                  className="mx-auto w-[200px] shrink-0 sm:mx-0 sm:w-[215px] lg:w-[235px]"
+                  aria-hidden="true"
+                >
+                  <svg viewBox="0 0 240 165" fill="none" className="h-auto w-full">
+                    {/* Soft warm architectural halo */}
+                    <ellipse cx="120" cy="144" rx="94" ry="12" fill="#F2E6D7" />
+                    <circle cx="120" cy="78" r="64" fill="#FAF2E7" />
+
+                    {/* Left student figure */}
+                    <g>
+                      <path
+                        d="M26 140 C26 108, 42 93, 62 93 C82 93, 94 108, 94 140 Z"
+                        fill="#EAD4B8"
+                        stroke="#800020"
+                        strokeWidth="1.7"
+                        strokeLinejoin="round"
+                      />
+                      <circle
+                        cx="60"
+                        cy="66"
+                        r="16.5"
+                        fill="#FFFDF9"
+                        stroke="#800020"
+                        strokeWidth="1.7"
+                      />
+                      <path
+                        d="M44 63 C46 50, 74 50, 76 63"
+                        fill="#C89F72"
+                        stroke="#800020"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                      />
+                      <path
+                        d="M50 94 L60 105 L70 94"
+                        fill="#FFFDF9"
+                        stroke="#800020"
+                        strokeWidth="1.5"
+                        strokeLinejoin="round"
+                      />
+                      <line x1="60" y1="105" x2="60" y2="124" stroke="#800020" strokeWidth="1.4" strokeLinecap="round" />
+                    </g>
+
+                    {/* Right student figure */}
+                    <g>
+                      <path
+                        d="M146 140 C146 108, 158 93, 178 93 C198 93, 214 108, 214 140 Z"
+                        fill="#EAD4B8"
+                        stroke="#800020"
+                        strokeWidth="1.7"
+                        strokeLinejoin="round"
+                      />
+                      <circle
+                        cx="180"
+                        cy="66"
+                        r="16.5"
+                        fill="#FFFDF9"
+                        stroke="#800020"
+                        strokeWidth="1.7"
+                      />
+                      <path
+                        d="M164 63 C167 49, 193 49, 196 63"
+                        fill="#C89F72"
+                        stroke="#800020"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                      />
+                      <path
+                        d="M170 94 L180 105 L190 94"
+                        fill="#FFFDF9"
+                        stroke="#800020"
+                        strokeWidth="1.5"
+                        strokeLinejoin="round"
+                      />
+                      <line x1="180" y1="105" x2="180" y2="124" stroke="#800020" strokeWidth="1.4" strokeLinecap="round" />
+                    </g>
+
+                    {/* Center primary student figure (prominent foreground) */}
+                    <g>
+                      <path
+                        d="M72 146 C72 104, 92 84, 120 84 C148 84, 168 104, 168 146 Z"
+                        fill="#800020"
+                        stroke="#59061A"
+                        strokeWidth="1.8"
+                        strokeLinejoin="round"
+                      />
+                      {/* Uniform blazer lapels & crisp shirt collar */}
+                      <path
+                        d="M104 85 L120 112 L136 85 Z"
+                        fill="#FFFDF9"
+                        stroke="#59061A"
+                        strokeWidth="1.5"
+                        strokeLinejoin="round"
+                      />
+                      <path
+                        d="M120 96 L116 122 L120 128 L124 122 Z"
+                        fill="#E2C799"
+                      />
+                      {/* Subtle school crest emblem */}
+                      <rect
+                        x="136"
+                        y="108"
+                        width="11"
+                        height="13"
+                        rx="3"
+                        fill="#E2C799"
+                        opacity="0.95"
+                      />
+                      <circle
+                        cx="120"
+                        cy="52"
+                        r="20.5"
+                        fill="#FFFDF9"
+                        stroke="#59061A"
+                        strokeWidth="1.8"
+                      />
+                      <path
+                        d="M100 49 C103 31, 137 31, 140 49 C132 43, 108 43, 100 49 Z"
+                        fill="#59061A"
+                      />
+                    </g>
                   </svg>
                 </div>
               </div>
@@ -571,10 +695,10 @@ export function SchoolUniformEnquiryPage() {
             </section>
 
             {/* Section 4: Current Challenges */}
-            <section className="rounded-xl border border-[#E8DCD0] bg-white/75 p-5 sm:p-6">
+            <section className="rounded-2xl bg-[#FFFDF9]/85 p-5 sm:p-6">
               <SectionRibbon title="4. Current Challenges" />
 
-              <p className="mb-3.5 text-[13.5px] font-medium text-[#334155]">
+              <p className="mb-3.5 text-[13.5px] font-normal text-[#475569]">
                 What challenges do you face? Select all that apply
               </p>
 
@@ -597,13 +721,13 @@ export function SchoolUniformEnquiryPage() {
                       <span
                         aria-hidden="true"
                         className={cn(
-                          'flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 transition-colors',
+                          'flex h-5 w-5 shrink-0 items-center justify-center rounded transition-colors',
                           isChecked
-                            ? 'border-[#800020] bg-[#800020] text-white'
-                            : 'border-[#800020]/70 bg-white group-hover:border-[#800020]'
+                            ? 'bg-[#800020] text-white'
+                            : 'bg-[#F3EAE0] text-transparent group-hover:bg-[#EBDCCF]'
                         )}
                       >
-                        {isChecked && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+                        {isChecked && <Check className="h-3.5 w-3.5 stroke-[2.5]" />}
                       </span>
                       <span className="text-[14px] font-medium text-[#0F172A]">
                         {challenge === 'Other' ? 'Other (please specify)' : challenge}
@@ -617,7 +741,7 @@ export function SchoolUniformEnquiryPage() {
                 <div className="mt-3.5">
                   <label
                     htmlFor="otherChallenge"
-                    className="mb-1 block text-[12.5px] font-semibold text-[#59061A]"
+                    className="mb-1 block text-[12.5px] font-medium text-[#59061A]"
                   >
                     Specify Challenge <span className="text-[#800020]">*</span>
                   </label>
@@ -642,7 +766,7 @@ export function SchoolUniformEnquiryPage() {
           {/* Row 3: Section 5 (Delivery Requirement) & Section 6 (Order & Service Terms) */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
             {/* Section 5: Delivery Requirement */}
-            <section className="rounded-xl border border-[#E8DCD0] bg-white/75 p-5 sm:p-6 lg:col-span-5">
+            <section className="rounded-2xl bg-[#FFFDF9]/85 p-5 sm:p-6 lg:col-span-5">
               <SectionRibbon title="5. Delivery Requirement" />
 
               <div className="space-y-3">
@@ -666,10 +790,10 @@ export function SchoolUniformEnquiryPage() {
                         <span
                           aria-hidden="true"
                           className={cn(
-                            'flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors',
+                            'flex h-5 w-5 shrink-0 items-center justify-center rounded-full transition-colors',
                             isSelected
-                              ? 'border-[#800020]'
-                              : 'border-[#800020]/70 group-hover:border-[#800020]'
+                              ? 'bg-[#800020]/15'
+                              : 'bg-[#F3EAE0] group-hover:bg-[#EBDCCF]'
                           )}
                         >
                           {isSelected && <span className="h-2.5 w-2.5 rounded-full bg-[#800020]" />}
@@ -681,7 +805,7 @@ export function SchoolUniformEnquiryPage() {
                         <div className="mt-2 pl-8">
                           <label
                             htmlFor="specificDeliveryDate"
-                            className="mb-1 block text-[12px] font-semibold text-[#59061A]"
+                            className="mb-1 block text-[12px] font-medium text-[#59061A]"
                           >
                             Select Target Date <span className="text-[#800020]">*</span>
                           </label>
@@ -717,50 +841,50 @@ export function SchoolUniformEnquiryPage() {
             </section>
 
             {/* Section 6: Order & Service Terms */}
-            <section className="flex flex-col justify-between rounded-xl border border-[#E8DCD0] bg-white/75 p-5 sm:p-6 lg:col-span-7">
+            <section className="flex flex-col justify-between rounded-2xl bg-[#FFFDF9]/85 p-5 sm:p-6 lg:col-span-7">
               <div>
-                <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-[#E2C799] bg-[#FAF1E4] px-4 py-1.5">
-                  <FileCheck2 className="h-5 w-5 text-[#800020]" aria-hidden="true" />
-                  <h2 className="font-heading text-[15px] font-bold text-[#800020] sm:text-[16.5px]">
+                <div className="mb-5 inline-flex items-center gap-2.5 rounded-full bg-[#FAF1E4] px-4 py-1.5">
+                  <FileCheck2 className="h-4 w-4 stroke-[1.6] text-[#800020]" aria-hidden="true" />
+                  <h2 className="font-heading text-[15px] font-semibold text-[#800020] sm:text-[16px]">
                     Order &amp; Service Terms
                   </h2>
                 </div>
 
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
                   <div className="space-y-1.5">
-                    <Coins className="h-6 w-6 stroke-[1.6] text-[#800020]" aria-hidden="true" />
-                    <h3 className="font-heading text-[14px] font-bold text-[#800020]">Payment</h3>
-                    <p className="text-[13px] leading-relaxed text-[#334155]">
+                    <Coins className="h-5 w-5 stroke-[1.6] text-[#800020]" aria-hidden="true" />
+                    <h3 className="font-heading text-[14px] font-semibold text-[#800020]">Payment</h3>
+                    <p className="text-[13px] font-normal leading-relaxed text-[#334155]">
                       50% advance on order confirmation and 50% before dispatch.
                     </p>
                   </div>
 
                   <div className="space-y-1.5">
-                    <BadgeCheck className="h-6 w-6 stroke-[1.6] text-[#800020]" aria-hidden="true" />
-                    <h3 className="font-heading text-[14px] font-bold text-[#800020]">
+                    <BadgeCheck className="h-5 w-5 stroke-[1.6] text-[#800020]" aria-hidden="true" />
+                    <h3 className="font-heading text-[14px] font-semibold text-[#800020]">
                       Logo &amp; Design
                     </h3>
-                    <p className="text-[13px] leading-relaxed text-[#334155]">
+                    <p className="text-[13px] font-normal leading-relaxed text-[#334155]">
                       Production will start after your final approval.
                     </p>
                   </div>
 
                   <div className="space-y-1.5">
-                    <CalendarDays className="h-6 w-6 stroke-[1.6] text-[#800020]" aria-hidden="true" />
-                    <h3 className="font-heading text-[14px] font-bold text-[#800020]">
+                    <CalendarDays className="h-5 w-5 stroke-[1.6] text-[#800020]" aria-hidden="true" />
+                    <h3 className="font-heading text-[14px] font-semibold text-[#800020]">
                       Production Timeline
                     </h3>
-                    <p className="text-[13px] leading-relaxed text-[#334155]">
+                    <p className="text-[13px] font-normal leading-relaxed text-[#334155]">
                       Depends on order quantity and final approval.
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-5 flex items-start gap-2 rounded-lg border border-[#EAE0D5] bg-[#FDF9F3] px-3.5 py-2.5 text-[12.5px] text-[#334155]">
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#800020]" aria-hidden="true" />
+              <div className="mt-5 flex items-start gap-2 rounded-lg bg-[#FDF9F3] px-3.5 py-2.5 text-[12.5px] font-normal text-[#334155]">
+                <Info className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.6] text-[#800020]" aria-hidden="true" />
                 <p>
-                  <span className="font-bold text-[#1E293B]">Other Terms:</span> Fabric and
+                  <span className="font-medium text-[#1E293B]">Other Terms:</span> Fabric and
                   specifications as per approval. <span className="mx-1.5 text-[#CBD5E1]">|</span>{' '}
                   Delivery as per agreed schedule.
                 </p>

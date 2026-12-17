@@ -32,12 +32,12 @@ export function ServiceTextOverlay({ isPlaying }: ServiceTextOverlayProps) {
   return (
     <div
       aria-live="polite"
-      className="service-text-overlay pointer-events-none absolute inset-x-0 bottom-7 z-20 flex justify-center pl-14 pr-4 sm:bottom-10 sm:px-20 lg:bottom-12"
+      className="service-text-overlay pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-6 sm:px-14 lg:px-20"
     >
-      <div className="overflow-hidden py-1">
+      <div className="max-w-4xl overflow-hidden px-3 py-3">
         <p
           key={prefersReducedMotion ? 'reduced' : activeIndex}
-          className={`animated-service-text text-center text-[22px] font-semibold leading-tight tracking-[-0.015em] text-white drop-shadow-[0_2px_14px_rgba(6,21,56,0.75)] min-[375px]:text-[24px] sm:text-[30px] md:text-[34px] lg:text-[38px] xl:text-[42px] ${
+          className={`animated-service-text font-heading text-center text-[22px] font-semibold leading-[1.22] tracking-[-0.015em] text-[#FFFDF9] drop-shadow-[0_4px_18px_rgba(20,0,5,0.85)] min-[375px]:text-[25px] sm:text-[34px] md:text-[40px] lg:text-[46px] xl:text-[52px] ${
             prefersReducedMotion || !isPlaying ? '' : 'animate-service-text-cycle'
           }`}
         >

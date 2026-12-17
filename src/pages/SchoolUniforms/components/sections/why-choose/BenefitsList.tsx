@@ -25,6 +25,7 @@ export function BenefitsList({ sectionRef }: BenefitsListProps) {
 
     const updateActiveFromScroll = () => {
       rafId = null;
+      if (window.innerWidth < 1024) return;
       const targetY = window.innerHeight * 0.52;
       let closestIdx = 0;
       let smallestDistance = Number.POSITIVE_INFINITY;
@@ -32,6 +33,7 @@ export function BenefitsList({ sectionRef }: BenefitsListProps) {
       itemRefs.current.forEach((el, idx) => {
         if (!el) return;
         const rect = el.getBoundingClientRect();
+        if (rect.height === 0) return;
         const centerY = rect.top + rect.height / 2;
         const dist = Math.abs(centerY - targetY);
         if (dist < smallestDistance) {

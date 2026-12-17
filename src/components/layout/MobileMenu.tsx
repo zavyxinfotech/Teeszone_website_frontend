@@ -3,20 +3,17 @@ import { NavLink } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { navigationLinks } from '@/data/navigation';
 import { X, ArrowRight } from 'lucide-react';
-import { Button } from '@/components/common/Button';
 
 interface MobileMenuProps {
   isOpen: boolean;
   onClose: () => void;
-  onOpenQuote: () => void;
+  onOpenQuote?: () => void;
   ctaLabel?: string;
 }
 
 export const MobileMenu: React.FC<MobileMenuProps> = ({
   isOpen,
   onClose,
-  onOpenQuote,
-  ctaLabel = 'Get a Free Quote',
 }) => {
   return (
     <AnimatePresence>
@@ -75,22 +72,6 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                   </NavLink>
                 ))}
               </nav>
-
-              {/* Quote CTA */}
-              <div className="pt-2">
-                <Button
-                  variant="primary"
-                  size="md"
-                  className="w-full justify-center text-xs py-2.5 px-3 bg-[#80011F] hover:bg-[#5B0116]"
-                  withArrow
-                  onClick={() => {
-                    onClose();
-                    onOpenQuote();
-                  }}
-                >
-                  {ctaLabel}
-                </Button>
-              </div>
             </div>
 
             {/* Quick Contact (phone, mail, address) completely removed as requested */}

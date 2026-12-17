@@ -11,11 +11,11 @@ export function HeroSection() {
     >
       <HeroDecorations />
 
-      {/* Desktop Right-Half Curved Image + Mobile Top Curved Image */}
+      {/* Desktop Right-Half Curved Image; Mobile image renders inside HeroContent */}
       <div className="relative lg:min-h-[580px] xl:min-h-[600px]">
-        <HeroImage />
+        <HeroImage desktopOnly />
 
-        <Container className="relative z-10 pt-5 pb-4 sm:pt-7 sm:pb-6 lg:py-16 xl:py-20">
+        <Container className="relative z-10 py-2 sm:py-4 lg:py-16 xl:py-20">
           <div className="lg:w-[50%] xl:w-[49%]">
             <HeroContent />
           </div>

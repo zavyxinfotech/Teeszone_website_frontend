@@ -2,6 +2,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, GraduationCap } from 'lucide-react';
 import { useScrollToSection } from '@/hooks/useScrollToSection';
+import { MobileHeroImage } from './HeroImage';
 
 export function HeroContent() {
   const scrollToSection = useScrollToSection();
@@ -86,7 +87,7 @@ export function HeroContent() {
             className={`headline-line-3 block ${maskClass()}`}
           >
             Our{' '}
-            <span className="relative inline-block font-bold text-[#800020]">
+            <span className="relative inline-block font-semibold text-[#800020]">
               Apparel Expertise.
               {/* Subtle hand-drawn golden underline */}
               <svg
@@ -152,6 +153,9 @@ export function HeroContent() {
           house uniforms and event T-shirts.
         </p>
       </div>
+
+      {/* Mobile Image positioned strictly after Label -> Heading -> Description */}
+      <MobileHeroImage />
 
       {/* Phase 5: CTA Buttons */}
       <div className="cta-container mt-7 flex w-full flex-col gap-3 sm:mt-8 sm:w-auto sm:flex-row sm:items-center sm:gap-4">

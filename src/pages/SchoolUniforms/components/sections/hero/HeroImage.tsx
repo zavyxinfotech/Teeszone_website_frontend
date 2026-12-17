@@ -1,4 +1,29 @@
-export function HeroImage() {
+export function MobileHeroImage() {
+  return (
+    <div className="mt-6 w-full lg:hidden">
+      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-[#FDF2F4] shadow-soft">
+        <img
+          src="/images/hero-school-students.jpg"
+          alt="School students wearing customised white and navy school uniforms on campus"
+          className="h-full w-full object-cover object-[50%_18%]"
+          width={1200}
+          height={675}
+          fetchPriority="high"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#800020] via-[#C9A227] to-[#800020]"
+        />
+      </div>
+    </div>
+  );
+}
+
+interface HeroImageProps {
+  desktopOnly?: boolean;
+}
+
+export function HeroImage({ desktopOnly = false }: HeroImageProps) {
   return (
     <>
       {/* Desktop Curved Image Composition (Right Half) */}
@@ -51,55 +76,8 @@ export function HeroImage() {
         </div>
       </div>
 
-      {/* Mobile & Tablet Curved Image Composition (Top of Hero) */}
-      <div className="relative w-full overflow-hidden lg:hidden">
-        <svg className="absolute h-0 w-0" aria-hidden="true">
-          <defs>
-            <clipPath id="hero-mobile-curve" clipPathUnits="objectBoundingBox">
-              <path d="M 0 0 L 1 0 L 1 0.80 C 0.72 0.99, 0.28 0.99, 0 0.88 Z" />
-            </clipPath>
-          </defs>
-        </svg>
-
-        <div className="relative h-[250px] w-full sm:h-[330px]">
-          <div
-            className="animate-hero-image h-full w-full"
-            style={{ clipPath: 'url(#hero-mobile-curve)' }}
-          >
-            <img
-              src="/images/hero-school-students.jpg"
-              alt="School students wearing customised white and navy school uniforms on campus"
-              className="h-full w-full object-cover object-[58%_16%]"
-              width={1200}
-              height={675}
-              fetchPriority="high"
-            />
-          </div>
-
-          {/* Decorative blue & yellow curves along mobile bottom arc */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 400 260"
-            fill="none"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute inset-0 h-full w-full"
-          >
-            <path
-              d="M 120 250 C 235 258, 330 236, 400 202"
-              stroke="#800020"
-              strokeWidth="4.5"
-              strokeLinecap="round"
-              opacity="0.78"
-            />
-            <path
-              d="M 10 232 C 55 245, 110 252, 168 252"
-              stroke="#C9A227"
-              strokeWidth="4"
-              strokeLinecap="round"
-            />
-          </svg>
-        </div>
-      </div>
+      {/* Mobile & Tablet Curved Image Composition (when not rendered inline in HeroContent) */}
+      {!desktopOnly && <MobileHeroImage />}
     </>
   );
 }

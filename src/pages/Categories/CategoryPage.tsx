@@ -355,13 +355,15 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
                   </button>
                 )}
 
-                <Link
-                  to={secondaryContactPath}
-                  onClick={handleSecondaryClick}
-                  className="inline-flex items-center justify-center px-7 py-3.5 sm:py-4 rounded-full bg-white/90 hover:bg-white text-burgundy-700 border border-burgundy-700/50 hover:border-burgundy-700 font-heading font-semibold text-sm sm:text-base shadow-2xs hover:shadow-soft transition-all duration-300 cursor-pointer"
-                >
-                  {category.secondaryCtaText}
-                </Link>
+                {slug !== 'school' && (
+                  <Link
+                    to={secondaryContactPath}
+                    onClick={handleSecondaryClick}
+                    className="inline-flex items-center justify-center px-7 py-3.5 sm:py-4 rounded-full bg-white/90 hover:bg-white text-burgundy-700 border border-burgundy-700/50 hover:border-burgundy-700 font-heading font-semibold text-sm sm:text-base shadow-2xs hover:shadow-soft transition-all duration-300 cursor-pointer"
+                  >
+                    {category.secondaryCtaText}
+                  </Link>
+                )}
               </div>
             </div>
 
@@ -404,8 +406,8 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
                 })}
               </div>
 
-              {/* Action Buttons (Side-by-Side on Mobile for Compact Fit) */}
-              <div className="grid grid-cols-2 gap-2 pt-0.5">
+              {/* Action Buttons (Side-by-Side on Mobile for Compact Fit; Single CTA for School) */}
+              <div className={slug === 'school' ? 'grid grid-cols-1 pt-0.5' : 'grid grid-cols-2 gap-2 pt-0.5'}>
                 {slug === 'school' ? (
                   <Link
                     to="/school-uniforms"
@@ -427,13 +429,15 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
                   </button>
                 )}
 
-                <Link
-                  to={secondaryContactPath}
-                  onClick={handleSecondaryClick}
-                  className="w-full inline-flex items-center justify-center px-3 py-2 rounded-full bg-white text-burgundy-700 border border-burgundy-700/50 font-heading font-semibold text-[11px] leading-tight shadow-2xs transition-all cursor-pointer text-center"
-                >
-                  {category.secondaryCtaText}
-                </Link>
+                {slug !== 'school' && (
+                  <Link
+                    to={secondaryContactPath}
+                    onClick={handleSecondaryClick}
+                    className="w-full inline-flex items-center justify-center px-3 py-2 rounded-full bg-white text-burgundy-700 border border-burgundy-700/50 font-heading font-semibold text-[11px] leading-tight shadow-2xs transition-all cursor-pointer text-center"
+                  >
+                    {category.secondaryCtaText}
+                  </Link>
+                )}
               </div>
             </div>
           </div>

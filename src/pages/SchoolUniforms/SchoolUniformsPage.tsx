@@ -1,5 +1,4 @@
 import { useLayoutEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer as MainFooter } from '@/components/layout/Footer';
 import { usePageSEO } from '@/hooks/usePageSEO';
@@ -15,8 +14,6 @@ import { SolutionsSection } from './components/sections/SolutionsSection';
 import { WhyTeesZoneSection } from './components/sections/WhyTeesZoneSection';
 
 export function SchoolUniformsPage() {
-  const navigate = useNavigate();
-
   usePageSEO({
     title: 'School Uniform Manufacturer & Supplier | TeesZone',
     description:
@@ -46,14 +43,8 @@ export function SchoolUniformsPage() {
 
   return (
     <div className="school-uniforms-landing flex min-h-screen flex-col bg-[#FFFDF9] text-charcoal-900 selection:bg-burgundy-700 selection:text-white">
-      <Navbar
-        sticky
-        forceSolid
-        ctaLabel="Explore School Uniform Solutions"
-        ctaLabelCompact="Uniform Enquiry"
-        onOpenQuote={() => navigate('/school-uniform-enquiry')}
-      />
-      <main className="flex-1 overflow-x-hidden">
+      <Navbar sticky forceSolid />
+      <main className="flex-1 overflow-x-clip">
         <HeroVideoSection />
         <HeroSection />
         <SolutionsSection />
