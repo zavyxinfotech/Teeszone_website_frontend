@@ -67,8 +67,9 @@ export function scheduleIdleMediaPrefetch(): () => void {
     prefetchRouteResources('/products');
   };
 
-  if ('requestIdleCallback' in window) {
-    const id = window.requestIdleCallback(run, { timeout: 2500 });
+  const ric = window.requestIdleCallback;
+  if (typeof ric === 'function') {
+    const id = ric(run, { timeout: 2500 });
     return () => window.cancelIdleCallback(id);
   }
 

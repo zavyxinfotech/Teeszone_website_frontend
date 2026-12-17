@@ -2,6 +2,9 @@
   RewriteEngine On
   RewriteBase /
 
+  # Never intercept API routes with host redirects or React SPA fallback
+  RewriteRule ^api(/|$) - [L]
+
   # Canonical host redirect: non-www -> www (HTTPS)
   RewriteCond %{HTTP_HOST} ^teeszone\.in$ [NC]
   RewriteRule ^(.*)$ https://www.teeszone.in/$1 [R=301,L]

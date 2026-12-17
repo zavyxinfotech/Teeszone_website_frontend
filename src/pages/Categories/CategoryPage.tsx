@@ -334,13 +334,26 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
 
               {/* Action Buttons (Desktop view) */}
               <div className="hidden sm:flex flex-wrap items-center gap-4 pt-2">
-                <button
-                  onClick={handleQuoteClick}
-                  className="group inline-flex items-center justify-center gap-2.5 px-8 py-3.5 sm:py-4 rounded-full bg-burgundy-700 hover:bg-burgundy-800 text-white font-heading font-semibold text-sm sm:text-base shadow-soft hover:shadow-soft-lg transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
-                >
-                  <span>{category.primaryCtaText}</span>
-                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </button>
+                {slug === 'school' ? (
+                  <Link
+                    to="/school-uniforms"
+                    onClick={() =>
+                      trackEvent('quote_cta_click', { cta_location: 'category_school_landing_cta' })
+                    }
+                    className="group inline-flex items-center justify-center gap-2.5 px-8 py-3.5 sm:py-4 rounded-full bg-burgundy-700 hover:bg-burgundy-800 text-white font-heading font-semibold text-sm sm:text-base shadow-soft hover:shadow-soft-lg transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                  >
+                    <span>{category.primaryCtaText}</span>
+                    <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </Link>
+                ) : (
+                  <button
+                    onClick={handleQuoteClick}
+                    className="group inline-flex items-center justify-center gap-2.5 px-8 py-3.5 sm:py-4 rounded-full bg-burgundy-700 hover:bg-burgundy-800 text-white font-heading font-semibold text-sm sm:text-base shadow-soft hover:shadow-soft-lg transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                  >
+                    <span>{category.primaryCtaText}</span>
+                    <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </button>
+                )}
 
                 <Link
                   to={secondaryContactPath}
@@ -393,13 +406,26 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedSlug, onOpenQu
 
               {/* Action Buttons (Side-by-Side on Mobile for Compact Fit) */}
               <div className="grid grid-cols-2 gap-2 pt-0.5">
-                <button
-                  onClick={handleQuoteClick}
-                  className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-burgundy-700 hover:bg-burgundy-800 text-white font-heading font-semibold text-[11px] leading-tight shadow-soft transition-all cursor-pointer text-center"
-                >
-                  <span>{category.primaryCtaText}</span>
-                  <ArrowRight className="w-3 h-3 shrink-0" />
-                </button>
+                {slug === 'school' ? (
+                  <Link
+                    to="/school-uniforms"
+                    onClick={() =>
+                      trackEvent('quote_cta_click', { cta_location: 'category_school_landing_cta' })
+                    }
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-burgundy-700 hover:bg-burgundy-800 text-white font-heading font-semibold text-[11px] leading-tight shadow-soft transition-all cursor-pointer text-center"
+                  >
+                    <span>{category.primaryCtaText}</span>
+                    <ArrowRight className="w-3 h-3 shrink-0" />
+                  </Link>
+                ) : (
+                  <button
+                    onClick={handleQuoteClick}
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-burgundy-700 hover:bg-burgundy-800 text-white font-heading font-semibold text-[11px] leading-tight shadow-soft transition-all cursor-pointer text-center"
+                  >
+                    <span>{category.primaryCtaText}</span>
+                    <ArrowRight className="w-3 h-3 shrink-0" />
+                  </button>
+                )}
 
                 <Link
                   to={secondaryContactPath}

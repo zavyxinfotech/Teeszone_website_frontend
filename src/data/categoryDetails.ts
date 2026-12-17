@@ -423,7 +423,7 @@ export const categoryDetails: Record<ProductCategory, CategoryDetail> = {
       { icon: 'package', label: 'Size Range', value: 'Student to Adult Fit' },
       { icon: 'calendar', label: 'Repeat Orders', value: 'Archived Specs Support' },
     ],
-    primaryCtaText: 'Send Institutional Enquiry',
+    primaryCtaText: 'Explore School Uniform Solutions',
     secondaryCtaText: 'Enquire About Repeat Orders',
     overview:
       'TeesZone provides school and institutional apparel designed for educational campuses, colleges and academies. From house-colour T-shirts and collared polos to institutional branding, multi-age size ranges and repeat-order coordination, specifications are confirmed directly with your institution.',

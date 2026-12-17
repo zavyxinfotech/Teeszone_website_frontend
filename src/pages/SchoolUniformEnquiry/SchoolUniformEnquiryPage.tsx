@@ -1,0 +1,832 @@
+import React, { useLayoutEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+import {
+  AlertCircle,
+  Award,
+  BadgeCheck,
+  CalendarCheck2,
+  CalendarDays,
+  Check,
+  CheckCircle2,
+  Coins,
+  FileCheck2,
+  Info,
+  Layers,
+  Loader2,
+  PencilRuler,
+  Send,
+} from 'lucide-react';
+import { usePageSEO } from '@/hooks/usePageSEO';
+import '@/styles/schoolUniforms.css';
+import { trackEvent } from '@/utils/analytics';
+import { cn } from '@/lib/utils';
+import {
+  CURRENT_CHALLENGES_OPTIONS,
+  DELIVERY_REQUIREMENT_OPTIONS,
+  STUDENT_STRENGTH_RADIO_OPTIONS,
+  UNIFORM_REQUIREMENT_OPTIONS,
+  schoolEnquirySchema,
+  type SchoolEnquirySchemaInput,
+} from '@/lib/schoolUniformsValidation';
+import { submitSchoolEnquiry } from '@/services/schoolEnquiryService';
+import type { SchoolEnquirySubmissionResult } from '@/types/schoolEnquiry';
+
+function generateSubmissionToken(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  return `tz-${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
+}
+
+const SectionRibbon: React.FC<{ title: string }> = ({ title }) => (
+  <div className="mb-4 flex items-stretch">
+    <div
+      className="inline-flex items-center bg-[#800020] px-4 py-1.5 pr-7 font-heading text-[15px] font-bold tracking-tight text-white sm:text-[16.5px]"
+      style={{ clipPath: 'polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%)' }}
+    >
+      {title}
+    </div>
+    <div
+      aria-hidden="true"
+      className="-ml-3 w-5 bg-[#E2C799]"
+      style={{ clipPath: 'polygon(14px 0, 100% 0, calc(100% - 8px) 100%, 0 100%)' }}
+    />
+  </div>
+);
+
+const BENEFIT_HIGHLIGHTS = [
+  { icon: Award, line1: 'Consistent', line2: 'Quality' },
+  { icon: PencilRuler, line1: 'Custom', line2: 'Design Support' },
+  { icon: Layers, line1: 'Right', line2: 'Fabric Selection' },
+  { icon: CalendarCheck2, line1: 'Planned', line2: 'Delivery' },
+] as const;
+
+export function SchoolUniformEnquiryPage() {
+  const [submissionResult, setSubmissionResult] = useState<SchoolEnquirySubmissionResult | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+
+  usePageSEO({
+    title: 'Plan Your School Uniform Requirement | TeesZone',
+    description:
+      'Share your school uniform details, student strength, challenges and delivery timeline to request a customised uniform proposal from TeesZone.',
+    canonicalPath: '/school-uniform-enquiry',
+    ogImage: 'https://www.teeszone.in/images/hero-school-students.jpg',
+  });
+
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
+
+  const {
+    register,
+    handleSubmit,
+    watch,
+    setValue,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm<SchoolEnquirySchemaInput>({
+    resolver: zodResolver(schoolEnquirySchema),
+    defaultValues: {
+      schoolName: '',
+      contactPerson: '',
+      mobileNumber: '',
+      cityDistrict: '',
+      uniformRequirements: [],
+      studentStrength: '',
+      currentChallenges: [],
+      otherChallenge: '',
+      deliveryRequirement: '',
+      specificDeliveryDate: '',
+      submissionToken: generateSubmissionToken(),
+      website: '',
+    },
+  });
+
+  const selectedUniforms = watch('uniformRequirements');
+  const selectedStrength = watch('studentStrength');
+  const selectedChallenges = watch('currentChallenges');
+  const selectedDelivery = watch('deliveryRequirement');
+  const hasOtherChallenge = selectedChallenges.includes('Other');
+  const isSpecificDateSelected = selectedDelivery === 'Other Specific Date';
+
+  const toggleCheckboxValue = (
+    field: 'uniformRequirements' | 'currentChallenges',
+    current: string[],
+    option: string
+  ) => {
+    const exists = current.includes(option);
+    const next = exists ? current.filter((item) => item !== option) : [...current, option];
+    setValue(field, next, { shouldValidate: true });
+    if (field === 'currentChallenges' && option === 'Other' && exists) {
+      setValue('otherChallenge', '', { shouldValidate: true });
+    }
+  };
+
+  const onSubmit = async (data: SchoolEnquirySchemaInput) => {
+    setSubmitError(null);
+    setSubmissionResult(null);
+
+    try {
+      const result = await submitSchoolEnquiry(data);
+      setSubmissionResult(result);
+      trackEvent('form_submit_success', {
+        cta_location: 'school_uniform_enquiry_page',
+        requirement_type: data.uniformRequirements.join(', '),
+      });
+
+      if (result.success) {
+        reset({
+          schoolName: '',
+          contactPerson: '',
+          mobileNumber: '',
+          cityDistrict: '',
+          uniformRequirements: [],
+          studentStrength: '',
+          currentChallenges: [],
+          otherChallenge: '',
+          deliveryRequirement: '',
+          specificDeliveryDate: '',
+          submissionToken: generateSubmissionToken(),
+          website: '',
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : 'Unable to submit your proposal request right now. Please try again or call +91 75500 67704.'
+      );
+    }
+  };
+
+  const inputBaseClass =
+    'w-full rounded-lg border border-[#800020]/55 bg-white/95 px-3.5 py-2.5 text-[14px] text-[#0F172A] placeholder:text-[#64748B]/75 transition-colors focus:border-[#800020] focus:outline-none focus:ring-2 focus:ring-[#800020]/15';
+
+  return (
+    <div className="school-uniforms-landing min-h-screen w-full overflow-x-hidden bg-gradient-to-b from-[#FDF9F3] via-[#FCF6EE] to-[#FAF1E6] text-[#0F172A] selection:bg-[#800020] selection:text-white">
+      {/* Top Curved Burgundy Header & Hero Banner */}
+      <header className="relative w-full overflow-hidden">
+        {/* Top-left curved burgundy ribbon shape matching reference */}
+        <div className="relative z-10 flex w-full items-start justify-between">
+          <div className="relative w-[82%] sm:w-[58%] lg:w-[46%]">
+            <svg
+              viewBox="0 0 600 130"
+              fill="none"
+              preserveAspectRatio="none"
+              className="block h-[86px] w-full sm:h-[108px] lg:h-[124px]"
+              aria-hidden="true"
+            >
+              <path
+                d="M0 0 L600 0 C475 55, 290 120, 0 118 Z"
+                fill="#E8D2AF"
+                opacity="0.7"
+              />
+              <path
+                d="M0 0 L565 0 C435 58, 260 112, 0 110 Z"
+                fill="#800020"
+              />
+              <path
+                d="M0 0 L430 0 C310 52, 165 88, 0 92 Z"
+                fill="#6B021C"
+                opacity="0.75"
+              />
+            </svg>
+
+            <Link
+              to="/"
+              aria-label="TeesZone Home"
+              className="absolute left-4 top-3.5 inline-flex items-center sm:left-8 sm:top-4 lg:left-12 lg:top-5"
+            >
+              <img
+                src="/assets/logo/teeszone-logo.webp"
+                alt="TeesZone — Elevate your style with custom tees"
+                className="h-9 w-auto object-contain brightness-0 invert sm:h-11 lg:h-[52px]"
+              />
+            </Link>
+          </div>
+        </div>
+
+        {/* Desktop & Tablet Blended Right-Side Student Visual */}
+        <div className="pointer-events-none absolute right-0 top-0 hidden h-full w-[48%] overflow-hidden md:block lg:w-[46%]">
+          <img
+            src="/images/hero-school-students.jpg"
+            alt="Students wearing TeesZone custom school uniforms"
+            className="h-full w-full object-cover object-[58%_15%]"
+            style={{
+              WebkitMaskImage:
+                'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.85) 26%, black 100%), linear-gradient(to top, transparent 0%, black 22%)',
+              WebkitMaskComposite: 'source-in',
+              maskImage:
+                'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.85) 26%, black 100%), linear-gradient(to top, transparent 0%, black 22%)',
+              maskComposite: 'intersect',
+            }}
+          />
+        </div>
+
+        {/* Main Header Copy */}
+        <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 pb-5 pt-2 sm:px-6 sm:pb-6 lg:px-10 lg:pb-8">
+          <div className="max-w-xl md:max-w-[54%]">
+            <h1 className="font-heading text-[26px] font-bold leading-[1.15] tracking-tight text-[#1E293B] sm:text-[34px] lg:text-[40px]">
+              Plan Your
+              <span className="mt-0.5 block font-extrabold text-[#800020]">
+                School Uniform Requirement
+              </span>
+            </h1>
+            <p className="mt-2.5 max-w-lg text-[14px] font-normal leading-relaxed text-[#334155] sm:text-[15.5px]">
+              Share a few details and let our team suggest the best uniform solution for your school.
+            </p>
+          </div>
+
+          {/* Mobile Student Photo Banner */}
+          <div className="mt-4 overflow-hidden rounded-xl border border-[#E8DCD2] md:hidden">
+            <img
+              src="/images/hero-school-students.jpg"
+              alt="Students wearing TeesZone custom school uniforms"
+              className="h-44 w-full object-cover object-[58%_18%] sm:h-52"
+            />
+          </div>
+
+          {/* Four Benefit Highlights Strip */}
+          <div className="mt-6 grid grid-cols-2 divide-y divide-[#E6D8CB] rounded-xl border border-[#EAE0D5] bg-white/75 backdrop-blur-xs sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+            {BENEFIT_HIGHLIGHTS.map((item) => {
+              const IconComp = item.icon;
+              return (
+                <div
+                  key={item.line2}
+                  className="flex items-center gap-3 px-4 py-3 sm:justify-center sm:px-3 sm:py-3.5"
+                >
+                  <IconComp
+                    className="h-6 w-6 shrink-0 stroke-[1.6] text-[#800020] sm:h-7 sm:w-7"
+                    aria-hidden="true"
+                  />
+                  <div className="leading-tight">
+                    <span className="block text-[12.5px] font-semibold text-[#1E293B] sm:text-[13px]">
+                      {item.line1}
+                    </span>
+                    <span className="block text-[12.5px] font-semibold text-[#1E293B] sm:text-[13px]">
+                      {item.line2}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </header>
+
+      {/* Main Full-Width Form Section (No large enclosing card) */}
+      <main className="mx-auto w-full max-w-[1400px] px-4 pb-12 pt-2 sm:px-6 lg:px-10 lg:pb-16">
+        {submissionResult?.success && (
+          <div
+            role="status"
+            className="mb-6 flex items-start gap-3.5 rounded-xl border border-emerald-300 bg-emerald-50/95 p-5 text-[#0F172A]"
+          >
+            <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-emerald-600" aria-hidden="true" />
+            <div>
+              <h2 className="font-heading text-[16px] font-bold text-emerald-950 sm:text-[18px]">
+                Proposal Request Submitted Successfully
+              </h2>
+              <p className="mt-1 text-[14px] leading-relaxed text-emerald-900">
+                {submissionResult.message}
+              </p>
+              {submissionResult.enquiryId && (
+                <p className="mt-1.5 text-[13px] font-semibold text-emerald-800">
+                  Enquiry Reference ID: #{submissionResult.enquiryId}
+                </p>
+              )}
+              <div className="mt-3 flex flex-wrap gap-3">
+                <Link
+                  to="/school-uniforms"
+                  className="inline-flex items-center rounded-full border border-emerald-700/30 bg-white px-4 py-1.5 text-[12.5px] font-semibold text-emerald-900 transition-colors hover:bg-emerald-100"
+                >
+                  Back to School Uniforms
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {submitError && (
+          <div
+            role="alert"
+            className="mb-6 flex items-start gap-3 rounded-xl border border-red-300 bg-red-50 p-4 text-[14px] text-red-900"
+          >
+            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" aria-hidden="true" />
+            <div>
+              <p className="font-semibold">Unable to Submit Proposal Request</p>
+              <p className="mt-0.5 text-[13.5px]">{submitError}</p>
+            </div>
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
+          {/* Honeypot anti-spam trap */}
+          <div className="hidden" aria-hidden="true">
+            <label htmlFor="website-trap">Website</label>
+            <input id="website-trap" type="text" tabIndex={-1} autoComplete="off" {...register('website')} />
+          </div>
+
+          {/* Row 1: Section 1 (School Details) & Section 2 (Uniform Requirement) */}
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+            {/* Section 1: School Details */}
+            <section className="rounded-xl border border-[#E8DCD0] bg-white/75 p-5 sm:p-6">
+              <SectionRibbon title="1. School Details" />
+
+              <div className="space-y-4">
+                <div>
+                  <label
+                    htmlFor="schoolName"
+                    className="mb-1 block text-[13.5px] font-semibold text-[#1E293B]"
+                  >
+                    School Name <span className="text-[#800020]">*</span>
+                  </label>
+                  <input
+                    id="schoolName"
+                    type="text"
+                    placeholder="Enter your school or institution name"
+                    aria-invalid={Boolean(errors.schoolName)}
+                    className={cn(inputBaseClass, errors.schoolName && 'border-red-500')}
+                    {...register('schoolName')}
+                  />
+                  {errors.schoolName && (
+                    <p role="alert" className="mt-1 text-[12px] font-medium text-red-600">
+                      {errors.schoolName.message}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contactPerson"
+                    className="mb-1 block text-[13.5px] font-semibold text-[#1E293B]"
+                  >
+                    Contact Person &amp; Designation <span className="text-[#800020]">*</span>
+                  </label>
+                  <input
+                    id="contactPerson"
+                    type="text"
+                    placeholder="e.g. Rajesh Kumar – Principal / Correspondent"
+                    aria-invalid={Boolean(errors.contactPerson)}
+                    className={cn(inputBaseClass, errors.contactPerson && 'border-red-500')}
+                    {...register('contactPerson')}
+                  />
+                  {errors.contactPerson && (
+                    <p role="alert" className="mt-1 text-[12px] font-medium text-red-600">
+                      {errors.contactPerson.message}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="mobileNumber"
+                    className="mb-1 block text-[13.5px] font-semibold text-[#1E293B]"
+                  >
+                    Mobile Number <span className="text-[#800020]">*</span>
+                  </label>
+                  <input
+                    id="mobileNumber"
+                    type="tel"
+                    inputMode="tel"
+                    placeholder="+91 10-digit mobile number"
+                    aria-invalid={Boolean(errors.mobileNumber)}
+                    className={cn(inputBaseClass, errors.mobileNumber && 'border-red-500')}
+                    {...register('mobileNumber')}
+                  />
+                  {errors.mobileNumber && (
+                    <p role="alert" className="mt-1 text-[12px] font-medium text-red-600">
+                      {errors.mobileNumber.message}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="cityDistrict"
+                    className="mb-1 block text-[13.5px] font-semibold text-[#1E293B]"
+                  >
+                    City / District <span className="text-[#800020]">*</span>
+                  </label>
+                  <input
+                    id="cityDistrict"
+                    type="text"
+                    placeholder="e.g. Erode, Tamil Nadu"
+                    aria-invalid={Boolean(errors.cityDistrict)}
+                    className={cn(inputBaseClass, errors.cityDistrict && 'border-red-500')}
+                    {...register('cityDistrict')}
+                  />
+                  {errors.cityDistrict && (
+                    <p role="alert" className="mt-1 text-[12px] font-medium text-red-600">
+                      {errors.cityDistrict.message}
+                    </p>
+                  )}
+                </div>
+              </div>
+            </section>
+
+            {/* Section 2: Uniform Requirement */}
+            <section className="rounded-xl border border-[#E8DCD0] bg-white/75 p-5 sm:p-6">
+              <SectionRibbon title="2. Uniform Requirement" />
+
+              <p className="mb-3.5 text-[13.5px] font-medium text-[#334155]">
+                Select all that apply <span className="text-[#800020]">*</span>
+              </p>
+
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex-1 space-y-3.5">
+                  {UNIFORM_REQUIREMENT_OPTIONS.map((option) => {
+                    const isChecked = selectedUniforms.includes(option.value);
+                    return (
+                      <label
+                        key={option.value}
+                        className="group flex min-h-[44px] cursor-pointer items-start gap-3 select-none"
+                      >
+                        <input
+                          type="checkbox"
+                          checked={isChecked}
+                          onChange={() =>
+                            toggleCheckboxValue('uniformRequirements', selectedUniforms, option.value)
+                          }
+                          className="sr-only"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 transition-colors',
+                            isChecked
+                              ? 'border-[#800020] bg-[#800020] text-white'
+                              : 'border-[#800020]/70 bg-white group-hover:border-[#800020]'
+                          )}
+                        >
+                          {isChecked && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+                        </span>
+                        <span className="leading-snug">
+                          <span className="block text-[14px] font-semibold text-[#0F172A]">
+                            {option.title}
+                          </span>
+                          <span className="block text-[13px] font-normal text-[#475569]">
+                            {option.subtitle}
+                          </span>
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+
+                {/* Polo + Folded Uniform Line-Art Illustration matching Reference Image 1 */}
+                <div className="hidden shrink-0 sm:block sm:w-[138px] lg:w-[148px]" aria-hidden="true">
+                  <svg viewBox="0 0 160 185" fill="none" className="h-auto w-full">
+                    {/* Polo outline */}
+                    <path
+                      d="M52 24 L24 44 L36 68 L50 58 L50 118 L112 118 L112 58 L126 68 L138 44 L110 24 C102 18, 60 18, 52 24 Z"
+                      fill="#FFFDF9"
+                      stroke="#800020"
+                      strokeWidth="2.5"
+                      strokeLinejoin="round"
+                    />
+                    <path d="M62 22 L81 42 L100 22" stroke="#800020" strokeWidth="2.3" strokeLinejoin="round" />
+                    <path d="M81 42 L81 66" stroke="#800020" strokeWidth="2.3" strokeLinecap="round" />
+                    <circle cx="81" cy="50" r="1.8" fill="#800020" />
+                    <circle cx="81" cy="59" r="1.8" fill="#800020" />
+                    {/* Folded Uniform Stack */}
+                    <rect x="34" y="128" width="94" height="18" rx="6" fill="#FBF2D8" stroke="#800020" strokeWidth="2.4" />
+                    <rect x="30" y="146" width="102" height="18" rx="6" fill="#FFFDF9" stroke="#800020" strokeWidth="2.4" />
+                    <rect x="26" y="164" width="110" height="16" rx="6" fill="#FBF2D8" stroke="#800020" strokeWidth="2.4" />
+                    <line x1="48" y1="137" x2="114" y2="137" stroke="#800020" strokeWidth="1.6" strokeLinecap="round" />
+                    <line x1="44" y1="155" x2="118" y2="155" stroke="#800020" strokeWidth="1.6" strokeLinecap="round" />
+                  </svg>
+                </div>
+              </div>
+
+              {errors.uniformRequirements && (
+                <p role="alert" className="mt-2.5 text-[12px] font-medium text-red-600">
+                  {errors.uniformRequirements.message}
+                </p>
+              )}
+            </section>
+          </div>
+
+          {/* Row 2: Section 3 (Approximate Student Strength) & Section 4 (Current Challenges) */}
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+            {/* Section 3: Approximate Student Strength */}
+            <section className="rounded-xl border border-[#E8DCD0] bg-white/75 p-5 sm:p-6">
+              <SectionRibbon title="3. Approximate Student Strength" />
+
+              <div className="flex items-center justify-between gap-4">
+                <div className="space-y-3">
+                  {STUDENT_STRENGTH_RADIO_OPTIONS.map((option) => {
+                    const isSelected = selectedStrength === option;
+                    return (
+                      <label
+                        key={option}
+                        className="group flex min-h-[40px] cursor-pointer items-center gap-3 select-none"
+                      >
+                        <input
+                          type="radio"
+                          value={option}
+                          checked={isSelected}
+                          onChange={() =>
+                            setValue('studentStrength', option, { shouldValidate: true })
+                          }
+                          className="sr-only"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            'flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors',
+                            isSelected
+                              ? 'border-[#800020]'
+                              : 'border-[#800020]/70 group-hover:border-[#800020]'
+                          )}
+                        >
+                          {isSelected && <span className="h-2.5 w-2.5 rounded-full bg-[#800020]" />}
+                        </span>
+                        <span className="text-[14.5px] font-medium text-[#0F172A]">{option}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+
+                {/* 3-Person Silhouette Icon matching Reference Image 1 */}
+                <div className="hidden shrink-0 pr-4 sm:block sm:w-[136px]" aria-hidden="true">
+                  <svg viewBox="0 0 140 100" fill="none" className="h-auto w-full">
+                    <circle cx="34" cy="38" r="11" fill="#E5D1B8" />
+                    <path d="M14 82 C14 63, 54 63, 54 82 Z" fill="#E5D1B8" />
+                    <circle cx="106" cy="38" r="11" fill="#E5D1B8" />
+                    <path d="M86 82 C86 63, 126 63, 126 82 Z" fill="#E5D1B8" />
+                    <circle cx="70" cy="30" r="14" fill="#DCBF9D" />
+                    <path d="M44 86 C44 60, 96 60, 96 86 Z" fill="#DCBF9D" />
+                  </svg>
+                </div>
+              </div>
+
+              {errors.studentStrength && (
+                <p role="alert" className="mt-2.5 text-[12px] font-medium text-red-600">
+                  {errors.studentStrength.message}
+                </p>
+              )}
+            </section>
+
+            {/* Section 4: Current Challenges */}
+            <section className="rounded-xl border border-[#E8DCD0] bg-white/75 p-5 sm:p-6">
+              <SectionRibbon title="4. Current Challenges" />
+
+              <p className="mb-3.5 text-[13.5px] font-medium text-[#334155]">
+                What challenges do you face? Select all that apply
+              </p>
+
+              <div className="grid grid-cols-1 gap-x-4 gap-y-2.5 sm:grid-cols-2">
+                {CURRENT_CHALLENGES_OPTIONS.map((challenge) => {
+                  const isChecked = selectedChallenges.includes(challenge);
+                  return (
+                    <label
+                      key={challenge}
+                      className="group flex min-h-[40px] cursor-pointer items-center gap-2.5 select-none"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={isChecked}
+                        onChange={() =>
+                          toggleCheckboxValue('currentChallenges', selectedChallenges, challenge)
+                        }
+                        className="sr-only"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          'flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 transition-colors',
+                          isChecked
+                            ? 'border-[#800020] bg-[#800020] text-white'
+                            : 'border-[#800020]/70 bg-white group-hover:border-[#800020]'
+                        )}
+                      >
+                        {isChecked && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+                      </span>
+                      <span className="text-[14px] font-medium text-[#0F172A]">
+                        {challenge === 'Other' ? 'Other (please specify)' : challenge}
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
+
+              {hasOtherChallenge && (
+                <div className="mt-3.5">
+                  <label
+                    htmlFor="otherChallenge"
+                    className="mb-1 block text-[12.5px] font-semibold text-[#59061A]"
+                  >
+                    Specify Challenge <span className="text-[#800020]">*</span>
+                  </label>
+                  <input
+                    id="otherChallenge"
+                    type="text"
+                    placeholder="Please describe your specific uniform challenge..."
+                    aria-invalid={Boolean(errors.otherChallenge)}
+                    className={cn(inputBaseClass, errors.otherChallenge && 'border-red-500')}
+                    {...register('otherChallenge')}
+                  />
+                  {errors.otherChallenge && (
+                    <p role="alert" className="mt-1 text-[12px] font-medium text-red-600">
+                      {errors.otherChallenge.message}
+                    </p>
+                  )}
+                </div>
+              )}
+            </section>
+          </div>
+
+          {/* Row 3: Section 5 (Delivery Requirement) & Section 6 (Order & Service Terms) */}
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+            {/* Section 5: Delivery Requirement */}
+            <section className="rounded-xl border border-[#E8DCD0] bg-white/75 p-5 sm:p-6 lg:col-span-5">
+              <SectionRibbon title="5. Delivery Requirement" />
+
+              <div className="space-y-3">
+                {DELIVERY_REQUIREMENT_OPTIONS.map((option) => {
+                  const isSelected = selectedDelivery === option;
+                  return (
+                    <div key={option}>
+                      <label className="group flex min-h-[42px] cursor-pointer items-center gap-3 select-none">
+                        <input
+                          type="radio"
+                          value={option}
+                          checked={isSelected}
+                          onChange={() => {
+                            setValue('deliveryRequirement', option, { shouldValidate: true });
+                            if (option !== 'Other Specific Date') {
+                              setValue('specificDeliveryDate', '', { shouldValidate: true });
+                            }
+                          }}
+                          className="sr-only"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            'flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors',
+                            isSelected
+                              ? 'border-[#800020]'
+                              : 'border-[#800020]/70 group-hover:border-[#800020]'
+                          )}
+                        >
+                          {isSelected && <span className="h-2.5 w-2.5 rounded-full bg-[#800020]" />}
+                        </span>
+                        <span className="text-[14.5px] font-medium text-[#0F172A]">{option}</span>
+                      </label>
+
+                      {option === 'Other Specific Date' && isSpecificDateSelected && (
+                        <div className="mt-2 pl-8">
+                          <label
+                            htmlFor="specificDeliveryDate"
+                            className="mb-1 block text-[12px] font-semibold text-[#59061A]"
+                          >
+                            Select Target Date <span className="text-[#800020]">*</span>
+                          </label>
+                          <input
+                            id="specificDeliveryDate"
+                            type="date"
+                            min={new Date().toISOString().split('T')[0]}
+                            aria-invalid={Boolean(errors.specificDeliveryDate)}
+                            className={cn(
+                              inputBaseClass,
+                              'max-w-xs',
+                              errors.specificDeliveryDate && 'border-red-500'
+                            )}
+                            {...register('specificDeliveryDate')}
+                          />
+                          {errors.specificDeliveryDate && (
+                            <p role="alert" className="mt-1 text-[12px] font-medium text-red-600">
+                              {errors.specificDeliveryDate.message}
+                            </p>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              {errors.deliveryRequirement && (
+                <p role="alert" className="mt-2.5 text-[12px] font-medium text-red-600">
+                  {errors.deliveryRequirement.message}
+                </p>
+              )}
+            </section>
+
+            {/* Section 6: Order & Service Terms */}
+            <section className="flex flex-col justify-between rounded-xl border border-[#E8DCD0] bg-white/75 p-5 sm:p-6 lg:col-span-7">
+              <div>
+                <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-[#E2C799] bg-[#FAF1E4] px-4 py-1.5">
+                  <FileCheck2 className="h-5 w-5 text-[#800020]" aria-hidden="true" />
+                  <h2 className="font-heading text-[15px] font-bold text-[#800020] sm:text-[16.5px]">
+                    Order &amp; Service Terms
+                  </h2>
+                </div>
+
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+                  <div className="space-y-1.5">
+                    <Coins className="h-6 w-6 stroke-[1.6] text-[#800020]" aria-hidden="true" />
+                    <h3 className="font-heading text-[14px] font-bold text-[#800020]">Payment</h3>
+                    <p className="text-[13px] leading-relaxed text-[#334155]">
+                      50% advance on order confirmation and 50% before dispatch.
+                    </p>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <BadgeCheck className="h-6 w-6 stroke-[1.6] text-[#800020]" aria-hidden="true" />
+                    <h3 className="font-heading text-[14px] font-bold text-[#800020]">
+                      Logo &amp; Design
+                    </h3>
+                    <p className="text-[13px] leading-relaxed text-[#334155]">
+                      Production will start after your final approval.
+                    </p>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <CalendarDays className="h-6 w-6 stroke-[1.6] text-[#800020]" aria-hidden="true" />
+                    <h3 className="font-heading text-[14px] font-bold text-[#800020]">
+                      Production Timeline
+                    </h3>
+                    <p className="text-[13px] leading-relaxed text-[#334155]">
+                      Depends on order quantity and final approval.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-5 flex items-start gap-2 rounded-lg border border-[#EAE0D5] bg-[#FDF9F3] px-3.5 py-2.5 text-[12.5px] text-[#334155]">
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#800020]" aria-hidden="true" />
+                <p>
+                  <span className="font-bold text-[#1E293B]">Other Terms:</span> Fabric and
+                  specifications as per approval. <span className="mx-1.5 text-[#CBD5E1]">|</span>{' '}
+                  Delivery as per agreed schedule.
+                </p>
+              </div>
+            </section>
+          </div>
+
+          {/* Final Centered CTA Button */}
+          <div className="flex flex-col items-center pt-3">
+            <div className="relative inline-flex w-full items-center justify-center sm:w-auto">
+              <span
+                aria-hidden="true"
+                className="hidden h-10 w-6 bg-[#E2C799] sm:block"
+                style={{ clipPath: 'polygon(100% 0, 100% 100%, 0 100%)' }}
+              />
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="group relative inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-lg bg-[#800020] px-10 py-3.5 font-heading text-[15px] font-bold uppercase tracking-wider text-white shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#6B021C] hover:shadow-soft-lg active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800020] focus-visible:ring-offset-2 sm:w-auto sm:min-w-[320px] sm:rounded-none sm:text-[16.5px]"
+              >
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+                    <span>Submitting Proposal...</span>
+                  </>
+                ) : (
+                  <>
+                    <Send
+                      className="h-5 w-5 stroke-[1.85] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                    <span>REQUEST A PROPOSAL</span>
+                  </>
+                )}
+              </button>
+              <span
+                aria-hidden="true"
+                className="hidden h-10 w-6 bg-[#E2C799] sm:block"
+                style={{ clipPath: 'polygon(0 0, 0 100%, 100% 100%)' }}
+              />
+            </div>
+          </div>
+        </form>
+      </main>
+
+      {/* Bottom Curved Burgundy + Gold Footer Ribbon matching Reference Image 1 */}
+      <div className="w-full overflow-hidden leading-none" aria-hidden="true">
+        <svg
+          viewBox="0 0 1440 70"
+          fill="none"
+          preserveAspectRatio="none"
+          className="block h-10 w-full sm:h-14"
+        >
+          <path
+            d="M0 10 C320 65, 980 68, 1440 8 L1440 70 L0 70 Z"
+            fill="#E8D2AF"
+            opacity="0.7"
+          />
+          <path
+            d="M0 24 C360 66, 980 66, 1440 16 L1440 70 L0 70 Z"
+            fill="#800020"
+          />
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+export default SchoolUniformEnquiryPage;

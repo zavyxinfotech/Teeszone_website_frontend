@@ -65,6 +65,23 @@ export default {
           900: '#0F172A',
           950: '#020617',
         },
+        primary: {
+          DEFAULT: '#071B49',
+          dark: '#041332',
+          light: '#123B78',
+        },
+        accent: {
+          DEFAULT: '#FFD329',
+          hover: '#F1BE00',
+        },
+        background: '#F7F8FC',
+        surface: '#FFFFFF',
+        ink: {
+          DEFAULT: '#111B38',
+          muted: '#647089',
+        },
+        border: '#E3E8F1',
+        success: '#18A96B',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
@@ -72,12 +89,19 @@ export default {
         roboto: ['Roboto', 'Inter', 'sans-serif'],
         serif: ['"Playfair Display"', 'Georgia', 'serif'],
         script: ['"Dancing Script"', '"Caveat"', 'cursive'],
+        jakarta: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
       },
       boxShadow: {
         'soft-sm': '0 2px 8px -1px rgba(128, 0, 32, 0.05), 0 1px 3px -1px rgba(0, 0, 0, 0.04)',
         'soft': '0 10px 25px -3px rgba(128, 0, 32, 0.08), 0 4px 10px -2px rgba(0, 0, 0, 0.03)',
         'soft-lg': '0 20px 35px -4px rgba(128, 0, 32, 0.12), 0 8px 16px -4px rgba(0, 0, 0, 0.04)',
         'glow': '0 0 25px rgba(128, 0, 32, 0.25)',
+        card: '0 4px 20px -2px rgba(7, 27, 73, 0.06), 0 1px 4px -1px rgba(7, 27, 73, 0.04)',
+        'card-hover': '0 14px 32px -4px rgba(7, 27, 73, 0.12), 0 4px 10px -2px rgba(7, 27, 73, 0.06)',
+        header: '0 2px 12px rgba(7, 27, 73, 0.06)',
+      },
+      transitionDuration: {
+        '600': '600ms',
       },
       borderRadius: {
         '2xl': '1rem',

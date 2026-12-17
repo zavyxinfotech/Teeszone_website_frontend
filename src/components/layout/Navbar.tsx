@@ -10,9 +10,19 @@ import { prefetchRouteResources } from '@/utils/mediaPreload';
 
 interface NavbarProps {
   onOpenQuote?: () => void;
+  sticky?: boolean;
+  forceSolid?: boolean;
+  ctaLabel?: string;
+  ctaLabelCompact?: string;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  onOpenQuote,
+  sticky = false,
+  forceSolid = false,
+  ctaLabel = 'Request a Corporate Uniform Quote',
+  ctaLabelCompact = 'Request Quote',
+}) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { isScrolled } = useScrollProgress();
   const navigate = useNavigate();
@@ -29,9 +39,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 w-full transition-all duration-300 border-none shadow-none ${
-          isScrolled
-            ? 'bg-white/95 backdrop-blur-md py-2.5 sm:py-3 md:py-4'
+        className={`${sticky ? 'sticky' : 'fixed'} top-0 left-0 right-0 z-40 w-full transition-all duration-300 border-none shadow-none ${
+          isScrolled || forceSolid
+            ? 'bg-white/95 backdrop-blur-md py-2.5 sm:py-3 md:py-4 border-b border-burgundy-100/50'
             : 'bg-transparent py-3.5 sm:py-4 md:py-5 lg:py-6'
         }`}
       >
@@ -75,8 +85,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
                 withArrow
                 className="rounded-full px-4 md:px-4 lg:px-6 py-2 md:py-2 lg:py-3 text-[13px] md:text-[13.5px] lg:text-[15.5px] font-heading font-medium bg-burgundy-700 hover:bg-burgundy-800 text-white shadow-soft hover:shadow-soft-lg transition-all whitespace-nowrap"
               >
-                <span className="lg:hidden">Request Quote</span>
-                <span className="hidden lg:inline">Request a Corporate Uniform Quote</span>
+                <span className="lg:hidden">{ctaLabelCompact}</span>
+                <span className="hidden lg:inline">{ctaLabel}</span>
               </Button>
             </div>
 
@@ -101,6 +111,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
         isOpen={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
         onOpenQuote={handleQuoteClick}
+        ctaLabel={ctaLabel === 'Request a Corporate Uniform Quote' ? 'Get a Free Quote' : ctaLabelCompact}
       />
     </>
   );

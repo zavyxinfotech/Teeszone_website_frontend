@@ -13,6 +13,13 @@ const CorporateCategoryPage = lazy(() => import('@/pages/Categories/CorporateCat
 const CorporateUniformsCategoryPage = lazy(() => import('@/pages/Categories/CorporateUniformsCategoryPage'));
 const BlankCategoryPage = lazy(() => import('@/pages/Categories/BlankCategoryPage'));
 const SchoolCategoryPage = lazy(() => import('@/pages/Categories/SchoolCategoryPage'));
+const SchoolUniformsPage = lazy(() => import('@/pages/SchoolUniforms/SchoolUniformsPage'));
+const SchoolUniformEnquiryPage = lazy(
+  () => import('@/pages/SchoolUniformEnquiry/SchoolUniformEnquiryPage')
+);
+const AdminRegisterPage = lazy(() => import('@/pages/Admin/AdminRegisterPage'));
+const AdminLoginPage = lazy(() => import('@/pages/Admin/AdminLoginPage'));
+const AdminDashboardPage = lazy(() => import('@/pages/Admin/AdminDashboardPage'));
 const PromotionalEventsCategoryPage = lazy(() => import('@/pages/Categories/PromotionalEventsCategoryPage'));
 const SportsAcademicsCategoryPage = lazy(() => import('@/pages/Categories/SportsAcademicsCategoryPage'));
 
@@ -190,5 +197,49 @@ export const router = createBrowserRouter([
         ),
       },
     ],
+  },
+  {
+    path: '/school-uniforms',
+    element: (
+      <Suspense fallback={<LoadingFallback />}>
+        <SchoolUniformsPage />
+      </Suspense>
+    ),
+  },
+  {
+    path: '/school-uniform-enquiry',
+    element: (
+      <Suspense fallback={<LoadingFallback />}>
+        <SchoolUniformEnquiryPage />
+      </Suspense>
+    ),
+  },
+  {
+    path: '/admin',
+    element: <Navigate to="/admin/dashboard" replace />,
+  },
+  {
+    path: '/admin/register',
+    element: (
+      <Suspense fallback={<LoadingFallback />}>
+        <AdminRegisterPage />
+      </Suspense>
+    ),
+  },
+  {
+    path: '/admin/login',
+    element: (
+      <Suspense fallback={<LoadingFallback />}>
+        <AdminLoginPage />
+      </Suspense>
+    ),
+  },
+  {
+    path: '/admin/dashboard',
+    element: (
+      <Suspense fallback={<LoadingFallback />}>
+        <AdminDashboardPage />
+      </Suspense>
+    ),
   },
 ]);

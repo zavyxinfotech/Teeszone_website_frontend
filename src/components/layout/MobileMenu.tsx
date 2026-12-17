@@ -9,9 +9,15 @@ interface MobileMenuProps {
   isOpen: boolean;
   onClose: () => void;
   onOpenQuote: () => void;
+  ctaLabel?: string;
 }
 
-export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, onOpenQuote }) => {
+export const MobileMenu: React.FC<MobileMenuProps> = ({
+  isOpen,
+  onClose,
+  onOpenQuote,
+  ctaLabel = 'Get a Free Quote',
+}) => {
   return (
     <AnimatePresence>
       {isOpen && (
@@ -82,7 +88,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, onOpenQ
                     onOpenQuote();
                   }}
                 >
-                  Get a Free Quote
+                  {ctaLabel}
                 </Button>
               </div>
             </div>
