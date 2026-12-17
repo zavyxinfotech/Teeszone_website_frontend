@@ -356,6 +356,28 @@ export function AdminDashboardPage() {
 
   const summaryCards = [
     {
+      label: 'Total Enquiries',
+      value: stats.total,
+      statusFilter: '',
+      icon: Users,
+      bubbleBg: 'from-[#FFFFFF] to-[#FDF2F4]',
+      bubbleBorder: '#F2D6DC',
+      bubbleFill: '#FDF2F4',
+      iconColor: 'text-[#800020]',
+      mobileAccent: 'text-[#800020]',
+    },
+    {
+      label: 'New Enquiries',
+      value: stats.new,
+      statusFilter: 'New',
+      icon: Plus,
+      bubbleBg: 'from-[#FFFFFF] to-[#FCEEF1]',
+      bubbleBorder: '#EFCFD6',
+      bubbleFill: '#FCEEF1',
+      iconColor: 'text-[#800020]',
+      mobileAccent: 'text-[#800020]',
+    },
+    {
       label: 'Contacted',
       value: stats.contacted,
       statusFilter: 'Contacted',
@@ -529,9 +551,9 @@ export function AdminDashboardPage() {
           </Link>
         </div>
 
-        {/* DESKTOP Statistics Row: 3 Message / Chat-Bubble Cards in One Balanced Row */}
+        {/* DESKTOP Statistics Row: 5 Message / Chat-Bubble Cards in One Row */}
         <section aria-label="Enquiry summary metrics" className="hidden md:block">
-          <div className="grid grid-cols-3 gap-5 lg:gap-6">
+          <div className="grid grid-cols-5 gap-4 lg:gap-5">
             {summaryCards.map((card) => {
               const IconComp = card.icon;
               const isSelected = filters.enquiryStatus === card.statusFilter;
@@ -591,8 +613,8 @@ export function AdminDashboardPage() {
 
         {/* MOBILE Statistics: Simplified Flat List (No cards, no bubbles, no borders, no shadows) */}
         <section aria-label="Enquiry summary metrics mobile" className="md:hidden">
-          <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2.5 py-1">
-            {summaryCards.map((card) => {
+          <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 py-1">
+            {summaryCards.map((card, idx) => {
               const IconComp = card.icon;
               const isSelected = filters.enquiryStatus === card.statusFilter;
               return (
@@ -601,8 +623,8 @@ export function AdminDashboardPage() {
                   type="button"
                   onClick={() => updateFilter('enquiryStatus', card.statusFilter)}
                   className={`flex items-center gap-2 py-1 text-left transition-opacity ${
-                    isSelected ? 'opacity-100' : 'opacity-90'
-                  }`}
+                    idx === 4 ? 'col-span-2' : ''
+                  } ${isSelected ? 'opacity-100' : 'opacity-90'}`}
                 >
                   <IconComp
                     className={`h-4 w-4 shrink-0 stroke-[1.8] ${card.mobileAccent}`}
