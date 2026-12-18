@@ -36,15 +36,12 @@ export function FloatingEnquiryButton() {
   };
 
   const handleClick = () => {
-    if (!isExpanded) {
-      handleReveal();
-      scheduleCollapse(4000);
-      return;
-    }
+    handleReveal();
+    scheduleCollapse(3000);
 
     const enquiryEl = document.getElementById('enquiry-campaign');
     if (enquiryEl) {
-      enquiryEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      enquiryEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } else {
       navigate('/school-uniform-enquiry');
     }

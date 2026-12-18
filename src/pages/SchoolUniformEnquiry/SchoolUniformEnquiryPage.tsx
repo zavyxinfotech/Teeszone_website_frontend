@@ -317,7 +317,7 @@ export function SchoolUniformEnquiryPage() {
     'w-full rounded-t-md border-0 border-b border-[#E2D6CA] bg-[#FDF9F3]/75 px-3 py-2.5 text-[14px] font-normal text-[#0F172A] placeholder:text-[#64748B]/75 transition-colors focus:border-[#800020] focus:bg-[#FFFDF9] focus:outline-none focus:ring-0';
 
   return (
-    <div className="school-uniforms-landing min-h-screen w-full overflow-x-hidden bg-gradient-to-b from-[#FDF9F3] via-[#FCF6EE] to-[#FAF1E6] text-[#0F172A] selection:bg-[#800020] selection:text-white">
+    <div className="school-uniforms-landing flex min-h-[100svh] w-full flex-col overflow-x-hidden bg-gradient-to-b from-[#FDF9F3] via-[#FCF6EE] to-[#FAF1E6] text-[#0F172A] selection:bg-[#800020] selection:text-white">
       {/* Mobile Top Slide-Down Validation Notification */}
       {isMobile && validationToast && (
         <div
@@ -336,7 +336,12 @@ export function SchoolUniformEnquiryPage() {
 
       {/* Top Curved Burgundy Header & Hero Banner */}
       {isMobile ? (
-        <header className="relative w-full overflow-hidden">
+        <header
+          className={cn(
+            'relative w-full overflow-hidden',
+            mobileStep === 0 && 'flex flex-1 flex-col'
+          )}
+        >
           {/* Top Bar: Logo Left, Hamburger Right */}
           <div className="relative z-10 flex items-center justify-between bg-[#FFFDF9]/95 px-4 py-2">
             <Link to="/" aria-label="TeesZone Home" className="inline-flex items-center">
@@ -372,16 +377,19 @@ export function SchoolUniformEnquiryPage() {
           {/* Mobile Hero Section with School Background Image & Bottom-Center Start Enquiry Button (Step 0) */}
           {mobileStep === 0 && (
             <div
-              className="relative z-10 flex min-h-[calc(100svh-76px)] w-full flex-col justify-between overflow-hidden px-4 pb-6 pt-5"
+              className="relative z-10 flex flex-1 w-full flex-col justify-between overflow-hidden px-4 pb-[max(1.5rem,env(safe-area-inset-bottom,1.5rem))] pt-4"
               style={{
                 backgroundImage: "url('/images/hero-school-students-mobile.jpg')",
                 backgroundSize: 'cover',
-                backgroundPosition: 'center bottom',
+                backgroundPosition: 'center 72%',
               }}
             >
               <div
                 className="relative z-10"
-                style={{ textShadow: '0 1px 8px rgba(255, 253, 249, 0.85)' }}
+                style={{
+                  textShadow:
+                    '0 1px 10px rgba(255, 253, 249, 0.92), 0 0 3px rgba(255, 253, 249, 0.95)',
+                }}
               >
                 <h1 className="font-heading text-[26px] font-semibold leading-[1.14] tracking-tight text-[#1E293B]">
                   Plan Your
@@ -389,7 +397,7 @@ export function SchoolUniformEnquiryPage() {
                     School Uniform Requirement
                   </span>
                 </h1>
-                <p className="mt-2 max-w-[310px] text-[13.5px] font-medium leading-relaxed text-[#1E293B]">
+                <p className="mt-2 max-w-[310px] text-[13.5px] font-medium leading-relaxed text-[#0F172A]">
                   Share a few details and let our team suggest the best uniform solution for your school.
                 </p>
               </div>
@@ -518,8 +526,17 @@ export function SchoolUniformEnquiryPage() {
         </header>
       )}
 
-      {/* Main Full-Width Form Section (No large enclosing card) */}
-      <main className="mx-auto w-full max-w-[1400px] px-4 pb-12 pt-2 sm:px-6 lg:px-10 lg:pb-16">
+      {/* Main Full-Width Form Section */}
+      <main
+        className={cn(
+          'mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10',
+          isMobile
+            ? mobileStep === 0 && !submissionResult?.success && !submitError
+              ? 'hidden'
+              : 'flex flex-1 flex-col pb-4 pt-2'
+            : 'flex-1 pb-12 pt-2 lg:pb-16'
+        )}
+      >
         {submissionResult?.success &&
           (isMobile ? (
             <div
@@ -747,20 +764,20 @@ export function SchoolUniformEnquiryPage() {
 
                 {/* Step 2: Uniform Requirement */}
                 {mobileStep === 2 && (
-                  <section className="rounded-2xl bg-[#FFFDF9]/95 p-4 shadow-xs">
+                  <section className="rounded-2xl bg-[#FFFDF9]/95 p-5 shadow-xs">
                     <SectionRibbon title="2. Uniform Requirement" />
 
-                    <p className="mb-2.5 text-[13px] font-normal text-[#475569]">
+                    <p className="mb-3.5 text-[13.5px] font-normal text-[#475569]">
                       Select all that apply <span className="text-[#800020]">*</span>
                     </p>
 
-                    <div className="space-y-2.5">
+                    <div className="space-y-3.5">
                       {UNIFORM_REQUIREMENT_OPTIONS.map((option) => {
                         const isChecked = selectedUniforms.includes(option.value);
                         return (
                           <label
                             key={option.value}
-                            className="group flex min-h-[38px] cursor-pointer items-start gap-2.5 select-none"
+                            className="group flex min-h-[44px] cursor-pointer items-start gap-3 select-none"
                           >
                             <input
                               type="checkbox"
@@ -773,19 +790,19 @@ export function SchoolUniformEnquiryPage() {
                             <span
                               aria-hidden="true"
                               className={cn(
-                                'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded transition-colors',
+                                'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 transition-colors',
                                 isChecked
-                                  ? 'bg-[#800020] text-white'
-                                  : 'bg-[#F3EAE0] text-transparent group-hover:bg-[#EBDCCF]'
+                                  ? 'border-[#800020] bg-[#800020] text-white'
+                                  : 'border-[#800020]/70 bg-white text-transparent group-hover:border-[#800020]'
                               )}
                             >
-                              {isChecked && <Check className="h-3.5 w-3.5 stroke-[2.5]" />}
+                              {isChecked && <Check className="h-3.5 w-3.5 stroke-[2.75]" />}
                             </span>
                             <span className="leading-snug">
-                              <span className="block text-[13.5px] font-medium text-[#0F172A]">
+                              <span className="block text-[14px] font-medium text-[#0F172A]">
                                 {option.title}
                               </span>
-                              <span className="block text-[12px] font-normal text-[#475569]">
+                              <span className="block text-[12.5px] font-normal text-[#475569]">
                                 {option.subtitle}
                               </span>
                             </span>
@@ -848,20 +865,20 @@ export function SchoolUniformEnquiryPage() {
 
                 {/* Step 4: Current Challenges */}
                 {mobileStep === 4 && (
-                  <section className="rounded-2xl bg-[#FFFDF9]/95 p-4 shadow-xs">
+                  <section className="rounded-2xl bg-[#FFFDF9]/95 p-5 shadow-xs">
                     <SectionRibbon title="4. Current Challenges" />
 
-                    <p className="mb-2 text-[13px] font-normal text-[#475569]">
+                    <p className="mb-3 text-[13.5px] font-normal text-[#475569]">
                       What challenges do you face? Select all that apply
                     </p>
 
-                    <div className="space-y-1.5">
+                    <div className="space-y-2">
                       {CURRENT_CHALLENGES_OPTIONS.map((challenge) => {
                         const isChecked = selectedChallenges.includes(challenge);
                         return (
                           <label
                             key={challenge}
-                            className="group flex min-h-[34px] cursor-pointer items-center gap-2.5 select-none"
+                            className="group flex min-h-[38px] cursor-pointer items-center gap-3 select-none"
                           >
                             <input
                               type="checkbox"
@@ -874,15 +891,15 @@ export function SchoolUniformEnquiryPage() {
                             <span
                               aria-hidden="true"
                               className={cn(
-                                'flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded transition-colors',
+                                'flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 transition-colors',
                                 isChecked
-                                  ? 'bg-[#800020] text-white'
-                                  : 'bg-[#F3EAE0] text-transparent group-hover:bg-[#EBDCCF]'
+                                  ? 'border-[#800020] bg-[#800020] text-white'
+                                  : 'border-[#800020]/70 bg-white text-transparent group-hover:border-[#800020]'
                               )}
                             >
-                              {isChecked && <Check className="h-3 w-3 stroke-[2.5]" />}
+                              {isChecked && <Check className="h-3.5 w-3.5 stroke-[2.75]" />}
                             </span>
-                            <span className="text-[13.5px] font-medium text-[#0F172A]">
+                            <span className="text-[14px] font-medium text-[#0F172A]">
                               {challenge === 'Other' ? 'Other (please specify)' : challenge}
                             </span>
                           </label>
@@ -1250,27 +1267,13 @@ export function SchoolUniformEnquiryPage() {
                   })}
                 </div>
 
-                {/* Refined Polo + Folded Uniform Line-Art Illustration */}
-                <div className="hidden shrink-0 sm:block sm:w-[144px] lg:w-[156px]" aria-hidden="true">
-                  <svg viewBox="0 0 160 185" fill="none" className="h-auto w-full">
-                    <circle cx="81" cy="82" r="64" fill="#FBF4E9" />
-                    <path
-                      d="M52 24 L24 44 L36 68 L50 58 L50 118 L112 118 L112 58 L126 68 L138 44 L110 24 C102 18, 60 18, 52 24 Z"
-                      fill="#FFFDF9"
-                      stroke="#800020"
-                      strokeWidth="2"
-                      strokeLinejoin="round"
-                    />
-                    <path d="M62 22 L81 42 L100 22" stroke="#800020" strokeWidth="1.9" strokeLinejoin="round" />
-                    <path d="M81 42 L81 66" stroke="#800020" strokeWidth="1.9" strokeLinecap="round" />
-                    <circle cx="81" cy="50" r="1.7" fill="#800020" />
-                    <circle cx="81" cy="59" r="1.7" fill="#800020" />
-                    <rect x="34" y="128" width="94" height="17" rx="6" fill="#F8EED8" stroke="#800020" strokeWidth="1.9" />
-                    <rect x="30" y="145" width="102" height="17" rx="6" fill="#FFFDF9" stroke="#800020" strokeWidth="1.9" />
-                    <rect x="26" y="162" width="110" height="16" rx="6" fill="#F8EED8" stroke="#800020" strokeWidth="1.9" />
-                    <line x1="48" y1="136.5" x2="114" y2="136.5" stroke="#C8A575" strokeWidth="1.5" strokeLinecap="round" />
-                    <line x1="44" y1="153.5" x2="118" y2="153.5" stroke="#C8A575" strokeWidth="1.5" strokeLinecap="round" />
-                  </svg>
+                {/* Supplied School Uniform Box Illustration */}
+                <div className="hidden shrink-0 sm:block sm:w-[165px] lg:w-[190px]" aria-hidden="true">
+                  <img
+                    src="/images/enquiry-uniform-box.png"
+                    alt="TeesZone custom school uniforms box"
+                    className="h-auto w-full object-contain"
+                  />
                 </div>
               </div>
 
@@ -1693,25 +1696,27 @@ export function SchoolUniformEnquiryPage() {
         )}
       </main>
 
-      {/* Bottom Curved Burgundy + Gold Footer Ribbon matching Reference Image 1 */}
-      <div className="w-full overflow-hidden leading-none" aria-hidden="true">
-        <svg
-          viewBox="0 0 1440 70"
-          fill="none"
-          preserveAspectRatio="none"
-          className="block h-10 w-full sm:h-14"
-        >
-          <path
-            d="M0 10 C320 65, 980 68, 1440 8 L1440 70 L0 70 Z"
-            fill="#E8D2AF"
-            opacity="0.7"
-          />
-          <path
-            d="M0 24 C360 66, 980 66, 1440 16 L1440 70 L0 70 Z"
-            fill="#800020"
-          />
-        </svg>
-      </div>
+      {/* Bottom Curved Burgundy + Gold Footer Ribbon (hidden on mobile full-screen hero step 0) */}
+      {(!isMobile || mobileStep >= 1) && (
+        <div className="mt-auto w-full overflow-hidden leading-none" aria-hidden="true">
+          <svg
+            viewBox="0 0 1440 70"
+            fill="none"
+            preserveAspectRatio="none"
+            className="block h-10 w-full sm:h-14"
+          >
+            <path
+              d="M0 10 C320 65, 980 68, 1440 8 L1440 70 L0 70 Z"
+              fill="#E8D2AF"
+              opacity="0.7"
+            />
+            <path
+              d="M0 24 C360 66, 980 66, 1440 16 L1440 70 L0 70 Z"
+              fill="#800020"
+            />
+          </svg>
+        </div>
+      )}
     </div>
   );
 }

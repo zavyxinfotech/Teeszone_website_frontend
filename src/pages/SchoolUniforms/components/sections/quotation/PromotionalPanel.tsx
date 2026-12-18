@@ -42,13 +42,13 @@ export function PromotionalPanel({ isVisible }: PromotionalPanelProps) {
         {/* Left Text Content */}
         <div
           className="w-full max-w-xl self-start text-left lg:self-center"
-          style={{ textShadow: '0 2px 12px rgba(15, 23, 42, 0.55)' }}
+          style={{ textShadow: '0 1px 10px rgba(255, 255, 255, 0.75)' }}
         >
-          <p className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#FFF3C4] sm:text-[13.5px]">
+          <p className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-black sm:text-[13.5px]">
             PLANNING FOR THE
           </p>
 
-          <h2 className="mt-2 font-heading text-[30px] font-semibold uppercase leading-[1.12] tracking-[-0.015em] text-white sm:text-[36px] xl:text-[42px]">
+          <h2 className="mt-2 font-heading text-[30px] font-semibold uppercase leading-[1.12] tracking-[-0.015em] text-black sm:text-[36px] xl:text-[42px]">
             2027–28
             <br />
             <span className="relative inline-block">
@@ -70,10 +70,10 @@ export function PromotionalPanel({ isVisible }: PromotionalPanelProps) {
             </span>
           </h2>
 
-          <p className="mt-4 text-[15px] font-medium leading-[1.55] text-white sm:text-[16.5px]">
+          <p className="mt-4 text-[15px] font-medium leading-[1.55] text-black sm:text-[16.5px]">
             Start planning your school&apos;s apparel requirements with TeesZone.
           </p>
-          <p className="mt-1.5 text-[14px] font-normal leading-[1.55] text-white/95 sm:text-[15.5px]">
+          <p className="mt-1.5 text-[14px] font-medium leading-[1.55] text-[#0F172A] sm:text-[15.5px]">
             Let&apos;s create uniforms that represent your institution with pride.
           </p>
         </div>
