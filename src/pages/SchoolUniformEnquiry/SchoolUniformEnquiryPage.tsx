@@ -1,7 +1,7 @@
-import React, { useEffect, useLayoutEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
+import { useForm, type FieldErrors } from 'react-hook-form';
 import {
   AlertCircle,
   ArrowLeft,
@@ -32,6 +32,7 @@ import {
 } from 'lucide-react';
 import { usePageSEO } from '@/hooks/usePageSEO';
 import { MobileMenu } from '@/components/layout/MobileMenu';
+import { TeesZoneDatePicker } from './components/TeesZoneDatePicker';
 import '@/styles/schoolUniforms.css';
 import { trackEvent } from '@/utils/analytics';
 import { cn } from '@/lib/utils';
@@ -130,8 +131,29 @@ export function SchoolUniformEnquiryPage() {
   const [mobileStep, setMobileStep] = useState<number>(0); // 0 = mobile hero, 1..5 = form steps
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [startInteracted, setStartInteracted] = useState<boolean>(false);
+  const [validationToast, setValidationToast] = useState<{ id: number; message: string } | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
   const [submissionResult, setSubmissionResult] = useState<SchoolEnquirySubmissionResult | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
+
+  const showValidationToast = (message: string) => {
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    setValidationToast({ id: Date.now(), message });
+    toastTimerRef.current = window.setTimeout(() => {
+      setValidationToast(null);
+      toastTimerRef.current = null;
+    }, 3500);
+  };
 
   usePageSEO({
     title: 'Plan Your School Uniform Requirement | TeesZone',
@@ -150,6 +172,7 @@ export function SchoolUniformEnquiryPage() {
     handleSubmit,
     watch,
     setValue,
+    getValues,
     reset,
     trigger,
     formState: { errors, isSubmitting },
@@ -244,8 +267,42 @@ export function SchoolUniformEnquiryPage() {
 
     const isValid = fieldsToValidate.length === 0 ? true : await trigger(fieldsToValidate);
     if (isValid) {
+      setValidationToast(null);
       setMobileStep((prev) => Math.min(5, prev + 1));
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const parsed = schoolEnquirySchema.safeParse(getValues());
+    if (!parsed.success) {
+      const relevantIssue = parsed.error.issues.find((issue) =>
+        fieldsToValidate.includes(issue.path[0] as keyof SchoolEnquirySchemaInput)
+      );
+      if (relevantIssue?.message) {
+        showValidationToast(relevantIssue.message);
+      }
+    }
+  };
+
+  const onInvalidSubmit = (formErrors: FieldErrors<SchoolEnquirySchemaInput>) => {
+    if (!isMobile) return;
+    const priorityOrder: (keyof SchoolEnquirySchemaInput)[] = [
+      'deliveryRequirement',
+      'specificDeliveryDate',
+      'schoolName',
+      'contactPerson',
+      'mobileNumber',
+      'cityDistrict',
+      'uniformRequirements',
+      'studentStrength',
+      'otherChallenge',
+    ];
+    for (const key of priorityOrder) {
+      const err = formErrors[key];
+      if (err?.message) {
+        showValidationToast(String(err.message));
+        return;
+      }
     }
   };
 
@@ -261,6 +318,19 @@ export function SchoolUniformEnquiryPage() {
 
   return (
     <div className="school-uniforms-landing min-h-screen w-full overflow-x-hidden bg-gradient-to-b from-[#FDF9F3] via-[#FCF6EE] to-[#FAF1E6] text-[#0F172A] selection:bg-[#800020] selection:text-white">
+      {/* Mobile Top Slide-Down Validation Notification */}
+      {isMobile && validationToast && (
+        <div
+          key={validationToast.id}
+          role="alert"
+          aria-live="assertive"
+          className="animate-toast-slide-down fixed left-3 right-3 top-3 z-[70] mx-auto flex max-w-md items-center gap-2.5 rounded-xl border border-[#E2C799]/45 bg-[#6B021C] px-3.5 py-2.5 text-[13px] font-medium text-white shadow-[0_10px_28px_rgba(89,6,26,0.35)]"
+        >
+          <AlertCircle className="h-4 w-4 shrink-0 text-[#E2C799]" aria-hidden="true" />
+          <span className="truncate">{validationToast.message}</span>
+        </div>
+      )}
+
       {/* Mobile Drawer Menu */}
       <MobileMenu isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
 
@@ -268,19 +338,19 @@ export function SchoolUniformEnquiryPage() {
       {isMobile ? (
         <header className="relative w-full overflow-hidden">
           {/* Top Bar: Logo Left, Hamburger Right */}
-          <div className="relative z-10 flex items-center justify-between bg-[#FFFDF9]/95 px-4 pb-2.5 pt-3">
+          <div className="relative z-10 flex items-center justify-between bg-[#FFFDF9]/95 px-4 py-2">
             <Link to="/" aria-label="TeesZone Home" className="inline-flex items-center">
               <img
                 src="/assets/logo/teeszone-logo.webp"
                 alt="TeesZone — Elevate your style with custom tees"
-                className="h-9 w-auto object-contain"
+                className="h-8 w-auto object-contain"
               />
             </Link>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#1E293B] transition-colors hover:bg-[#800020]/10 hover:text-[#800020] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800020]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#1E293B] transition-colors hover:bg-[#800020]/10 hover:text-[#800020] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800020]"
             >
               <Menu className="h-6 w-6 stroke-[2]" aria-hidden="true" />
             </button>
@@ -292,55 +362,63 @@ export function SchoolUniformEnquiryPage() {
               viewBox="0 0 600 44"
               fill="none"
               preserveAspectRatio="none"
-              className="block h-[26px] w-full"
+              className="block h-[18px] w-full"
             >
               <path d="M0 0 L600 0 L600 10 C420 42, 180 42, 0 28 Z" fill="#E8D2AF" opacity="0.75" />
               <path d="M0 0 L600 0 L600 4 C400 36, 160 36, 0 22 Z" fill="#800020" />
             </svg>
           </div>
 
-          {/* Mobile Hero Copy & Portrait Image (Step 0) */}
+          {/* Mobile Hero Section with School Background Image & Start Enquiry Button (Step 0) */}
           {mobileStep === 0 && (
-            <div className="relative z-10 mx-auto w-full px-4 pb-6 pt-2">
-              <div>
-                <h1 className="font-heading text-[26px] font-semibold leading-[1.15] tracking-tight text-[#1E293B]">
+            <div
+              className="relative z-10 flex min-h-[calc(100svh-76px)] w-full flex-col justify-between overflow-hidden px-4 pb-6 pt-4"
+              style={{
+                backgroundImage: "url('/images/hero-school-students-mobile.jpg')",
+                backgroundSize: 'cover',
+                backgroundPosition: 'center bottom',
+              }}
+            >
+              {/* Subtle top cream gradient overlay for crisp text readability */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    'linear-gradient(to bottom, rgba(253, 249, 243, 0.94) 0%, rgba(253, 249, 243, 0.85) 34%, rgba(253, 249, 243, 0.22) 60%, rgba(20, 4, 10, 0.18) 100%)',
+                }}
+              />
+
+              <div className="relative z-10">
+                <h1 className="font-heading text-[26px] font-semibold leading-[1.14] tracking-tight text-[#1E293B]">
                   Plan Your
                   <span className="mt-0.5 block font-semibold text-[#800020]">
                     School Uniform Requirement
                   </span>
                 </h1>
-                <p className="mt-2.5 text-[14px] font-normal leading-relaxed text-[#334155]">
+                <p className="mt-2 max-w-[310px] text-[13.5px] font-normal leading-relaxed text-[#334155]">
                   Share a few details and let our team suggest the best uniform solution for your school.
                 </p>
-              </div>
 
-              {/* Mobile Portrait Hero Image (Image 4) */}
-              <div className="mt-4 overflow-hidden rounded-2xl border border-[#E8D2AF]/60 bg-[#FAF1E6] shadow-soft">
-                <img
-                  src="/images/hero-school-students-mobile.jpg"
-                  alt="Students wearing TeesZone custom school uniforms in front of school building"
-                  className="aspect-[3/4] max-h-[410px] w-full object-cover object-top"
-                />
-              </div>
-
-              {/* Start Enquiry Button with Subtle Attention-Grabbing Pulse */}
-              <div className="mt-5 flex justify-center">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setStartInteracted(true);
-                    setMobileStep(1);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  onMouseEnter={() => setStartInteracted(true)}
-                  className={cn(
-                    'inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full bg-[#800020] px-8 py-3.5 font-heading text-[15.5px] font-semibold text-white transition-colors duration-200 hover:bg-[#6B021C] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800020] focus-visible:ring-offset-2',
-                    !startInteracted && 'animate-start-enquiry-pulse'
-                  )}
-                >
-                  <span>Start Enquiry</span>
-                  <ArrowRight className="h-4.5 w-4.5 stroke-[2.2]" aria-hidden="true" />
-                </button>
+                {/* Start Enquiry Button inside the Mobile Hero Section */}
+                <div className="mt-4">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setStartInteracted(true);
+                      setMobileStep(1);
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    onMouseEnter={() => setStartInteracted(true)}
+                    className={cn(
+                      'inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-full bg-[#800020] px-7 py-2.5 font-heading text-[14.5px] font-semibold text-white transition-colors duration-200 hover:bg-[#6B021C] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800020] focus-visible:ring-offset-2',
+                      !startInteracted && 'animate-start-enquiry-pulse'
+                    )}
+                  >
+                    <span>Start Enquiry</span>
+                    <ArrowRight className="h-4.5 w-4.5 stroke-[2.2]" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
             </div>
           )}
@@ -494,21 +572,22 @@ export function SchoolUniformEnquiryPage() {
 
         {isMobile ? (
           mobileStep >= 1 && (
-            <div className="mx-auto w-full max-w-md pt-2">
-              {/* Encouraging Message Banner */}
+            <div className="mx-auto w-full max-w-md pt-0.5">
+              {/* Minimal Encouraging Message (no background, border, or card styling) */}
               {activeMobileBanner && (
-                <div className="mb-4 flex items-center gap-3 rounded-xl border border-[#EFE4D8] bg-[#FAF1E4]/95 px-4 py-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/80 text-[#800020]">
-                    <activeMobileBanner.icon className="h-5 w-5 stroke-[1.7]" aria-hidden="true" />
-                  </div>
-                  <p className="text-[13.5px] font-medium leading-snug text-[#59061A]">
+                <div className="mb-2.5 flex items-center gap-2 px-0.5">
+                  <activeMobileBanner.icon
+                    className="h-4 w-4 shrink-0 stroke-[1.8] text-[#800020]"
+                    aria-hidden="true"
+                  />
+                  <p className="text-[13px] font-medium leading-snug text-[#59061A]">
                     {activeMobileBanner.text}
                   </p>
                 </div>
               )}
 
               {/* 1–5 Progress Indicator */}
-              <nav aria-label="Form progress" className="mb-5 px-1">
+              <nav aria-label="Form progress" className="mb-3 px-0.5">
                 <ol className="flex items-center justify-between">
                   {[1, 2, 3, 4, 5].map((stepNum, idx) => {
                     const isCompleted = stepNum < mobileStep;
@@ -519,14 +598,14 @@ export function SchoolUniformEnquiryPage() {
                           <span
                             aria-current={isCurrent ? 'step' : undefined}
                             className={cn(
-                              'flex h-8 w-8 items-center justify-center rounded-full font-heading text-[13px] font-bold transition-colors',
+                              'flex h-7 w-7 items-center justify-center rounded-full font-heading text-[12px] font-bold transition-colors',
                               isCompleted || isCurrent
                                 ? 'bg-[#800020] text-white shadow-xs'
                                 : 'bg-[#F3EAE0] text-[#64748B]'
                             )}
                           >
                             {isCompleted ? (
-                              <Check className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
+                              <Check className="h-3.5 w-3.5 stroke-[2.5]" aria-hidden="true" />
                             ) : (
                               stepNum
                             )}
@@ -547,7 +626,7 @@ export function SchoolUniformEnquiryPage() {
                 </ol>
               </nav>
 
-              <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
+              <form onSubmit={handleSubmit(onSubmit, onInvalidSubmit)} noValidate className="space-y-3">
                 {/* Honeypot anti-spam trap */}
                 <div className="hidden" aria-hidden="true">
                   <label htmlFor="website-trap">Website</label>
@@ -556,14 +635,14 @@ export function SchoolUniformEnquiryPage() {
 
                 {/* Step 1: School Details */}
                 {mobileStep === 1 && (
-                  <section className="rounded-2xl bg-[#FFFDF9]/95 p-5 shadow-xs">
+                  <section className="rounded-2xl bg-[#FFFDF9]/95 p-4 shadow-xs">
                     <SectionRibbon title="1. School Details" />
 
-                    <div className="space-y-4">
+                    <div className="space-y-2.5">
                       <div>
                         <label
                           htmlFor="schoolName"
-                          className="mb-1 flex items-center gap-1.5 text-[13px] font-medium text-[#1E293B]"
+                          className="mb-0.5 flex items-center gap-1.5 text-[12.5px] font-medium text-[#1E293B]"
                         >
                           <Building2 className="h-3.5 w-3.5 stroke-[1.6] text-[#800020]" aria-hidden="true" />
                           <span>School Name</span>
@@ -574,20 +653,15 @@ export function SchoolUniformEnquiryPage() {
                           type="text"
                           placeholder="Enter your school or institution name"
                           aria-invalid={Boolean(errors.schoolName)}
-                          className={cn(inputBaseClass, errors.schoolName && 'border-red-500')}
+                          className={cn(inputBaseClass, 'py-2', errors.schoolName && 'border-red-500')}
                           {...register('schoolName')}
                         />
-                        {errors.schoolName && (
-                          <p role="alert" className="mt-1 text-[12px] font-medium text-red-600">
-                            {errors.schoolName.message}
-                          </p>
-                        )}
                       </div>
 
                       <div>
                         <label
                           htmlFor="contactPerson"
-                          className="mb-1 flex items-center gap-1.5 text-[13px] font-medium text-[#1E293B]"
+                          className="mb-0.5 flex items-center gap-1.5 text-[12.5px] font-medium text-[#1E293B]"
                         >
                           <UserCheck className="h-3.5 w-3.5 stroke-[1.6] text-[#800020]" aria-hidden="true" />
                           <span>Contact Person &amp; Designation</span>
@@ -598,27 +672,22 @@ export function SchoolUniformEnquiryPage() {
                           type="text"
                           placeholder="e.g. Rajesh Kumar – Principal"
                           aria-invalid={Boolean(errors.contactPerson)}
-                          className={cn(inputBaseClass, errors.contactPerson && 'border-red-500')}
+                          className={cn(inputBaseClass, 'py-2', errors.contactPerson && 'border-red-500')}
                           {...register('contactPerson')}
                         />
-                        {errors.contactPerson && (
-                          <p role="alert" className="mt-1 text-[12px] font-medium text-red-600">
-                            {errors.contactPerson.message}
-                          </p>
-                        )}
                       </div>
 
                       <div>
                         <label
                           htmlFor="mobileNumber"
-                          className="mb-1 flex items-center gap-1.5 text-[13px] font-medium text-[#1E293B]"
+                          className="mb-0.5 flex items-center gap-1.5 text-[12.5px] font-medium text-[#1E293B]"
                         >
                           <Phone className="h-3.5 w-3.5 stroke-[1.6] text-[#800020]" aria-hidden="true" />
                           <span>Mobile Number</span>
                           <span className="text-[#800020]">*</span>
                         </label>
                         <div className="flex items-stretch">
-                          <span className="inline-flex items-center rounded-tl-md border-b border-r border-[#E2D6CA] bg-[#FAF1E4]/80 px-3 text-[13.5px] font-semibold text-[#59061A]">
+                          <span className="inline-flex items-center rounded-tl-md border-b border-r border-[#E2D6CA] bg-[#FAF1E4]/80 px-2.5 text-[13px] font-semibold text-[#59061A]">
                             +91
                           </span>
                           <input
@@ -629,23 +698,18 @@ export function SchoolUniformEnquiryPage() {
                             aria-invalid={Boolean(errors.mobileNumber)}
                             className={cn(
                               inputBaseClass,
-                              'rounded-tl-none',
+                              'rounded-tl-none py-2',
                               errors.mobileNumber && 'border-red-500'
                             )}
                             {...register('mobileNumber')}
                           />
                         </div>
-                        {errors.mobileNumber && (
-                          <p role="alert" className="mt-1 text-[12px] font-medium text-red-600">
-                            {errors.mobileNumber.message}
-                          </p>
-                        )}
                       </div>
 
                       <div>
                         <label
                           htmlFor="cityDistrict"
-                          className="mb-1 flex items-center gap-1.5 text-[13px] font-medium text-[#1E293B]"
+                          className="mb-0.5 flex items-center gap-1.5 text-[12.5px] font-medium text-[#1E293B]"
                         >
                           <MapPin className="h-3.5 w-3.5 stroke-[1.6] text-[#800020]" aria-hidden="true" />
                           <span>City / District</span>
@@ -656,14 +720,9 @@ export function SchoolUniformEnquiryPage() {
                           type="text"
                           placeholder="e.g. Erode, Tamil Nadu"
                           aria-invalid={Boolean(errors.cityDistrict)}
-                          className={cn(inputBaseClass, errors.cityDistrict && 'border-red-500')}
+                          className={cn(inputBaseClass, 'py-2', errors.cityDistrict && 'border-red-500')}
                           {...register('cityDistrict')}
                         />
-                        {errors.cityDistrict && (
-                          <p role="alert" className="mt-1 text-[12px] font-medium text-red-600">
-                            {errors.cityDistrict.message}
-                          </p>
-                        )}
                       </div>
                     </div>
                   </section>
@@ -671,20 +730,20 @@ export function SchoolUniformEnquiryPage() {
 
                 {/* Step 2: Uniform Requirement */}
                 {mobileStep === 2 && (
-                  <section className="rounded-2xl bg-[#FFFDF9]/95 p-5 shadow-xs">
+                  <section className="rounded-2xl bg-[#FFFDF9]/95 p-4 shadow-xs">
                     <SectionRibbon title="2. Uniform Requirement" />
 
-                    <p className="mb-3.5 text-[13.5px] font-normal text-[#475569]">
+                    <p className="mb-2.5 text-[13px] font-normal text-[#475569]">
                       Select all that apply <span className="text-[#800020]">*</span>
                     </p>
 
-                    <div className="space-y-3.5">
+                    <div className="space-y-2.5">
                       {UNIFORM_REQUIREMENT_OPTIONS.map((option) => {
                         const isChecked = selectedUniforms.includes(option.value);
                         return (
                           <label
                             key={option.value}
-                            className="group flex min-h-[44px] cursor-pointer items-start gap-3 select-none"
+                            className="group flex min-h-[38px] cursor-pointer items-start gap-2.5 select-none"
                           >
                             <input
                               type="checkbox"
@@ -706,10 +765,10 @@ export function SchoolUniformEnquiryPage() {
                               {isChecked && <Check className="h-3.5 w-3.5 stroke-[2.5]" />}
                             </span>
                             <span className="leading-snug">
-                              <span className="block text-[14px] font-medium text-[#0F172A]">
+                              <span className="block text-[13.5px] font-medium text-[#0F172A]">
                                 {option.title}
                               </span>
-                              <span className="block text-[13px] font-normal text-[#475569]">
+                              <span className="block text-[12px] font-normal text-[#475569]">
                                 {option.subtitle}
                               </span>
                             </span>
@@ -717,27 +776,21 @@ export function SchoolUniformEnquiryPage() {
                         );
                       })}
                     </div>
-
-                    {errors.uniformRequirements && (
-                      <p role="alert" className="mt-2.5 text-[12px] font-medium text-red-600">
-                        {errors.uniformRequirements.message}
-                      </p>
-                    )}
                   </section>
                 )}
 
                 {/* Step 3: Approximate Student Strength (Options first, Image 2 centered below) */}
                 {mobileStep === 3 && (
-                  <section className="rounded-2xl bg-[#FFFDF9]/95 p-5 shadow-xs">
+                  <section className="rounded-2xl bg-[#FFFDF9]/95 p-4 shadow-xs">
                     <SectionRibbon title="3. Approximate Student Strength" />
 
-                    <div className="space-y-3">
+                    <div className="space-y-2">
                       {STUDENT_STRENGTH_RADIO_OPTIONS.map((option) => {
                         const isSelected = selectedStrength === option;
                         return (
                           <label
                             key={option}
-                            className="group flex min-h-[42px] cursor-pointer items-center gap-3 select-none"
+                            className="group flex min-h-[36px] cursor-pointer items-center gap-3 select-none"
                           >
                             <input
                               type="radio"
@@ -759,24 +812,18 @@ export function SchoolUniformEnquiryPage() {
                             >
                               {isSelected && <span className="h-2.5 w-2.5 rounded-full bg-[#800020]" />}
                             </span>
-                            <span className="text-[14.5px] font-medium text-[#0F172A]">{option}</span>
+                            <span className="text-[14px] font-medium text-[#0F172A]">{option}</span>
                           </label>
                         );
                       })}
                     </div>
 
-                    {errors.studentStrength && (
-                      <p role="alert" className="mt-2.5 text-[12px] font-medium text-red-600">
-                        {errors.studentStrength.message}
-                      </p>
-                    )}
-
                     {/* Supplied Image 2 centered below the four options */}
-                    <div className="mt-6 flex justify-center">
+                    <div className="mt-3 flex justify-center">
                       <img
                         src="/images/enquiry-uniform-box.png"
                         alt="TeesZone custom school uniforms box"
-                        className="h-44 w-auto max-w-[260px] object-contain"
+                        className="h-32 w-auto max-w-[220px] object-contain"
                       />
                     </div>
                   </section>
@@ -784,20 +831,20 @@ export function SchoolUniformEnquiryPage() {
 
                 {/* Step 4: Current Challenges */}
                 {mobileStep === 4 && (
-                  <section className="rounded-2xl bg-[#FFFDF9]/95 p-5 shadow-xs">
+                  <section className="rounded-2xl bg-[#FFFDF9]/95 p-4 shadow-xs">
                     <SectionRibbon title="4. Current Challenges" />
 
-                    <p className="mb-3.5 text-[13.5px] font-normal text-[#475569]">
+                    <p className="mb-2 text-[13px] font-normal text-[#475569]">
                       What challenges do you face? Select all that apply
                     </p>
 
-                    <div className="space-y-2.5">
+                    <div className="space-y-1.5">
                       {CURRENT_CHALLENGES_OPTIONS.map((challenge) => {
                         const isChecked = selectedChallenges.includes(challenge);
                         return (
                           <label
                             key={challenge}
-                            className="group flex min-h-[40px] cursor-pointer items-center gap-2.5 select-none"
+                            className="group flex min-h-[34px] cursor-pointer items-center gap-2.5 select-none"
                           >
                             <input
                               type="checkbox"
@@ -810,15 +857,15 @@ export function SchoolUniformEnquiryPage() {
                             <span
                               aria-hidden="true"
                               className={cn(
-                                'flex h-5 w-5 shrink-0 items-center justify-center rounded transition-colors',
+                                'flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded transition-colors',
                                 isChecked
                                   ? 'bg-[#800020] text-white'
                                   : 'bg-[#F3EAE0] text-transparent group-hover:bg-[#EBDCCF]'
                               )}
                             >
-                              {isChecked && <Check className="h-3.5 w-3.5 stroke-[2.5]" />}
+                              {isChecked && <Check className="h-3 w-3 stroke-[2.5]" />}
                             </span>
-                            <span className="text-[14px] font-medium text-[#0F172A]">
+                            <span className="text-[13.5px] font-medium text-[#0F172A]">
                               {challenge === 'Other' ? 'Other (please specify)' : challenge}
                             </span>
                           </label>
@@ -827,10 +874,10 @@ export function SchoolUniformEnquiryPage() {
                     </div>
 
                     {hasOtherChallenge && (
-                      <div className="mt-3.5">
+                      <div className="mt-2.5">
                         <label
                           htmlFor="otherChallenge"
-                          className="mb-1 block text-[12.5px] font-medium text-[#59061A]"
+                          className="mb-1 block text-[12px] font-medium text-[#59061A]"
                         >
                           Specify Challenge <span className="text-[#800020]">*</span>
                         </label>
@@ -839,14 +886,9 @@ export function SchoolUniformEnquiryPage() {
                           type="text"
                           placeholder="Please describe your specific uniform challenge..."
                           aria-invalid={Boolean(errors.otherChallenge)}
-                          className={cn(inputBaseClass, errors.otherChallenge && 'border-red-500')}
+                          className={cn(inputBaseClass, 'py-2', errors.otherChallenge && 'border-red-500')}
                           {...register('otherChallenge')}
                         />
-                        {errors.otherChallenge && (
-                          <p role="alert" className="mt-1 text-[12px] font-medium text-red-600">
-                            {errors.otherChallenge.message}
-                          </p>
-                        )}
                       </div>
                     )}
                   </section>
@@ -854,16 +896,16 @@ export function SchoolUniformEnquiryPage() {
 
                 {/* Step 5: Delivery Requirement & Order & Service Terms */}
                 {mobileStep === 5 && (
-                  <div className="space-y-4">
-                    <section className="rounded-2xl bg-[#FFFDF9]/95 p-5 shadow-xs">
+                  <div className="space-y-3">
+                    <section className="rounded-2xl bg-[#FFFDF9]/95 p-4 shadow-xs">
                       <SectionRibbon title="5. Delivery Requirement" />
 
-                      <div className="space-y-3">
+                      <div className="space-y-2">
                         {DELIVERY_REQUIREMENT_OPTIONS.map((option) => {
                           const isSelected = selectedDelivery === option;
                           return (
                             <div key={option}>
-                              <label className="group flex min-h-[42px] cursor-pointer items-center gap-3 select-none">
+                              <label className="group flex min-h-[36px] cursor-pointer items-center gap-3 select-none">
                                 <input
                                   type="radio"
                                   value={option}
@@ -887,34 +929,26 @@ export function SchoolUniformEnquiryPage() {
                                 >
                                   {isSelected && <span className="h-2.5 w-2.5 rounded-full bg-[#800020]" />}
                                 </span>
-                                <span className="text-[14.5px] font-medium text-[#0F172A]">{option}</span>
+                                <span className="text-[14px] font-medium text-[#0F172A]">{option}</span>
                               </label>
 
                               {option === 'Other Specific Date' && isSpecificDateSelected && (
-                                <div className="mt-2 pl-8">
+                                <div className="mt-1.5 pl-8">
                                   <label
                                     htmlFor="specificDeliveryDate"
                                     className="mb-1 block text-[12px] font-medium text-[#59061A]"
                                   >
                                     Select Target Date <span className="text-[#800020]">*</span>
                                   </label>
-                                  <input
+                                  <TeesZoneDatePicker
                                     id="specificDeliveryDate"
-                                    type="date"
+                                    value={watch('specificDeliveryDate') || ''}
                                     min={new Date().toISOString().split('T')[0]}
-                                    aria-invalid={Boolean(errors.specificDeliveryDate)}
-                                    className={cn(
-                                      inputBaseClass,
-                                      'max-w-xs',
-                                      errors.specificDeliveryDate && 'border-red-500'
-                                    )}
-                                    {...register('specificDeliveryDate')}
+                                    hasError={Boolean(errors.specificDeliveryDate)}
+                                    onChange={(val) =>
+                                      setValue('specificDeliveryDate', val, { shouldValidate: true })
+                                    }
                                   />
-                                  {errors.specificDeliveryDate && (
-                                    <p role="alert" className="mt-1 text-[12px] font-medium text-red-600">
-                                      {errors.specificDeliveryDate.message}
-                                    </p>
-                                  )}
                                 </div>
                               )}
                             </div>
@@ -922,52 +956,46 @@ export function SchoolUniformEnquiryPage() {
                         })}
                       </div>
 
-                      {errors.deliveryRequirement && (
-                        <p role="alert" className="mt-2.5 text-[12px] font-medium text-red-600">
-                          {errors.deliveryRequirement.message}
-                        </p>
-                      )}
-
                       {/* Order & Service Terms inside Step 5 matching Reference Image 1 */}
-                      <div className="mt-5 border-t border-[#EFE4D8] pt-4">
-                        <div className="mb-3.5 inline-flex items-center gap-2 rounded-full bg-[#FAF1E4] px-3.5 py-1">
+                      <div className="mt-3.5 border-t border-[#EFE4D8] pt-3">
+                        <div className="mb-2.5 inline-flex items-center gap-2 rounded-full bg-[#FAF1E4] px-3 py-1">
                           <FileCheck2 className="h-3.5 w-3.5 stroke-[1.6] text-[#800020]" aria-hidden="true" />
-                          <h2 className="font-heading text-[13.5px] font-semibold text-[#800020]">
+                          <h2 className="font-heading text-[13px] font-semibold text-[#800020]">
                             Order &amp; Service Terms
                           </h2>
                         </div>
 
-                        <div className="grid grid-cols-3 gap-2.5">
-                          <div className="space-y-1">
-                            <Coins className="h-4 w-4 stroke-[1.6] text-[#800020]" aria-hidden="true" />
-                            <h3 className="font-heading text-[12px] font-semibold text-[#800020]">Payment</h3>
-                            <p className="text-[11px] font-normal leading-snug text-[#334155]">
+                        <div className="grid grid-cols-3 gap-2">
+                          <div className="space-y-0.5">
+                            <Coins className="h-3.5 w-3.5 stroke-[1.6] text-[#800020]" aria-hidden="true" />
+                            <h3 className="font-heading text-[11.5px] font-semibold text-[#800020]">Payment</h3>
+                            <p className="text-[10.5px] font-normal leading-snug text-[#334155]">
                               50% advance on order confirmation and 50% before dispatch.
                             </p>
                           </div>
 
-                          <div className="space-y-1">
-                            <BadgeCheck className="h-4 w-4 stroke-[1.6] text-[#800020]" aria-hidden="true" />
-                            <h3 className="font-heading text-[12px] font-semibold text-[#800020]">
+                          <div className="space-y-0.5">
+                            <BadgeCheck className="h-3.5 w-3.5 stroke-[1.6] text-[#800020]" aria-hidden="true" />
+                            <h3 className="font-heading text-[11.5px] font-semibold text-[#800020]">
                               Logo &amp; Design
                             </h3>
-                            <p className="text-[11px] font-normal leading-snug text-[#334155]">
+                            <p className="text-[10.5px] font-normal leading-snug text-[#334155]">
                               Production will start after your final approval.
                             </p>
                           </div>
 
-                          <div className="space-y-1">
-                            <CalendarDays className="h-4 w-4 stroke-[1.6] text-[#800020]" aria-hidden="true" />
-                            <h3 className="font-heading text-[12px] font-semibold text-[#800020]">
+                          <div className="space-y-0.5">
+                            <CalendarDays className="h-3.5 w-3.5 stroke-[1.6] text-[#800020]" aria-hidden="true" />
+                            <h3 className="font-heading text-[11.5px] font-semibold text-[#800020]">
                               Production Timeline
                             </h3>
-                            <p className="text-[11px] font-normal leading-snug text-[#334155]">
+                            <p className="text-[10.5px] font-normal leading-snug text-[#334155]">
                               Depends on order quantity and final approval.
                             </p>
                           </div>
                         </div>
 
-                        <div className="mt-3.5 flex items-start gap-2 rounded-lg bg-[#FDF9F3] px-3 py-2 text-[11.5px] font-normal text-[#334155]">
+                        <div className="mt-2.5 flex items-start gap-2 rounded-lg bg-[#FDF9F3] px-2.5 py-1.5 text-[11px] font-normal text-[#334155]">
                           <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 stroke-[1.6] text-[#800020]" aria-hidden="true" />
                           <p>
                             <span className="font-medium text-[#1E293B]">Other Terms:</span> Fabric and

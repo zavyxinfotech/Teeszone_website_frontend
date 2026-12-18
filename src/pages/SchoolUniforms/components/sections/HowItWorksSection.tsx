@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { processSteps } from '@/data/schoolUniforms/process';
 import { cn } from '@/lib/utils';
 import { Container } from '../ui/Container';
@@ -7,8 +7,10 @@ import { ProcessStepItem } from './how-it-works/ProcessStepItem';
 
 export function HowItWorksSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const mobileRunwayRef = useRef<HTMLDivElement>(null);
-  const mobileStickyRef = useRef<HTMLDivElement>(null);
+  const mobileListRef = useRef<HTMLOListElement>(null);
+  const stepItemRefs = useRef<Array<HTMLLIElement | null>>([]);
+  const lastStepChangeRef = useRef<number>(0);
+
   const [prefersReducedMotion] = useState(() => {
     if (typeof window === 'undefined') return false;
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -21,7 +23,7 @@ export function HowItWorksSection() {
     );
   });
   const [mobileStep, setMobileStep] = useState(0);
-  const [mobileTarget, setMobileTarget] = useState(0);
+  const [ballTop, setBallTop] = useState(28);
 
   const maxMobileStep = processSteps.length - 1;
 
@@ -44,50 +46,83 @@ export function HowItWorksSection() {
     return () => observer.disconnect();
   }, [isVisible]);
 
+  const updateBallPosition = useCallback((stepIndex: number) => {
+    const listEl = mobileListRef.current;
+    const itemEl = stepItemRefs.current[stepIndex];
+    if (!listEl || !itemEl) return;
+    const centerOffset = itemEl.offsetTop + itemEl.offsetHeight / 2;
+    setBallTop(centerOffset);
+  }, []);
+
+  useEffect(() => {
+    updateBallPosition(mobileStep);
+    const onResize = () => updateBallPosition(mobileStep);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, [mobileStep, updateBallPosition]);
+
   useEffect(() => {
     if (prefersReducedMotion) return;
-    const runwayEl = mobileRunwayRef.current;
-    const stickyEl = mobileStickyRef.current;
-    if (!runwayEl || !stickyEl) return;
 
     let rafId: number | null = null;
+    let pendingTimer: number | null = null;
 
-    const updateMobileStep = () => {
+    const evaluateClosestStep = () => {
       rafId = null;
       if (window.innerWidth >= 1024) return;
-      const stickyTop = Number.parseFloat(window.getComputedStyle(stickyEl).top) || 56;
-      const rect = runwayEl.getBoundingClientRect();
-      const maxTravel = Math.max(1, runwayEl.offsetHeight - stickyEl.offsetHeight);
-      const scrolled = stickyTop - rect.top;
-      const progress = Math.max(0, Math.min(1, scrolled / maxTravel));
-      const nextTarget = Math.min(maxMobileStep, Math.floor(progress * (maxMobileStep + 0.999)));
-      setMobileTarget((prev) => (prev === nextTarget ? prev : nextTarget));
+      const sectionEl = sectionRef.current;
+      if (!sectionEl) return;
+      const rect = sectionEl.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+
+      const viewportFocusY = window.innerHeight * 0.48;
+      let closestIdx = 0;
+      let closestDist = Number.POSITIVE_INFINITY;
+
+      stepItemRefs.current.forEach((el, idx) => {
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const center = r.top + r.height / 2;
+        const dist = Math.abs(center - viewportFocusY);
+        if (dist < closestDist) {
+          closestDist = dist;
+          closestIdx = idx;
+        }
+      });
+
+      setMobileStep((prev) => {
+        if (prev === closestIdx) return prev;
+        const now = Date.now();
+        const elapsed = now - lastStepChangeRef.current;
+        if (elapsed < 320) {
+          if (pendingTimer === null) {
+            pendingTimer = window.setTimeout(() => {
+              pendingTimer = null;
+              evaluateClosestStep();
+            }, 320 - elapsed);
+          }
+          return prev;
+        }
+        lastStepChangeRef.current = now;
+        // Advance by at most ONE step per scroll interaction
+        const dir = closestIdx > prev ? 1 : -1;
+        return Math.max(0, Math.min(maxMobileStep, prev + dir));
+      });
     };
 
     const schedule = () => {
       if (rafId !== null) return;
-      rafId = window.requestAnimationFrame(updateMobileStep);
+      rafId = window.requestAnimationFrame(evaluateClosestStep);
     };
 
-    updateMobileStep();
+    evaluateClosestStep();
     window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule, { passive: true });
-
     return () => {
       window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
+      if (pendingTimer !== null) window.clearTimeout(pendingTimer);
     };
   }, [maxMobileStep, prefersReducedMotion]);
-
-  useEffect(() => {
-    if (prefersReducedMotion || mobileStep === mobileTarget) return;
-    const dir = mobileTarget > mobileStep ? 1 : -1;
-    const timer = window.setTimeout(() => {
-      setMobileStep((prev) => Math.max(0, Math.min(maxMobileStep, prev + dir)));
-    }, Math.abs(mobileTarget - mobileStep) > 1 ? 110 : 0);
-    return () => window.clearTimeout(timer);
-  }, [maxMobileStep, mobileStep, mobileTarget, prefersReducedMotion]);
 
   const headingBlock = (
     <div
@@ -95,7 +130,7 @@ export function HowItWorksSection() {
         isVisible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
       }`}
     >
-      <h2 className="relative inline-block font-heading text-[30px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#59061A] sm:text-[36px] lg:text-[42px]">
+      <h2 className="relative inline-block font-heading text-[28px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#59061A] sm:text-[36px] lg:text-[42px]">
         <span>How It Works</span>
 
         {/* Subtle golden hand-drawn curved underline */}
@@ -130,7 +165,7 @@ export function HowItWorksSection() {
         </svg>
       </h2>
 
-      <p className="mt-5 text-[15px] font-normal text-[#475569] sm:mt-6 sm:text-[16px]">
+      <p className="mt-4 text-[14.5px] font-normal text-[#475569] sm:mt-5 sm:text-[16px]">
         Simple. Structured. Professional.
       </p>
     </div>
@@ -140,7 +175,7 @@ export function HowItWorksSection() {
     <section
       ref={sectionRef}
       id="how-it-works"
-      className="relative scroll-mt-20 overflow-x-clip bg-[#FFF7ED]/60 lg:py-16"
+      className="relative scroll-mt-20 overflow-x-clip bg-[#FFF7ED]/60 py-8 sm:py-10 lg:py-16"
     >
       {/* Subtle upper-corner soft cream/rose tint */}
       <div
@@ -210,96 +245,79 @@ export function HowItWorksSection() {
         </div>
       </Container>
 
-      {/* Mobile & Tablet Layout (< 1024px) */}
-      {prefersReducedMotion ? (
-        <Container className="relative z-10 py-10 sm:py-12 lg:hidden">
-          {headingBlock}
-          <div className="relative mt-11 sm:mt-14">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-7 left-[4px] top-7 w-[2px] bg-[#EBD5DA]"
-            />
-            <ol className="flex flex-col gap-5">
-              {processSteps.map((step, index) => (
-                <ProcessStepItem
-                  key={step.stepNumber}
-                  step={step}
-                  index={index}
-                  isVisible={true}
-                />
-              ))}
-            </ol>
-          </div>
-        </Container>
-      ) : (
-        <div ref={mobileRunwayRef} className="relative z-10 h-[270svh] lg:hidden">
+      {/* Mobile & Tablet Vertical Timeline Layout (< 1024px) */}
+      <Container className="relative z-10 lg:hidden">
+        {headingBlock}
+
+        <div className="relative mx-auto mt-6 max-w-md sm:mt-8">
+          {/* Vertical connecting line */}
           <div
-            ref={mobileStickyRef}
-            className="sticky top-[56px] flex h-[calc(100svh-56px)] flex-col justify-center py-6 sm:top-[68px] sm:h-[calc(100svh-68px)]"
-          >
-            <Container>
-              {headingBlock}
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-7 left-[7px] top-7 w-[2px] bg-[#EBD5DA]"
+          />
 
-              {/* Single Sequential Active Step Showcase */}
-              <div className="relative mx-auto mt-8 h-[230px] w-full max-w-sm">
-                {processSteps.map((step, index) => {
-                  const isActive = index === mobileStep;
-                  const isPast = index < mobileStep;
+          {/* Animated progress ball gliding along vertical timeline */}
+          <span
+            aria-hidden="true"
+            style={{ transform: `translate3d(0, ${ballTop - 7}px, 0)` }}
+            className="pointer-events-none absolute left-[1px] top-0 z-20 h-3.5 w-3.5 rounded-full bg-[#C9A227] ring-4 ring-[#FFFDF9] shadow-sm transition-transform duration-300 ease-out"
+          />
 
-                  return (
-                    <div
-                      key={step.stepNumber}
-                      aria-hidden={!isActive}
-                      className={cn(
-                        'absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-[#FFFDF9]/90 px-6 py-6 text-center shadow-soft transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]',
-                        isActive
-                          ? 'translate-y-0 scale-100 opacity-100'
-                          : isPast
-                            ? '-translate-y-6 scale-95 pointer-events-none opacity-0'
-                            : 'translate-y-6 scale-95 pointer-events-none opacity-0'
-                      )}
-                    >
-                      <div className="relative flex flex-col items-center">
-                        <OrganicIconShape
-                          iconName={step.iconName}
-                          index={index}
-                          isVisible={isActive}
-                          size="lg"
-                        />
-                        <span className="-mt-3 relative z-10 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#800020] text-[12px] font-medium text-white ring-4 ring-[#FFFDF9]">
-                          {step.stepNumber}
-                        </span>
-                      </div>
+          <ol ref={mobileListRef} className="relative flex flex-col gap-3">
+            {processSteps.map((step, index) => {
+              const isActive = index === mobileStep;
+              return (
+                <li
+                  key={step.stepNumber}
+                  ref={(el) => {
+                    stepItemRefs.current[index] = el;
+                  }}
+                  onClick={() => {
+                    lastStepChangeRef.current = Date.now();
+                    setMobileStep(index);
+                  }}
+                  className={cn(
+                    'relative flex items-center gap-3 rounded-2xl py-2.5 pl-6 pr-3 transition-all duration-300',
+                    isActive
+                      ? 'bg-[#FFFDF9] shadow-soft ring-1 ring-[#E8D2AF]/70'
+                      : 'bg-[#FFFDF9]/55 opacity-90'
+                  )}
+                >
+                  {/* Burgundy circular step number */}
+                  <span
+                    className={cn(
+                      'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold transition-all duration-300',
+                      isActive
+                        ? 'scale-105 bg-[#800020] text-white shadow-sm'
+                        : 'bg-[#800020]/85 text-white'
+                    )}
+                  >
+                    {step.stepNumber}
+                  </span>
 
-                      <p className="mt-4 max-w-[260px] text-[15.5px] font-medium leading-[1.48] text-[#0F172A] sm:text-[17px]">
-                        {step.label}
-                      </p>
-                    </div>
-                  );
-                })}
-              </div>
+                  {/* Organic icon illustration */}
+                  <OrganicIconShape
+                    iconName={step.iconName}
+                    index={index}
+                    isVisible={true}
+                    size="sm"
+                  />
 
-              {/* Mobile Sequential Progress Indicator */}
-              <div className="mt-5 flex items-center justify-center gap-2" aria-hidden="true">
-                <span className="font-heading text-[12px] font-medium text-[#800020]">
-                  Step 0{mobileStep + 1} / 0{processSteps.length}
-                </span>
-                <div className="flex items-center gap-1.5">
-                  {processSteps.map((s, idx) => (
-                    <span
-                      key={s.stepNumber}
-                      className={cn(
-                        'h-1.5 rounded-full transition-all duration-300',
-                        idx === mobileStep ? 'w-5 bg-[#800020]' : 'w-1.5 bg-[#E2C799]'
-                      )}
-                    />
-                  ))}
-                </div>
-              </div>
-            </Container>
-          </div>
+                  {/* Step description */}
+                  <p
+                    className={cn(
+                      'min-w-0 flex-1 text-left text-[13.5px] leading-[1.42] transition-colors duration-300 sm:text-[14.5px]',
+                      isActive ? 'font-semibold text-[#59061A]' : 'font-normal text-[#0F172A]'
+                    )}
+                  >
+                    {step.label}
+                  </p>
+                </li>
+              );
+            })}
+          </ol>
         </div>
-      )}
+      </Container>
     </section>
   );
 }

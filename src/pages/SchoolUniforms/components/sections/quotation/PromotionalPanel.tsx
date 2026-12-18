@@ -8,10 +8,16 @@ interface PromotionalPanelProps {
 export function PromotionalPanel({ isVisible }: PromotionalPanelProps) {
   return (
     <div
-      className={`relative overflow-hidden bg-gradient-to-br from-[#6B021C] via-[#59061A] to-[#34010C] px-6 py-10 text-white transition-all duration-700 ease-out sm:px-10 sm:py-12 lg:px-14 lg:py-14 ${
+      className={`academic-year-bg relative overflow-hidden bg-[#59061A] px-6 py-10 text-white transition-all duration-700 ease-out sm:px-10 sm:py-12 lg:px-14 lg:py-16 ${
         isVisible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
       }`}
     >
+      {/* Subtle readability gradient overlay over background photo */}
+      <div
+        aria-hidden="true"
+        className="academic-year-overlay pointer-events-none absolute inset-0"
+      />
+
       {/* Top-right & bottom-left subtle golden decorative curved accents */}
       <svg
         aria-hidden="true"
@@ -88,23 +94,8 @@ export function PromotionalPanel({ isVisible }: PromotionalPanelProps) {
           </div>
         </div>
 
-        {/* Right Folded School Uniform Product Image */}
-        <div
-          className={`relative z-10 mx-auto w-full max-w-[270px] transition-all duration-700 ease-out sm:max-w-[320px] lg:mx-0 lg:max-w-[360px] ${
-            isVisible ? 'scale-100 opacity-100' : 'scale-95 opacity-0'
-          }`}
-          style={{ transitionDelay: '150ms' }}
-        >
-          <img
-            src="/images/folded-school-uniform.png"
-            alt="Folded school uniform polo shirt with matching shorts"
-            className="block h-auto w-full object-contain drop-shadow-[0_18px_32px_rgba(20,0,6,0.45)]"
-            width={800}
-            height={640}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
+        {/* Right Spacer on Desktop so background uniform remains unobstructed */}
+        <div className="h-[170px] w-full shrink-0 md:h-[220px] md:w-[320px] lg:h-[250px] lg:w-[400px]" aria-hidden="true" />
       </div>
     </div>
   );
