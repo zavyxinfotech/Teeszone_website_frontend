@@ -1,12 +1,15 @@
-import React, { useLayoutEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import {
   AlertCircle,
+  ArrowLeft,
+  ArrowRight,
   Award,
   BadgeCheck,
   Building2,
+  Calendar,
   CalendarCheck2,
   CalendarDays,
   Check,
@@ -17,12 +20,18 @@ import {
   Layers,
   Loader2,
   MapPin,
+  Menu,
   PenTool,
   Phone,
   Send,
+  Settings,
+  Shirt,
+  Sparkles,
   UserCheck,
+  Users,
 } from 'lucide-react';
 import { usePageSEO } from '@/hooks/usePageSEO';
+import { MobileMenu } from '@/components/layout/MobileMenu';
 import '@/styles/schoolUniforms.css';
 import { trackEvent } from '@/utils/analytics';
 import { cn } from '@/lib/utils';
@@ -67,7 +76,60 @@ const BENEFIT_HIGHLIGHTS = [
   { icon: CalendarCheck2, line1: 'Planned', line2: 'Delivery' },
 ] as const;
 
+const MOBILE_STEP_MESSAGES = [
+  {
+    step: 1,
+    icon: Sparkles,
+    text: "Let's get started! Tell us about your school.",
+  },
+  {
+    step: 2,
+    icon: Shirt,
+    text: 'Great! Now, tell us your uniform requirements.',
+  },
+  {
+    step: 3,
+    icon: Users,
+    text: 'Almost there! How many students are you planning for?',
+  },
+  {
+    step: 4,
+    icon: Settings,
+    text: 'Help us understand your current challenges.',
+  },
+  {
+    step: 5,
+    icon: Calendar,
+    text: 'Final step! Let us know your delivery requirement.',
+  },
+] as const;
+
+function useIsMobileViewport(): boolean {
+  const [isMobile, setIsMobile] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return false;
+    }
+    return window.matchMedia('(max-width: 767px)').matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return;
+    }
+    const mq = window.matchMedia('(max-width: 767px)');
+    const onChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  return isMobile;
+}
+
 export function SchoolUniformEnquiryPage() {
+  const isMobile = useIsMobileViewport();
+  const [mobileStep, setMobileStep] = useState<number>(0); // 0 = mobile hero, 1..5 = form steps
+  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const [startInteracted, setStartInteracted] = useState<boolean>(false);
   const [submissionResult, setSubmissionResult] = useState<SchoolEnquirySubmissionResult | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
@@ -76,7 +138,7 @@ export function SchoolUniformEnquiryPage() {
     description:
       'Share your school uniform details, student strength, challenges and delivery timeline to request a customised uniform proposal from TeesZone.',
     canonicalPath: '/school-uniform-enquiry',
-    ogImage: 'https://www.teeszone.in/images/hero-school-students.jpg',
+    ogImage: 'https://www.teeszone.in/images/hero-school-students-desktop.jpg',
   });
 
   useLayoutEffect(() => {
@@ -89,6 +151,7 @@ export function SchoolUniformEnquiryPage() {
     watch,
     setValue,
     reset,
+    trigger,
     formState: { errors, isSubmitting },
   } = useForm<SchoolEnquirySchemaInput>({
     resolver: zodResolver(schoolEnquirySchema),
@@ -155,6 +218,7 @@ export function SchoolUniformEnquiryPage() {
           submissionToken: generateSubmissionToken(),
           website: '',
         });
+        setMobileStep(0);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     } catch (error) {
@@ -166,120 +230,222 @@ export function SchoolUniformEnquiryPage() {
     }
   };
 
+  const handleNextStep = async () => {
+    let fieldsToValidate: (keyof SchoolEnquirySchemaInput)[] = [];
+    if (mobileStep === 1) {
+      fieldsToValidate = ['schoolName', 'contactPerson', 'mobileNumber', 'cityDistrict'];
+    } else if (mobileStep === 2) {
+      fieldsToValidate = ['uniformRequirements'];
+    } else if (mobileStep === 3) {
+      fieldsToValidate = ['studentStrength'];
+    } else if (mobileStep === 4) {
+      fieldsToValidate = ['currentChallenges', 'otherChallenge'];
+    }
+
+    const isValid = fieldsToValidate.length === 0 ? true : await trigger(fieldsToValidate);
+    if (isValid) {
+      setMobileStep((prev) => Math.min(5, prev + 1));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handlePrevStep = () => {
+    setMobileStep((prev) => Math.max(1, prev - 1));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const activeMobileBanner = MOBILE_STEP_MESSAGES.find((item) => item.step === mobileStep);
+
   const inputBaseClass =
     'w-full rounded-t-md border-0 border-b border-[#E2D6CA] bg-[#FDF9F3]/75 px-3 py-2.5 text-[14px] font-normal text-[#0F172A] placeholder:text-[#64748B]/75 transition-colors focus:border-[#800020] focus:bg-[#FFFDF9] focus:outline-none focus:ring-0';
 
   return (
     <div className="school-uniforms-landing min-h-screen w-full overflow-x-hidden bg-gradient-to-b from-[#FDF9F3] via-[#FCF6EE] to-[#FAF1E6] text-[#0F172A] selection:bg-[#800020] selection:text-white">
-      {/* Top Curved Burgundy Header & Hero Banner */}
-      <header className="relative w-full overflow-hidden">
-        {/* Top-left curved burgundy ribbon shape matching reference */}
-        <div className="relative z-10 flex w-full items-start justify-between">
-          <div className="relative w-[82%] sm:w-[58%] lg:w-[46%]">
-            <svg
-              viewBox="0 0 600 130"
-              fill="none"
-              preserveAspectRatio="none"
-              className="block h-[86px] w-full sm:h-[108px] lg:h-[124px]"
-              aria-hidden="true"
-            >
-              <path
-                d="M0 0 L600 0 C475 55, 290 120, 0 118 Z"
-                fill="#E8D2AF"
-                opacity="0.7"
-              />
-              <path
-                d="M0 0 L565 0 C435 58, 260 112, 0 110 Z"
-                fill="#800020"
-              />
-              <path
-                d="M0 0 L430 0 C310 52, 165 88, 0 92 Z"
-                fill="#6B021C"
-                opacity="0.75"
-              />
-            </svg>
+      {/* Mobile Drawer Menu */}
+      <MobileMenu isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
 
-            <Link
-              to="/"
-              aria-label="TeesZone Home"
-              className="absolute left-4 top-3.5 inline-flex items-center sm:left-8 sm:top-4 lg:left-12 lg:top-5"
-            >
+      {/* Top Curved Burgundy Header & Hero Banner */}
+      {isMobile ? (
+        <header className="relative w-full overflow-hidden">
+          {/* Top Bar: Logo Left, Hamburger Right */}
+          <div className="relative z-10 flex items-center justify-between bg-[#FFFDF9]/95 px-4 pb-2.5 pt-3">
+            <Link to="/" aria-label="TeesZone Home" className="inline-flex items-center">
               <img
                 src="/assets/logo/teeszone-logo.webp"
                 alt="TeesZone — Elevate your style with custom tees"
-                className="h-9 w-auto object-contain brightness-0 invert sm:h-11 lg:h-[52px]"
+                className="h-9 w-auto object-contain"
               />
             </Link>
-          </div>
-        </div>
-
-        {/* Desktop & Tablet Blended Right-Side Student Visual */}
-        <div className="pointer-events-none absolute right-0 top-0 hidden h-full w-[48%] overflow-hidden md:block lg:w-[46%]">
-          <img
-            src="/images/hero-school-students.jpg"
-            alt="Students wearing TeesZone custom school uniforms"
-            className="h-full w-full object-cover object-[58%_15%]"
-            style={{
-              WebkitMaskImage:
-                'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.85) 26%, black 100%), linear-gradient(to top, transparent 0%, black 22%)',
-              WebkitMaskComposite: 'source-in',
-              maskImage:
-                'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.85) 26%, black 100%), linear-gradient(to top, transparent 0%, black 22%)',
-              maskComposite: 'intersect',
-            }}
-          />
-        </div>
-
-        {/* Main Header Copy */}
-        <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 pb-5 pt-2 sm:px-6 sm:pb-6 lg:px-10 lg:pb-8">
-          <div className="max-w-xl md:max-w-[54%]">
-            <h1 className="font-heading text-[26px] font-semibold leading-[1.15] tracking-tight text-[#1E293B] sm:text-[34px] lg:text-[40px]">
-              Plan Your
-              <span className="mt-0.5 block font-semibold text-[#800020]">
-                School Uniform Requirement
-              </span>
-            </h1>
-            <p className="mt-2.5 max-w-lg text-[14px] font-normal leading-relaxed text-[#334155] sm:text-[15.5px]">
-              Share a few details and let our team suggest the best uniform solution for your school.
-            </p>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Open navigation menu"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#1E293B] transition-colors hover:bg-[#800020]/10 hover:text-[#800020] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800020]"
+            >
+              <Menu className="h-6 w-6 stroke-[2]" aria-hidden="true" />
+            </button>
           </div>
 
-          {/* Mobile Student Photo Banner */}
-          <div className="mt-4 overflow-hidden rounded-xl md:hidden">
+          {/* Curved Burgundy Header Ribbon */}
+          <div className="w-full overflow-hidden leading-none" aria-hidden="true">
+            <svg
+              viewBox="0 0 600 44"
+              fill="none"
+              preserveAspectRatio="none"
+              className="block h-[26px] w-full"
+            >
+              <path d="M0 0 L600 0 L600 10 C420 42, 180 42, 0 28 Z" fill="#E8D2AF" opacity="0.75" />
+              <path d="M0 0 L600 0 L600 4 C400 36, 160 36, 0 22 Z" fill="#800020" />
+            </svg>
+          </div>
+
+          {/* Mobile Hero Copy & Portrait Image (Step 0) */}
+          {mobileStep === 0 && (
+            <div className="relative z-10 mx-auto w-full px-4 pb-6 pt-2">
+              <div>
+                <h1 className="font-heading text-[26px] font-semibold leading-[1.15] tracking-tight text-[#1E293B]">
+                  Plan Your
+                  <span className="mt-0.5 block font-semibold text-[#800020]">
+                    School Uniform Requirement
+                  </span>
+                </h1>
+                <p className="mt-2.5 text-[14px] font-normal leading-relaxed text-[#334155]">
+                  Share a few details and let our team suggest the best uniform solution for your school.
+                </p>
+              </div>
+
+              {/* Mobile Portrait Hero Image (Image 4) */}
+              <div className="mt-4 overflow-hidden rounded-2xl border border-[#E8D2AF]/60 bg-[#FAF1E6] shadow-soft">
+                <img
+                  src="/images/hero-school-students-mobile.jpg"
+                  alt="Students wearing TeesZone custom school uniforms in front of school building"
+                  className="aspect-[3/4] max-h-[410px] w-full object-cover object-top"
+                />
+              </div>
+
+              {/* Start Enquiry Button with Subtle Attention-Grabbing Pulse */}
+              <div className="mt-5 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStartInteracted(true);
+                    setMobileStep(1);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  onMouseEnter={() => setStartInteracted(true)}
+                  className={cn(
+                    'inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full bg-[#800020] px-8 py-3.5 font-heading text-[15.5px] font-semibold text-white transition-colors duration-200 hover:bg-[#6B021C] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800020] focus-visible:ring-offset-2',
+                    !startInteracted && 'animate-start-enquiry-pulse'
+                  )}
+                >
+                  <span>Start Enquiry</span>
+                  <ArrowRight className="h-4.5 w-4.5 stroke-[2.2]" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          )}
+        </header>
+      ) : (
+        <header className="relative w-full overflow-hidden">
+          {/* Top-left curved burgundy ribbon shape matching reference */}
+          <div className="relative z-10 flex w-full items-start justify-between">
+            <div className="relative w-[82%] sm:w-[58%] lg:w-[46%]">
+              <svg
+                viewBox="0 0 600 130"
+                fill="none"
+                preserveAspectRatio="none"
+                className="block h-[86px] w-full sm:h-[108px] lg:h-[124px]"
+                aria-hidden="true"
+              >
+                <path
+                  d="M0 0 L600 0 C475 55, 290 120, 0 118 Z"
+                  fill="#E8D2AF"
+                  opacity="0.7"
+                />
+                <path
+                  d="M0 0 L565 0 C435 58, 260 112, 0 110 Z"
+                  fill="#800020"
+                />
+                <path
+                  d="M0 0 L430 0 C310 52, 165 88, 0 92 Z"
+                  fill="#6B021C"
+                  opacity="0.75"
+                />
+              </svg>
+
+              <Link
+                to="/"
+                aria-label="TeesZone Home"
+                className="absolute left-4 top-3.5 inline-flex items-center sm:left-8 sm:top-4 lg:left-12 lg:top-5"
+              >
+                <img
+                  src="/assets/logo/teeszone-logo.webp"
+                  alt="TeesZone — Elevate your style with custom tees"
+                  className="h-9 w-auto object-contain brightness-0 invert sm:h-11 lg:h-[52px]"
+                />
+              </Link>
+            </div>
+          </div>
+
+          {/* Desktop & Tablet Blended Right-Side Student Visual (Image 3) */}
+          <div className="pointer-events-none absolute right-0 top-0 hidden h-full w-[54%] overflow-hidden md:block lg:w-[52%]">
             <img
-              src="/images/hero-school-students.jpg"
-              alt="Students wearing TeesZone custom school uniforms"
-              className="h-44 w-full object-cover object-[58%_18%] sm:h-52"
+              src="/images/hero-school-students-desktop.jpg"
+              alt="Students wearing TeesZone custom school uniforms in front of school building"
+              className="h-full w-full object-cover object-[58%_22%]"
+              style={{
+                WebkitMaskImage:
+                  'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.88) 22%, black 100%), linear-gradient(to top, transparent 0%, black 18%)',
+                WebkitMaskComposite: 'source-in',
+                maskImage:
+                  'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.88) 22%, black 100%), linear-gradient(to top, transparent 0%, black 18%)',
+                maskComposite: 'intersect',
+              }}
             />
           </div>
 
-          {/* Four Benefit Highlights Strip */}
-          <div className="mt-6 grid grid-cols-2 divide-y divide-[#EFE4D8] rounded-xl bg-[#FFFDF9]/85 backdrop-blur-xs sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-            {BENEFIT_HIGHLIGHTS.map((item) => {
-              const IconComp = item.icon;
-              return (
-                <div
-                  key={item.line2}
-                  className="flex items-center gap-3 px-4 py-3 sm:justify-center sm:px-3 sm:py-3.5"
-                >
-                  <IconComp
-                    className="h-5 w-5 shrink-0 stroke-[1.6] text-[#800020] sm:h-6 sm:w-6"
-                    aria-hidden="true"
-                  />
-                  <div className="leading-tight">
-                    <span className="block text-[12.5px] font-medium text-[#1E293B] sm:text-[13px]">
-                      {item.line1}
-                    </span>
-                    <span className="block text-[12.5px] font-medium text-[#1E293B] sm:text-[13px]">
-                      {item.line2}
-                    </span>
+          {/* Main Header Copy */}
+          <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 pb-5 pt-2 sm:px-6 sm:pb-6 lg:px-10 lg:pb-8">
+            <div className="max-w-xl md:max-w-[50%]">
+              <h1 className="font-heading text-[26px] font-semibold leading-[1.15] tracking-tight text-[#1E293B] sm:text-[34px] lg:text-[40px]">
+                Plan Your
+                <span className="mt-0.5 block font-semibold text-[#800020]">
+                  School Uniform Requirement
+                </span>
+              </h1>
+              <p className="mt-2.5 max-w-lg text-[14px] font-normal leading-relaxed text-[#334155] sm:text-[15.5px]">
+                Share a few details and let our team suggest the best uniform solution for your school.
+              </p>
+            </div>
+
+            {/* Four Benefit Highlights Strip */}
+            <div className="mt-6 grid grid-cols-2 divide-y divide-[#EFE4D8] rounded-xl bg-[#FFFDF9]/85 backdrop-blur-xs sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+              {BENEFIT_HIGHLIGHTS.map((item) => {
+                const IconComp = item.icon;
+                return (
+                  <div
+                    key={item.line2}
+                    className="flex items-center gap-3 px-4 py-3 sm:justify-center sm:px-3 sm:py-3.5"
+                  >
+                    <IconComp
+                      className="h-5 w-5 shrink-0 stroke-[1.6] text-[#800020] sm:h-6 sm:w-6"
+                      aria-hidden="true"
+                    />
+                    <div className="leading-tight">
+                      <span className="block text-[12.5px] font-medium text-[#1E293B] sm:text-[13px]">
+                        {item.line1}
+                      </span>
+                      <span className="block text-[12.5px] font-medium text-[#1E293B] sm:text-[13px]">
+                        {item.line2}
+                      </span>
+                    </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </header>
+        </header>
+      )}
 
       {/* Main Full-Width Form Section (No large enclosing card) */}
       <main className="mx-auto w-full max-w-[1400px] px-4 pb-12 pt-2 sm:px-6 lg:px-10 lg:pb-16">
@@ -326,7 +492,558 @@ export function SchoolUniformEnquiryPage() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
+        {isMobile ? (
+          mobileStep >= 1 && (
+            <div className="mx-auto w-full max-w-md pt-2">
+              {/* Encouraging Message Banner */}
+              {activeMobileBanner && (
+                <div className="mb-4 flex items-center gap-3 rounded-xl border border-[#EFE4D8] bg-[#FAF1E4]/95 px-4 py-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/80 text-[#800020]">
+                    <activeMobileBanner.icon className="h-5 w-5 stroke-[1.7]" aria-hidden="true" />
+                  </div>
+                  <p className="text-[13.5px] font-medium leading-snug text-[#59061A]">
+                    {activeMobileBanner.text}
+                  </p>
+                </div>
+              )}
+
+              {/* 1–5 Progress Indicator */}
+              <nav aria-label="Form progress" className="mb-5 px-1">
+                <ol className="flex items-center justify-between">
+                  {[1, 2, 3, 4, 5].map((stepNum, idx) => {
+                    const isCompleted = stepNum < mobileStep;
+                    const isCurrent = stepNum === mobileStep;
+                    return (
+                      <React.Fragment key={stepNum}>
+                        <li className="flex items-center">
+                          <span
+                            aria-current={isCurrent ? 'step' : undefined}
+                            className={cn(
+                              'flex h-8 w-8 items-center justify-center rounded-full font-heading text-[13px] font-bold transition-colors',
+                              isCompleted || isCurrent
+                                ? 'bg-[#800020] text-white shadow-xs'
+                                : 'bg-[#F3EAE0] text-[#64748B]'
+                            )}
+                          >
+                            {isCompleted ? (
+                              <Check className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
+                            ) : (
+                              stepNum
+                            )}
+                          </span>
+                        </li>
+                        {idx < 4 && (
+                          <li
+                            aria-hidden="true"
+                            className={cn(
+                              'mx-1.5 h-[2px] flex-1 rounded-full transition-colors',
+                              stepNum < mobileStep ? 'bg-[#800020]' : 'bg-[#E8D8C8]'
+                            )}
+                          />
+                        )}
+                      </React.Fragment>
+                    );
+                  })}
+                </ol>
+              </nav>
+
+              <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
+                {/* Honeypot anti-spam trap */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="website-trap">Website</label>
+                  <input id="website-trap" type="text" tabIndex={-1} autoComplete="off" {...register('website')} />
+                </div>
+
+                {/* Step 1: School Details */}
+                {mobileStep === 1 && (
+                  <section className="rounded-2xl bg-[#FFFDF9]/95 p-5 shadow-xs">
+                    <SectionRibbon title="1. School Details" />
+
+                    <div className="space-y-4">
+                      <div>
+                        <label
+                          htmlFor="schoolName"
+                          className="mb-1 flex items-center gap-1.5 text-[13px] font-medium text-[#1E293B]"
+                        >
+                          <Building2 className="h-3.5 w-3.5 stroke-[1.6] text-[#800020]" aria-hidden="true" />
+                          <span>School Name</span>
+                          <span className="text-[#800020]">*</span>
+                        </label>
+                        <input
+                          id="schoolName"
+                          type="text"
+                          placeholder="Enter your school or institution name"
+                          aria-invalid={Boolean(errors.schoolName)}
+                          className={cn(inputBaseClass, errors.schoolName && 'border-red-500')}
+                          {...register('schoolName')}
+                        />
+                        {errors.schoolName && (
+                          <p role="alert" className="mt-1 text-[12px] font-medium text-red-600">
+                            {errors.schoolName.message}
+                          </p>
+                        )}
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="contactPerson"
+                          className="mb-1 flex items-center gap-1.5 text-[13px] font-medium text-[#1E293B]"
+                        >
+                          <UserCheck className="h-3.5 w-3.5 stroke-[1.6] text-[#800020]" aria-hidden="true" />
+                          <span>Contact Person &amp; Designation</span>
+                          <span className="text-[#800020]">*</span>
+                        </label>
+                        <input
+                          id="contactPerson"
+                          type="text"
+                          placeholder="e.g. Rajesh Kumar – Principal"
+                          aria-invalid={Boolean(errors.contactPerson)}
+                          className={cn(inputBaseClass, errors.contactPerson && 'border-red-500')}
+                          {...register('contactPerson')}
+                        />
+                        {errors.contactPerson && (
+                          <p role="alert" className="mt-1 text-[12px] font-medium text-red-600">
+                            {errors.contactPerson.message}
+                          </p>
+                        )}
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="mobileNumber"
+                          className="mb-1 flex items-center gap-1.5 text-[13px] font-medium text-[#1E293B]"
+                        >
+                          <Phone className="h-3.5 w-3.5 stroke-[1.6] text-[#800020]" aria-hidden="true" />
+                          <span>Mobile Number</span>
+                          <span className="text-[#800020]">*</span>
+                        </label>
+                        <div className="flex items-stretch">
+                          <span className="inline-flex items-center rounded-tl-md border-b border-r border-[#E2D6CA] bg-[#FAF1E4]/80 px-3 text-[13.5px] font-semibold text-[#59061A]">
+                            +91
+                          </span>
+                          <input
+                            id="mobileNumber"
+                            type="tel"
+                            inputMode="tel"
+                            placeholder="Enter 10-digit mobile number"
+                            aria-invalid={Boolean(errors.mobileNumber)}
+                            className={cn(
+                              inputBaseClass,
+                              'rounded-tl-none',
+                              errors.mobileNumber && 'border-red-500'
+                            )}
+                            {...register('mobileNumber')}
+                          />
+                        </div>
+                        {errors.mobileNumber && (
+                          <p role="alert" className="mt-1 text-[12px] font-medium text-red-600">
+                            {errors.mobileNumber.message}
+                          </p>
+                        )}
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="cityDistrict"
+                          className="mb-1 flex items-center gap-1.5 text-[13px] font-medium text-[#1E293B]"
+                        >
+                          <MapPin className="h-3.5 w-3.5 stroke-[1.6] text-[#800020]" aria-hidden="true" />
+                          <span>City / District</span>
+                          <span className="text-[#800020]">*</span>
+                        </label>
+                        <input
+                          id="cityDistrict"
+                          type="text"
+                          placeholder="e.g. Erode, Tamil Nadu"
+                          aria-invalid={Boolean(errors.cityDistrict)}
+                          className={cn(inputBaseClass, errors.cityDistrict && 'border-red-500')}
+                          {...register('cityDistrict')}
+                        />
+                        {errors.cityDistrict && (
+                          <p role="alert" className="mt-1 text-[12px] font-medium text-red-600">
+                            {errors.cityDistrict.message}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </section>
+                )}
+
+                {/* Step 2: Uniform Requirement */}
+                {mobileStep === 2 && (
+                  <section className="rounded-2xl bg-[#FFFDF9]/95 p-5 shadow-xs">
+                    <SectionRibbon title="2. Uniform Requirement" />
+
+                    <p className="mb-3.5 text-[13.5px] font-normal text-[#475569]">
+                      Select all that apply <span className="text-[#800020]">*</span>
+                    </p>
+
+                    <div className="space-y-3.5">
+                      {UNIFORM_REQUIREMENT_OPTIONS.map((option) => {
+                        const isChecked = selectedUniforms.includes(option.value);
+                        return (
+                          <label
+                            key={option.value}
+                            className="group flex min-h-[44px] cursor-pointer items-start gap-3 select-none"
+                          >
+                            <input
+                              type="checkbox"
+                              checked={isChecked}
+                              onChange={() =>
+                                toggleCheckboxValue('uniformRequirements', selectedUniforms, option.value)
+                              }
+                              className="sr-only"
+                            />
+                            <span
+                              aria-hidden="true"
+                              className={cn(
+                                'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded transition-colors',
+                                isChecked
+                                  ? 'bg-[#800020] text-white'
+                                  : 'bg-[#F3EAE0] text-transparent group-hover:bg-[#EBDCCF]'
+                              )}
+                            >
+                              {isChecked && <Check className="h-3.5 w-3.5 stroke-[2.5]" />}
+                            </span>
+                            <span className="leading-snug">
+                              <span className="block text-[14px] font-medium text-[#0F172A]">
+                                {option.title}
+                              </span>
+                              <span className="block text-[13px] font-normal text-[#475569]">
+                                {option.subtitle}
+                              </span>
+                            </span>
+                          </label>
+                        );
+                      })}
+                    </div>
+
+                    {errors.uniformRequirements && (
+                      <p role="alert" className="mt-2.5 text-[12px] font-medium text-red-600">
+                        {errors.uniformRequirements.message}
+                      </p>
+                    )}
+                  </section>
+                )}
+
+                {/* Step 3: Approximate Student Strength (Options first, Image 2 centered below) */}
+                {mobileStep === 3 && (
+                  <section className="rounded-2xl bg-[#FFFDF9]/95 p-5 shadow-xs">
+                    <SectionRibbon title="3. Approximate Student Strength" />
+
+                    <div className="space-y-3">
+                      {STUDENT_STRENGTH_RADIO_OPTIONS.map((option) => {
+                        const isSelected = selectedStrength === option;
+                        return (
+                          <label
+                            key={option}
+                            className="group flex min-h-[42px] cursor-pointer items-center gap-3 select-none"
+                          >
+                            <input
+                              type="radio"
+                              value={option}
+                              checked={isSelected}
+                              onChange={() =>
+                                setValue('studentStrength', option, { shouldValidate: true })
+                              }
+                              className="sr-only"
+                            />
+                            <span
+                              aria-hidden="true"
+                              className={cn(
+                                'flex h-5 w-5 shrink-0 items-center justify-center rounded-full transition-colors',
+                                isSelected
+                                  ? 'bg-[#800020]/15'
+                                  : 'bg-[#F3EAE0] group-hover:bg-[#EBDCCF]'
+                              )}
+                            >
+                              {isSelected && <span className="h-2.5 w-2.5 rounded-full bg-[#800020]" />}
+                            </span>
+                            <span className="text-[14.5px] font-medium text-[#0F172A]">{option}</span>
+                          </label>
+                        );
+                      })}
+                    </div>
+
+                    {errors.studentStrength && (
+                      <p role="alert" className="mt-2.5 text-[12px] font-medium text-red-600">
+                        {errors.studentStrength.message}
+                      </p>
+                    )}
+
+                    {/* Supplied Image 2 centered below the four options */}
+                    <div className="mt-6 flex justify-center">
+                      <img
+                        src="/images/enquiry-uniform-box.png"
+                        alt="TeesZone custom school uniforms box"
+                        className="h-44 w-auto max-w-[260px] object-contain"
+                      />
+                    </div>
+                  </section>
+                )}
+
+                {/* Step 4: Current Challenges */}
+                {mobileStep === 4 && (
+                  <section className="rounded-2xl bg-[#FFFDF9]/95 p-5 shadow-xs">
+                    <SectionRibbon title="4. Current Challenges" />
+
+                    <p className="mb-3.5 text-[13.5px] font-normal text-[#475569]">
+                      What challenges do you face? Select all that apply
+                    </p>
+
+                    <div className="space-y-2.5">
+                      {CURRENT_CHALLENGES_OPTIONS.map((challenge) => {
+                        const isChecked = selectedChallenges.includes(challenge);
+                        return (
+                          <label
+                            key={challenge}
+                            className="group flex min-h-[40px] cursor-pointer items-center gap-2.5 select-none"
+                          >
+                            <input
+                              type="checkbox"
+                              checked={isChecked}
+                              onChange={() =>
+                                toggleCheckboxValue('currentChallenges', selectedChallenges, challenge)
+                              }
+                              className="sr-only"
+                            />
+                            <span
+                              aria-hidden="true"
+                              className={cn(
+                                'flex h-5 w-5 shrink-0 items-center justify-center rounded transition-colors',
+                                isChecked
+                                  ? 'bg-[#800020] text-white'
+                                  : 'bg-[#F3EAE0] text-transparent group-hover:bg-[#EBDCCF]'
+                              )}
+                            >
+                              {isChecked && <Check className="h-3.5 w-3.5 stroke-[2.5]" />}
+                            </span>
+                            <span className="text-[14px] font-medium text-[#0F172A]">
+                              {challenge === 'Other' ? 'Other (please specify)' : challenge}
+                            </span>
+                          </label>
+                        );
+                      })}
+                    </div>
+
+                    {hasOtherChallenge && (
+                      <div className="mt-3.5">
+                        <label
+                          htmlFor="otherChallenge"
+                          className="mb-1 block text-[12.5px] font-medium text-[#59061A]"
+                        >
+                          Specify Challenge <span className="text-[#800020]">*</span>
+                        </label>
+                        <input
+                          id="otherChallenge"
+                          type="text"
+                          placeholder="Please describe your specific uniform challenge..."
+                          aria-invalid={Boolean(errors.otherChallenge)}
+                          className={cn(inputBaseClass, errors.otherChallenge && 'border-red-500')}
+                          {...register('otherChallenge')}
+                        />
+                        {errors.otherChallenge && (
+                          <p role="alert" className="mt-1 text-[12px] font-medium text-red-600">
+                            {errors.otherChallenge.message}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  </section>
+                )}
+
+                {/* Step 5: Delivery Requirement & Order & Service Terms */}
+                {mobileStep === 5 && (
+                  <div className="space-y-4">
+                    <section className="rounded-2xl bg-[#FFFDF9]/95 p-5 shadow-xs">
+                      <SectionRibbon title="5. Delivery Requirement" />
+
+                      <div className="space-y-3">
+                        {DELIVERY_REQUIREMENT_OPTIONS.map((option) => {
+                          const isSelected = selectedDelivery === option;
+                          return (
+                            <div key={option}>
+                              <label className="group flex min-h-[42px] cursor-pointer items-center gap-3 select-none">
+                                <input
+                                  type="radio"
+                                  value={option}
+                                  checked={isSelected}
+                                  onChange={() => {
+                                    setValue('deliveryRequirement', option, { shouldValidate: true });
+                                    if (option !== 'Other Specific Date') {
+                                      setValue('specificDeliveryDate', '', { shouldValidate: true });
+                                    }
+                                  }}
+                                  className="sr-only"
+                                />
+                                <span
+                                  aria-hidden="true"
+                                  className={cn(
+                                    'flex h-5 w-5 shrink-0 items-center justify-center rounded-full transition-colors',
+                                    isSelected
+                                      ? 'bg-[#800020]/15'
+                                      : 'bg-[#F3EAE0] group-hover:bg-[#EBDCCF]'
+                                  )}
+                                >
+                                  {isSelected && <span className="h-2.5 w-2.5 rounded-full bg-[#800020]" />}
+                                </span>
+                                <span className="text-[14.5px] font-medium text-[#0F172A]">{option}</span>
+                              </label>
+
+                              {option === 'Other Specific Date' && isSpecificDateSelected && (
+                                <div className="mt-2 pl-8">
+                                  <label
+                                    htmlFor="specificDeliveryDate"
+                                    className="mb-1 block text-[12px] font-medium text-[#59061A]"
+                                  >
+                                    Select Target Date <span className="text-[#800020]">*</span>
+                                  </label>
+                                  <input
+                                    id="specificDeliveryDate"
+                                    type="date"
+                                    min={new Date().toISOString().split('T')[0]}
+                                    aria-invalid={Boolean(errors.specificDeliveryDate)}
+                                    className={cn(
+                                      inputBaseClass,
+                                      'max-w-xs',
+                                      errors.specificDeliveryDate && 'border-red-500'
+                                    )}
+                                    {...register('specificDeliveryDate')}
+                                  />
+                                  {errors.specificDeliveryDate && (
+                                    <p role="alert" className="mt-1 text-[12px] font-medium text-red-600">
+                                      {errors.specificDeliveryDate.message}
+                                    </p>
+                                  )}
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      {errors.deliveryRequirement && (
+                        <p role="alert" className="mt-2.5 text-[12px] font-medium text-red-600">
+                          {errors.deliveryRequirement.message}
+                        </p>
+                      )}
+
+                      {/* Order & Service Terms inside Step 5 matching Reference Image 1 */}
+                      <div className="mt-5 border-t border-[#EFE4D8] pt-4">
+                        <div className="mb-3.5 inline-flex items-center gap-2 rounded-full bg-[#FAF1E4] px-3.5 py-1">
+                          <FileCheck2 className="h-3.5 w-3.5 stroke-[1.6] text-[#800020]" aria-hidden="true" />
+                          <h2 className="font-heading text-[13.5px] font-semibold text-[#800020]">
+                            Order &amp; Service Terms
+                          </h2>
+                        </div>
+
+                        <div className="grid grid-cols-3 gap-2.5">
+                          <div className="space-y-1">
+                            <Coins className="h-4 w-4 stroke-[1.6] text-[#800020]" aria-hidden="true" />
+                            <h3 className="font-heading text-[12px] font-semibold text-[#800020]">Payment</h3>
+                            <p className="text-[11px] font-normal leading-snug text-[#334155]">
+                              50% advance on order confirmation and 50% before dispatch.
+                            </p>
+                          </div>
+
+                          <div className="space-y-1">
+                            <BadgeCheck className="h-4 w-4 stroke-[1.6] text-[#800020]" aria-hidden="true" />
+                            <h3 className="font-heading text-[12px] font-semibold text-[#800020]">
+                              Logo &amp; Design
+                            </h3>
+                            <p className="text-[11px] font-normal leading-snug text-[#334155]">
+                              Production will start after your final approval.
+                            </p>
+                          </div>
+
+                          <div className="space-y-1">
+                            <CalendarDays className="h-4 w-4 stroke-[1.6] text-[#800020]" aria-hidden="true" />
+                            <h3 className="font-heading text-[12px] font-semibold text-[#800020]">
+                              Production Timeline
+                            </h3>
+                            <p className="text-[11px] font-normal leading-snug text-[#334155]">
+                              Depends on order quantity and final approval.
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="mt-3.5 flex items-start gap-2 rounded-lg bg-[#FDF9F3] px-3 py-2 text-[11.5px] font-normal text-[#334155]">
+                          <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 stroke-[1.6] text-[#800020]" aria-hidden="true" />
+                          <p>
+                            <span className="font-medium text-[#1E293B]">Other Terms:</span> Fabric and
+                            specifications as per approval.{' '}
+                            <span className="mx-1 text-[#CBD5E1]">|</span> Delivery as per agreed schedule.
+                          </p>
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                )}
+
+                {/* Mobile Step Navigation */}
+                {mobileStep < 5 ? (
+                  <div className="flex items-center justify-between gap-3 pt-1">
+                    <button
+                      type="button"
+                      onClick={handlePrevStep}
+                      disabled={mobileStep === 1}
+                      className={cn(
+                        'inline-flex min-h-[44px] min-w-[116px] items-center justify-center gap-2 rounded-full border px-5 py-2.5 font-heading text-[13.5px] font-semibold transition-colors',
+                        mobileStep === 1
+                          ? 'cursor-not-allowed border-[#E8DCD2] bg-[#F5EDE4]/70 text-[#94A3B8]'
+                          : 'border-[#E2D6CA] bg-white text-[#59061A] hover:bg-[#FAF1E4]'
+                      )}
+                    >
+                      {mobileStep > 1 && <ArrowLeft className="h-4 w-4 stroke-[2]" aria-hidden="true" />}
+                      <span>Previous</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleNextStep}
+                      className="inline-flex min-h-[44px] min-w-[126px] items-center justify-center gap-2 rounded-full bg-[#800020] px-6 py-2.5 font-heading text-[13.5px] font-semibold text-white shadow-xs transition-colors hover:bg-[#6B021C] active:scale-[0.98]"
+                    >
+                      <span>Next</span>
+                      <ArrowRight className="h-4 w-4 stroke-[2]" aria-hidden="true" />
+                    </button>
+                  </div>
+                ) : (
+                  <div className="space-y-3 pt-1">
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full bg-[#800020] px-6 py-3 font-heading text-[15px] font-semibold text-white shadow-soft transition-colors hover:bg-[#6B021C] disabled:cursor-not-allowed disabled:opacity-65"
+                    >
+                      {isSubmitting ? (
+                        <>
+                          <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+                          <span>Submitting Enquiry...</span>
+                        </>
+                      ) : (
+                        <>
+                          <Send className="h-4.5 w-4.5 stroke-[1.9]" aria-hidden="true" />
+                          <span>Submit Enquiry</span>
+                        </>
+                      )}
+                    </button>
+
+                    <div className="flex justify-center">
+                      <button
+                        type="button"
+                        onClick={handlePrevStep}
+                        className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full px-4 py-1.5 font-heading text-[13px] font-semibold text-[#59061A] transition-colors hover:bg-[#FAF1E4]"
+                      >
+                        <ArrowLeft className="h-3.5 w-3.5 stroke-[2]" aria-hidden="true" />
+                        <span>Previous</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </form>
+            </div>
+          )
+        ) : (
+          <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
           {/* Honeypot anti-spam trap */}
           <div className="hidden" aria-hidden="true">
             <label htmlFor="website-trap">Website</label>
@@ -928,6 +1645,7 @@ export function SchoolUniformEnquiryPage() {
             </div>
           </div>
         </form>
+        )}
       </main>
 
       {/* Bottom Curved Burgundy + Gold Footer Ribbon matching Reference Image 1 */}
