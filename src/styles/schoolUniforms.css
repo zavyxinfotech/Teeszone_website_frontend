@@ -430,6 +430,25 @@
   }
 }
 
+.animate-success-check {
+  animation: successCheckPop 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes successCheckPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 .academic-year-bg {
   background-image: url('/images/academic-year-bg-mobile.jpg');
   background-size: cover;

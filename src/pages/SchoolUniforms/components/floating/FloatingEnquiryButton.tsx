@@ -37,14 +37,7 @@ export function FloatingEnquiryButton() {
 
   const handleClick = () => {
     handleReveal();
-    scheduleCollapse(3000);
-
-    const enquiryEl = document.getElementById('enquiry-campaign');
-    if (enquiryEl) {
-      enquiryEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      navigate('/school-uniform-enquiry');
-    }
+    navigate('/school-uniform-enquiry');
   };
 
   return (

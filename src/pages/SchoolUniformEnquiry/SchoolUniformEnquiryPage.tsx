@@ -45,7 +45,6 @@ import {
   type SchoolEnquirySchemaInput,
 } from '@/lib/schoolUniformsValidation';
 import { submitSchoolEnquiry } from '@/services/schoolEnquiryService';
-import type { SchoolEnquirySubmissionResult } from '@/types/schoolEnquiry';
 
 function generateSubmissionToken(): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -132,8 +131,9 @@ export function SchoolUniformEnquiryPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [startInteracted, setStartInteracted] = useState<boolean>(false);
   const [validationToast, setValidationToast] = useState<{ id: number; message: string } | null>(null);
+  const [successToast, setSuccessToast] = useState<{ id: number } | null>(null);
   const toastTimerRef = useRef<number | null>(null);
-  const [submissionResult, setSubmissionResult] = useState<SchoolEnquirySubmissionResult | null>(null);
+  const successToastTimerRef = useRef<number | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -141,8 +141,22 @@ export function SchoolUniformEnquiryPage() {
       if (toastTimerRef.current !== null) {
         window.clearTimeout(toastTimerRef.current);
       }
+      if (successToastTimerRef.current !== null) {
+        window.clearTimeout(successToastTimerRef.current);
+      }
     };
   }, []);
+
+  const showSuccessToast = () => {
+    if (successToastTimerRef.current !== null) {
+      window.clearTimeout(successToastTimerRef.current);
+    }
+    setSuccessToast({ id: Date.now() });
+    successToastTimerRef.current = window.setTimeout(() => {
+      setSuccessToast(null);
+      successToastTimerRef.current = null;
+    }, 3600);
+  };
 
   const showValidationToast = (message: string) => {
     if (toastTimerRef.current !== null) {
@@ -216,17 +230,17 @@ export function SchoolUniformEnquiryPage() {
 
   const onSubmit = async (data: SchoolEnquirySchemaInput) => {
     setSubmitError(null);
-    setSubmissionResult(null);
+    setSuccessToast(null);
 
     try {
       const result = await submitSchoolEnquiry(data);
-      setSubmissionResult(result);
       trackEvent('form_submit_success', {
         cta_location: 'school_uniform_enquiry_page',
         requirement_type: data.uniformRequirements.join(', '),
       });
 
       if (result.success) {
+        showSuccessToast();
         reset({
           schoolName: '',
           contactPerson: '',
@@ -318,6 +332,29 @@ export function SchoolUniformEnquiryPage() {
 
   return (
     <div className="school-uniforms-landing flex min-h-[100svh] w-full flex-col overflow-x-hidden bg-gradient-to-b from-[#FDF9F3] via-[#FCF6EE] to-[#FAF1E6] text-[#0F172A] selection:bg-[#800020] selection:text-white">
+      {/* Floating Animated Success Toast Notification (independent of document flow) */}
+      {successToast && (
+        <div
+          key={successToast.id}
+          role="status"
+          aria-live="polite"
+          className="animate-toast-slide-down fixed left-3 right-3 top-14 z-[75] mx-auto flex max-w-sm items-center gap-3 rounded-xl border border-[#E2D6CA] border-l-4 border-l-[#800020] bg-[#FFFDF9]/95 px-4 py-3 text-[#0F172A] shadow-[0_12px_30px_rgba(89,6,26,0.16)] backdrop-blur-xs sm:left-auto sm:right-6 sm:top-6"
+        >
+          <CheckCircle2
+            className="animate-success-check h-6 w-6 shrink-0 text-[#800020]"
+            aria-hidden="true"
+          />
+          <div className="min-w-0 flex-1">
+            <p className="font-heading text-[13.5px] font-bold leading-snug text-[#59061A]">
+              Proposal Submitted Successfully!
+            </p>
+            <p className="mt-0.5 text-[12.5px] leading-snug text-[#334155]">
+              Thank you! Our team will contact you shortly.
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Mobile Top Slide-Down Validation Notification */}
       {isMobile && validationToast && (
         <div
@@ -531,65 +568,12 @@ export function SchoolUniformEnquiryPage() {
         className={cn(
           'mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10',
           isMobile
-            ? mobileStep === 0 && !submissionResult?.success && !submitError
+            ? mobileStep === 0 && !submitError
               ? 'hidden'
               : 'flex flex-1 flex-col pb-4 pt-2'
             : 'flex-1 pb-12 pt-2 lg:pb-16'
         )}
       >
-        {submissionResult?.success &&
-          (isMobile ? (
-            <div
-              role="status"
-              className="animate-fade-up fixed bottom-5 left-4 right-4 z-50 mx-auto flex max-w-[330px] items-start gap-2.5 rounded-xl border border-emerald-300 bg-emerald-50/95 p-3.5 text-[#0F172A] shadow-[0_12px_30px_rgba(6,78,59,0.2)] backdrop-blur-xs"
-            >
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
-              <div className="min-w-0 flex-1">
-                <h2 className="font-heading text-[14px] font-bold text-emerald-950">
-                  Proposal Request Submitted!
-                </h2>
-                <p className="mt-0.5 text-[12.5px] leading-snug text-emerald-900">
-                  Thank you! Your enquiry has been received. Our team will contact you shortly.
-                </p>
-                <div className="mt-2.5">
-                  <Link
-                    to="/school-uniforms"
-                    className="inline-flex items-center rounded-full border border-emerald-700/30 bg-white px-3.5 py-1 text-[12px] font-semibold text-emerald-900 transition-colors hover:bg-emerald-100"
-                  >
-                    Back to School Uniforms
-                  </Link>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div
-              role="status"
-              className="mb-6 flex items-start gap-3.5 rounded-xl border border-emerald-300 bg-emerald-50/95 p-5 text-[#0F172A]"
-            >
-              <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-emerald-600" aria-hidden="true" />
-              <div>
-                <h2 className="font-heading text-[16px] font-bold text-emerald-950 sm:text-[18px]">
-                  Proposal Request Submitted Successfully
-                </h2>
-                <p className="mt-1 text-[14px] leading-relaxed text-emerald-900">
-                  {submissionResult.message}
-                </p>
-                {submissionResult.enquiryId && (
-                  <p className="mt-1.5 text-[13px] font-semibold text-emerald-800">
-                    Enquiry Reference ID: #{submissionResult.enquiryId}
-                  </p>
-                )}
-                <div className="mt-3 flex flex-wrap gap-3">
-                  <Link
-                    to="/school-uniforms"
-                    className="inline-flex items-center rounded-full border border-emerald-700/30 bg-white px-4 py-1.5 text-[12.5px] font-semibold text-emerald-900 transition-colors hover:bg-emerald-100"
-                  >
-                    Back to School Uniforms
-                  </Link>
-                </div>
-              </div>
-            </div>
-          ))}
 
         {submitError && (
           <div
