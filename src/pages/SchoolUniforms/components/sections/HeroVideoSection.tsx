@@ -67,23 +67,23 @@ export function HeroVideoSection() {
           className="video-element block h-full w-full max-w-none object-cover object-[50%_28%] lg:object-center"
         />
 
-        {/* Subtle centered contrast scrim for crisp white overlay text legibility */}
+        {/* Lightened contrast scrim with reduced burgundy shade */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(32,0,7,0.62)_0%,rgba(52,1,12,0.34)_48%,rgba(52,1,12,0.12)_100%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(15,23,42,0.28)_0%,rgba(52,1,12,0.14)_52%,rgba(52,1,12,0.03)_100%)]"
         />
 
-        {/* Compact Circular Play / Pause Control — Bottom-Left */}
+        {/* Minimal Play / Pause Icon Control — Bottom-Left (no background circle) */}
         <button
           type="button"
           onClick={togglePlayback}
           aria-label={isPlaying ? 'Pause showcase video' : 'Play showcase video'}
-          className="video-control absolute bottom-3 left-3 z-30 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-[#800020] shadow-[0_4px_14px_rgba(52,1,12,0.28)] backdrop-blur-sm transition-all duration-200 hover:scale-105 hover:bg-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#34010C] sm:bottom-5 sm:left-5 sm:h-10 sm:w-10"
+          className="video-control absolute bottom-3 left-3 z-30 flex h-9 w-9 items-center justify-center bg-transparent text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)] transition-transform duration-200 hover:scale-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:bottom-5 sm:left-5 sm:h-10 sm:w-10"
         >
           {isPlaying ? (
-            <Pause className="h-4 w-4 fill-[#800020] stroke-[#800020]" aria-hidden="true" />
+            <Pause className="h-5 w-5 stroke-[1.5]" aria-hidden="true" />
           ) : (
-            <Play className="ml-0.5 h-4 w-4 fill-[#800020] stroke-[#800020]" aria-hidden="true" />
+            <Play className="ml-0.5 h-5 w-5 stroke-[1.5]" aria-hidden="true" />
           )}
         </button>
 

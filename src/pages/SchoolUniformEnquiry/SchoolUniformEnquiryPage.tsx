@@ -369,56 +369,49 @@ export function SchoolUniformEnquiryPage() {
             </svg>
           </div>
 
-          {/* Mobile Hero Section with School Background Image & Start Enquiry Button (Step 0) */}
+          {/* Mobile Hero Section with School Background Image & Bottom-Center Start Enquiry Button (Step 0) */}
           {mobileStep === 0 && (
             <div
-              className="relative z-10 flex min-h-[calc(100svh-76px)] w-full flex-col justify-between overflow-hidden px-4 pb-6 pt-4"
+              className="relative z-10 flex min-h-[calc(100svh-76px)] w-full flex-col justify-between overflow-hidden px-4 pb-6 pt-5"
               style={{
                 backgroundImage: "url('/images/hero-school-students-mobile.jpg')",
                 backgroundSize: 'cover',
                 backgroundPosition: 'center bottom',
               }}
             >
-              {/* Subtle top cream gradient overlay for crisp text readability */}
               <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    'linear-gradient(to bottom, rgba(253, 249, 243, 0.94) 0%, rgba(253, 249, 243, 0.85) 34%, rgba(253, 249, 243, 0.22) 60%, rgba(20, 4, 10, 0.18) 100%)',
-                }}
-              />
-
-              <div className="relative z-10">
+                className="relative z-10"
+                style={{ textShadow: '0 1px 8px rgba(255, 253, 249, 0.85)' }}
+              >
                 <h1 className="font-heading text-[26px] font-semibold leading-[1.14] tracking-tight text-[#1E293B]">
                   Plan Your
                   <span className="mt-0.5 block font-semibold text-[#800020]">
                     School Uniform Requirement
                   </span>
                 </h1>
-                <p className="mt-2 max-w-[310px] text-[13.5px] font-normal leading-relaxed text-[#334155]">
+                <p className="mt-2 max-w-[310px] text-[13.5px] font-medium leading-relaxed text-[#1E293B]">
                   Share a few details and let our team suggest the best uniform solution for your school.
                 </p>
+              </div>
 
-                {/* Start Enquiry Button inside the Mobile Hero Section */}
-                <div className="mt-4">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setStartInteracted(true);
-                      setMobileStep(1);
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    onMouseEnter={() => setStartInteracted(true)}
-                    className={cn(
-                      'inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-full bg-[#800020] px-7 py-2.5 font-heading text-[14.5px] font-semibold text-white transition-colors duration-200 hover:bg-[#6B021C] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800020] focus-visible:ring-offset-2',
-                      !startInteracted && 'animate-start-enquiry-pulse'
-                    )}
-                  >
-                    <span>Start Enquiry</span>
-                    <ArrowRight className="h-4.5 w-4.5 stroke-[2.2]" aria-hidden="true" />
-                  </button>
-                </div>
+              {/* Start Enquiry Button horizontally centered at the bottom of the Hero Section */}
+              <div className="relative z-10 mt-auto flex justify-center pt-4">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStartInteracted(true);
+                    setMobileStep(1);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  onMouseEnter={() => setStartInteracted(true)}
+                  className={cn(
+                    'inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-full bg-[#800020] px-8 py-2.5 font-heading text-[14.5px] font-semibold text-white shadow-[0_8px_20px_rgba(89,6,26,0.3)] transition-colors duration-200 hover:bg-[#6B021C] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800020] focus-visible:ring-offset-2',
+                    !startInteracted && 'animate-start-enquiry-pulse'
+                  )}
+                >
+                  <span>Start Enquiry</span>
+                  <ArrowRight className="h-4.5 w-4.5 stroke-[2.2]" aria-hidden="true" />
+                </button>
               </div>
             </div>
           )}
@@ -527,35 +520,59 @@ export function SchoolUniformEnquiryPage() {
 
       {/* Main Full-Width Form Section (No large enclosing card) */}
       <main className="mx-auto w-full max-w-[1400px] px-4 pb-12 pt-2 sm:px-6 lg:px-10 lg:pb-16">
-        {submissionResult?.success && (
-          <div
-            role="status"
-            className="mb-6 flex items-start gap-3.5 rounded-xl border border-emerald-300 bg-emerald-50/95 p-5 text-[#0F172A]"
-          >
-            <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-emerald-600" aria-hidden="true" />
-            <div>
-              <h2 className="font-heading text-[16px] font-bold text-emerald-950 sm:text-[18px]">
-                Proposal Request Submitted Successfully
-              </h2>
-              <p className="mt-1 text-[14px] leading-relaxed text-emerald-900">
-                {submissionResult.message}
-              </p>
-              {submissionResult.enquiryId && (
-                <p className="mt-1.5 text-[13px] font-semibold text-emerald-800">
-                  Enquiry Reference ID: #{submissionResult.enquiryId}
+        {submissionResult?.success &&
+          (isMobile ? (
+            <div
+              role="status"
+              className="animate-fade-up fixed bottom-5 left-4 right-4 z-50 mx-auto flex max-w-[330px] items-start gap-2.5 rounded-xl border border-emerald-300 bg-emerald-50/95 p-3.5 text-[#0F172A] shadow-[0_12px_30px_rgba(6,78,59,0.2)] backdrop-blur-xs"
+            >
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
+              <div className="min-w-0 flex-1">
+                <h2 className="font-heading text-[14px] font-bold text-emerald-950">
+                  Proposal Request Submitted!
+                </h2>
+                <p className="mt-0.5 text-[12.5px] leading-snug text-emerald-900">
+                  Thank you! Your enquiry has been received. Our team will contact you shortly.
                 </p>
-              )}
-              <div className="mt-3 flex flex-wrap gap-3">
-                <Link
-                  to="/school-uniforms"
-                  className="inline-flex items-center rounded-full border border-emerald-700/30 bg-white px-4 py-1.5 text-[12.5px] font-semibold text-emerald-900 transition-colors hover:bg-emerald-100"
-                >
-                  Back to School Uniforms
-                </Link>
+                <div className="mt-2.5">
+                  <Link
+                    to="/school-uniforms"
+                    className="inline-flex items-center rounded-full border border-emerald-700/30 bg-white px-3.5 py-1 text-[12px] font-semibold text-emerald-900 transition-colors hover:bg-emerald-100"
+                  >
+                    Back to School Uniforms
+                  </Link>
+                </div>
               </div>
             </div>
-          </div>
-        )}
+          ) : (
+            <div
+              role="status"
+              className="mb-6 flex items-start gap-3.5 rounded-xl border border-emerald-300 bg-emerald-50/95 p-5 text-[#0F172A]"
+            >
+              <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-emerald-600" aria-hidden="true" />
+              <div>
+                <h2 className="font-heading text-[16px] font-bold text-emerald-950 sm:text-[18px]">
+                  Proposal Request Submitted Successfully
+                </h2>
+                <p className="mt-1 text-[14px] leading-relaxed text-emerald-900">
+                  {submissionResult.message}
+                </p>
+                {submissionResult.enquiryId && (
+                  <p className="mt-1.5 text-[13px] font-semibold text-emerald-800">
+                    Enquiry Reference ID: #{submissionResult.enquiryId}
+                  </p>
+                )}
+                <div className="mt-3 flex flex-wrap gap-3">
+                  <Link
+                    to="/school-uniforms"
+                    className="inline-flex items-center rounded-full border border-emerald-700/30 bg-white px-4 py-1.5 text-[12.5px] font-semibold text-emerald-900 transition-colors hover:bg-emerald-100"
+                  >
+                    Back to School Uniforms
+                  </Link>
+                </div>
+              </div>
+            </div>
+          ))}
 
         {submitError && (
           <div

@@ -3,6 +3,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer as MainFooter } from '@/components/layout/Footer';
 import { usePageSEO } from '@/hooks/usePageSEO';
 import '@/styles/schoolUniforms.css';
+import { FloatingEnquiryButton } from './components/floating/FloatingEnquiryButton';
 import { WhatsAppButton } from './components/floating/WhatsAppButton';
 import { ContactStrip } from './components/layout/ContactStrip';
 import { EnquirySection } from './components/sections/EnquirySection';
@@ -55,6 +56,7 @@ export function SchoolUniformsPage() {
         <ContactStrip />
       </main>
       <MainFooter />
+      <FloatingEnquiryButton />
       <WhatsAppButton />
     </div>
   );

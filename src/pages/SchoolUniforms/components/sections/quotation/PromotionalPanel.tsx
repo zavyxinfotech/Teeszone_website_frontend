@@ -8,16 +8,10 @@ interface PromotionalPanelProps {
 export function PromotionalPanel({ isVisible }: PromotionalPanelProps) {
   return (
     <div
-      className={`academic-year-bg relative overflow-hidden bg-[#59061A] px-6 py-10 text-white transition-all duration-700 ease-out sm:px-10 sm:py-12 lg:px-14 lg:py-16 ${
+      className={`academic-year-bg relative overflow-hidden px-6 py-10 text-white transition-all duration-700 ease-out sm:px-10 sm:py-12 lg:px-14 lg:py-14 ${
         isVisible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
       }`}
     >
-      {/* Subtle readability gradient overlay over background photo */}
-      <div
-        aria-hidden="true"
-        className="academic-year-overlay pointer-events-none absolute inset-0"
-      />
-
       {/* Top-right & bottom-left subtle golden decorative curved accents */}
       <svg
         aria-hidden="true"
@@ -44,10 +38,13 @@ export function PromotionalPanel({ isVisible }: PromotionalPanelProps) {
         />
       </svg>
 
-      <div className="relative z-10 mx-auto flex max-w-[1320px] flex-col items-center justify-between gap-8 lg:flex-row lg:gap-12">
+      <div className="relative z-10 mx-auto flex max-w-[1320px] flex-col items-center justify-between gap-6 lg:flex-row lg:items-end lg:gap-12">
         {/* Left Text Content */}
-        <div className="max-w-xl text-left">
-          <p className="text-[12.5px] font-medium uppercase tracking-[0.14em] text-[#E5C158] sm:text-[13.5px]">
+        <div
+          className="w-full max-w-xl self-start text-left lg:self-center"
+          style={{ textShadow: '0 2px 12px rgba(15, 23, 42, 0.55)' }}
+        >
+          <p className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#FFF3C4] sm:text-[13.5px]">
             PLANNING FOR THE
           </p>
 
@@ -73,19 +70,24 @@ export function PromotionalPanel({ isVisible }: PromotionalPanelProps) {
             </span>
           </h2>
 
-          <p className="mt-4 text-[15px] font-normal leading-[1.55] text-white/95 sm:text-[16.5px]">
+          <p className="mt-4 text-[15px] font-medium leading-[1.55] text-white sm:text-[16.5px]">
             Start planning your school&apos;s apparel requirements with TeesZone.
           </p>
-          <p className="mt-1.5 text-[14px] font-normal leading-[1.55] text-rose-100/85 sm:text-[15.5px]">
+          <p className="mt-1.5 text-[14px] font-normal leading-[1.55] text-white/95 sm:text-[15.5px]">
             Let&apos;s create uniforms that represent your institution with pride.
           </p>
+        </div>
 
-          <div className="mt-6">
+        {/* Right Area: Uniform space above, Enquiry Now CTA directly below the uniform */}
+        <div className="flex w-full shrink-0 flex-col items-center lg:w-[400px]">
+          <div className="h-[195px] w-full sm:h-[220px] lg:h-[225px]" aria-hidden="true" />
+
+          <div className="mt-3 flex w-full justify-center">
             <Link
               to="/school-uniform-enquiry"
-              className="group inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full bg-[#FFF7ED] px-7 py-3 text-[13.5px] font-heading font-semibold uppercase tracking-[0.04em] text-[#6B021C] shadow-[0_6px_18px_rgba(0,0,0,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_10px_24px_rgba(0,0,0,0.28)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C158] focus-visible:ring-offset-2 focus-visible:ring-offset-[#59061A] sm:w-auto sm:text-[14.5px]"
+              className="group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-[#FFF7ED] px-8 py-3 font-heading text-[14px] font-semibold uppercase tracking-[0.04em] text-[#6B021C] shadow-[0_8px_22px_rgba(0,0,0,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_12px_26px_rgba(0,0,0,0.34)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C158] focus-visible:ring-offset-2 focus-visible:ring-offset-[#59061A] sm:text-[14.5px]"
             >
-              <span>Explore School Uniform Solutions</span>
+              <span>Enquiry Now</span>
               <ArrowRight
                 className="h-4 w-4 stroke-[1.85] transition-transform duration-200 group-hover:translate-x-1"
                 aria-hidden="true"
@@ -93,9 +95,6 @@ export function PromotionalPanel({ isVisible }: PromotionalPanelProps) {
             </Link>
           </div>
         </div>
-
-        {/* Right Spacer on Desktop so background uniform remains unobstructed */}
-        <div className="h-[170px] w-full shrink-0 md:h-[220px] md:w-[320px] lg:h-[250px] lg:w-[400px]" aria-hidden="true" />
       </div>
     </div>
   );

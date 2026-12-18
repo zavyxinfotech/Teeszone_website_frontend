@@ -118,11 +118,11 @@ export function ContactStrip() {
             {/* Contact Rows */}
             <div className="mt-7 space-y-3 text-[14px] font-normal text-rose-100/90 sm:text-[14.5px]">
               {/* First Row: Phone Icon + All Three +91 Contact Numbers */}
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                <Phone className="h-4 w-4 shrink-0 stroke-[1.75] text-[#E5C158]" aria-hidden="true" />
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              <div className="flex items-start gap-2.5">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.75] text-[#E5C158]" aria-hidden="true" />
+                <div className="min-w-0 flex-1 flex flex-wrap items-center gap-x-2.5 gap-y-1">
                   {contactConfig.phones.map((phone, index) => (
-                    <span key={phone.display} className="inline-flex items-center">
+                    <span key={phone.display} className="inline-flex items-center whitespace-nowrap">
                       <a
                         href={phone.href}
                         className="font-normal text-white transition-colors duration-200 hover:text-[#E5C158]"
@@ -130,7 +130,7 @@ export function ContactStrip() {
                         +91 {phone.display}
                       </a>
                       {index < contactConfig.phones.length - 1 && (
-                        <span className="ml-3 text-white/30" aria-hidden="true">
+                        <span className="ml-2.5 text-white/30" aria-hidden="true">
                           |
                         </span>
                       )}

@@ -39,7 +39,7 @@ export function HeroContent() {
               '--mask-duration': '650ms',
             } as CSSProperties
           }
-          className={`eyebrow-text inline-flex items-center gap-2 rounded-full border border-[#C9A227]/35 bg-[#FBF2D8] px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.11em] text-[#6B021C] sm:px-4 sm:text-[12px] ${maskClass()}`}
+          className={`eyebrow-text inline-flex items-center gap-2 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#6B021C] sm:text-[12.5px] ${maskClass()}`}
         >
           <GraduationCap className="h-3.5 w-3.5 stroke-[1.75] text-[#800020]" aria-hidden="true" />
           <span>SCHOOL UNIFORMS 2027–28</span>
