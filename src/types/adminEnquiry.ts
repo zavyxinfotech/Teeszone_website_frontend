@@ -19,6 +19,8 @@ export interface AdminUser {
   id: number;
   name: string;
   email: string;
+  role?: string;
+  permissions?: string[];
 }
 
 export interface AdminSessionState {

@@ -103,6 +103,8 @@ function getAuthenticatedAdmin(): ?array
         'id' => (int) $_SESSION['admin_id'],
         'name' => (string) ($_SESSION['admin_name'] ?? 'TeesZone Admin'),
         'email' => (string) ($_SESSION['admin_email'] ?? ''),
+        'role' => (string) ($_SESSION['admin_role'] ?? 'super_admin'),
+        'permissions' => is_array($_SESSION['admin_permissions'] ?? null) ? $_SESSION['admin_permissions'] : [],
     ];
 }
 

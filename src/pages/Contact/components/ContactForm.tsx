@@ -2,7 +2,8 @@ import React, { useState, useRef } from 'react';
 import { Button } from '@/components/common/Button';
 import { CheckCircle2, AlertCircle, MessageCircle, RefreshCw } from 'lucide-react';
 import { trackEvent } from '@/utils/analytics';
-import { QUOTE_WHATSAPP_NUMBER, openQuoteWhatsapp } from '@/utils/whatsapp';
+import { QUOTE_WHATSAPP_NUMBER, buildQuoteWhatsappUrl } from '@/utils/whatsapp';
+import { submitUnifiedEnquiry } from '@/services/unifiedEnquiryService';
 
 interface ContactFormProps {
   initialProduct?: string;
@@ -50,6 +51,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedWhatsappUrl, setSubmittedWhatsappUrl] = useState<string>('');
+  const [referenceNo, setReferenceNo] = useState<string>('');
   const hasStartedRef = useRef(false);
 
   const handleFormStart = () => {
@@ -97,13 +99,26 @@ export const ContactForm: React.FC<ContactFormProps> = ({
     return Object.keys(errs).length === 0;
   };
 
-  const submitEnquiry = () => {
+  const submitEnquiry = async () => {
     setIsSubmitting(true);
     setSubmitError(null);
 
+    const sourcePage = typeof window !== 'undefined' ? window.location.pathname : '/contact';
+    const whatsappUrl = buildQuoteWhatsappUrl({
+      sourceLabel: 'Corporate Apparel Enquiry - TeesZone',
+      name: formData.name,
+      phone: formData.phone,
+      email: formData.email,
+      company: formData.company,
+      preferredContact: formData.preferredContact,
+      requirementType: formData.requirementType,
+      quantity: `${formData.quantity.trim()} pcs`,
+      notes: formData.message,
+      sourcePage,
+    });
+
     try {
-      const url = openQuoteWhatsapp({
-        sourceLabel: 'Corporate Apparel Enquiry - TeesZone',
+      const res = await submitUnifiedEnquiry({
         name: formData.name,
         phone: formData.phone,
         email: formData.email,
@@ -111,18 +126,21 @@ export const ContactForm: React.FC<ContactFormProps> = ({
         preferredContact: formData.preferredContact,
         requirementType: formData.requirementType,
         quantity: `${formData.quantity.trim()} pcs`,
-        notes: formData.message,
-        sourcePage: typeof window !== 'undefined' ? window.location.pathname : '/contact',
+        message: formData.message,
+        sourcePage,
       });
-      setSubmittedWhatsappUrl(url);
+      setReferenceNo(res.referenceNo || '');
+      setSubmittedWhatsappUrl(whatsappUrl);
       setIsSubmitted(true);
       trackEvent('form_submit_success', {
         cta_location: 'contact_enquiry_form',
         requirement_type: formData.requirementType,
       });
-    } catch {
+    } catch (err) {
       setSubmitError(
-        'We could not open WhatsApp right now. Please retry or message us directly at +91 75500 67704.'
+        err instanceof Error
+          ? `${err.message} You can retry or message us directly on WhatsApp (+91 75500 67704).`
+          : 'Unable to submit enquiry right now. Please retry or message us on WhatsApp (+91 75500 67704).'
       );
     } finally {
       setIsSubmitting(false);
@@ -132,7 +150,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
-    submitEnquiry();
+    void submitEnquiry();
   };
 
   const whatsappPrefillUrl = `https://wa.me/${QUOTE_WHATSAPP_NUMBER}?text=${encodeURIComponent(
@@ -155,8 +173,13 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           {formData.quantity} pcs) has been received by the TeesZone team.
         </p>
         <div className="p-4 rounded-2xl bg-warm-50 border border-burgundy-100 text-xs text-charcoal-700 max-w-md mx-auto mb-6 text-left space-y-1">
+          {referenceNo && (
+            <p>
+              <strong>Reference Number:</strong> <span className="font-mono font-bold text-burgundy-700">{referenceNo}</span>
+            </p>
+          )}
           <p>
-            <strong>Next Steps:</strong> Your enquiry has been opened in WhatsApp (+91 75500 67704). Our apparel team will review your quantity, fabric and branding specification and respond shortly.
+            <strong>Next Steps:</strong> Your enquiry has been saved to our system and our apparel team will review your quantity, fabric and branding specification shortly. You can also continue the conversation on WhatsApp.
           </p>
           <p>
             <strong>Reference Email:</strong> {formData.email}

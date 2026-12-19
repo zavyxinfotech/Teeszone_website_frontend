@@ -6,7 +6,8 @@ import { PageTransition } from '@/components/layout/PageTransition';
 import { useQuoteModal } from './providers';
 import { companyContact } from '@/data/navigation';
 import { trackEvent } from '@/utils/analytics';
-import { openQuoteWhatsapp } from '@/utils/whatsapp';
+import { buildQuoteWhatsappUrl } from '@/utils/whatsapp';
+import { submitUnifiedEnquiry } from '@/services/unifiedEnquiryService';
 import { scheduleIdleMediaPrefetch } from '@/utils/mediaPreload';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { X, CheckCircle2 } from 'lucide-react';
@@ -26,6 +27,7 @@ export const App: React.FC = () => {
   const [modalError, setModalError] = useState<string | null>(null);
   const [modalSubmitting, setModalSubmitting] = useState(false);
   const [modalWhatsappUrl, setModalWhatsappUrl] = useState<string>('');
+  const [modalRefNo, setModalRefNo] = useState<string>('');
   const [modalData, setModalData] = useState({
     name: '',
     phone: '',
@@ -34,7 +36,7 @@ export const App: React.FC = () => {
     notes: '',
   });
 
-  const handleModalSubmit = (e: React.FormEvent) => {
+  const handleModalSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setModalError(null);
 
@@ -57,18 +59,31 @@ export const App: React.FC = () => {
     }
 
     setModalSubmitting(true);
+    const sourcePage = typeof window !== 'undefined' ? window.location.pathname : '/';
+    const whatsappUrl = buildQuoteWhatsappUrl({
+      sourceLabel: 'Instant Factory Quote Request - TeesZone',
+      name: trimmedName,
+      phone: trimmedPhone,
+      email: trimmedEmail,
+      requirementType: productPrefill || undefined,
+      quantity: modalData.quantity,
+      notes: modalData.notes,
+      sourcePage,
+    });
+
     try {
-      const url = openQuoteWhatsapp({
-        sourceLabel: 'Instant Factory Quote Request - TeesZone',
+      const res = await submitUnifiedEnquiry({
+        category: 'quick_quote',
         name: trimmedName,
         phone: trimmedPhone,
         email: trimmedEmail,
-        requirementType: productPrefill || undefined,
+        requirementType: productPrefill || 'Bulk Apparel Quote',
         quantity: modalData.quantity,
-        notes: modalData.notes,
-        sourcePage: typeof window !== 'undefined' ? window.location.pathname : '/',
+        message: modalData.notes,
+        sourcePage,
       });
-      setModalWhatsappUrl(url);
+      setModalRefNo(res.referenceNo || '');
+      setModalWhatsappUrl(whatsappUrl);
       setModalSubmitted(true);
       trackEvent('form_submit_success', { cta_location: 'quick_quote_modal' });
       setModalData({
@@ -78,12 +93,12 @@ export const App: React.FC = () => {
         quantity: '100 - 500 Pieces',
         notes: '',
       });
-      setTimeout(() => {
-        setModalSubmitted(false);
-        closeQuote();
-      }, 3000);
-    } catch {
-      setModalError('Unable to open WhatsApp right now. Please message us directly on +91 75500 67704.');
+    } catch (err) {
+      setModalError(
+        err instanceof Error
+          ? `${err.message} Or message us directly on WhatsApp (+91 75500 67704).`
+          : 'Unable to submit quote request right now. Please message us on +91 75500 67704.'
+      );
     } finally {
       setModalSubmitting(false);
     }
@@ -179,10 +194,15 @@ export const App: React.FC = () => {
                     <CheckCircle2 className="w-7 h-7" />
                   </div>
                   <h3 className="font-heading font-black text-xl text-charcoal-900 mb-1">
-                    Redirecting to WhatsApp!
+                    Quote Request Received!
                   </h3>
+                  {modalRefNo && (
+                    <p className="text-xs font-mono font-bold text-burgundy-700 mb-1">
+                      Ref: {modalRefNo}
+                    </p>
+                  )}
                   <p className="text-xs text-charcoal-600 mb-4">
-                    Your requirement is ready to send to our team at +91 75500 67704.
+                    Your requirement has been saved. Our team will reach out shortly, or you can chat directly on WhatsApp.
                   </p>
                   {modalWhatsappUrl && (
                     <a

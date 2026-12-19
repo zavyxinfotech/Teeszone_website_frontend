@@ -6,6 +6,8 @@ require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../lib/http.php';
 require_once __DIR__ . '/../lib/auth.php';
 require_once __DIR__ . '/../lib/rateLimit.php';
+require_once __DIR__ . '/../lib/bootstrapV2.php';
+require_once __DIR__ . '/../lib/audit.php';
 
 $config = getAppConfig();
 applyCorsHeaders($config['security']['allowed_origins']);
@@ -24,10 +26,11 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $password === '') {
 
 try {
     $pdo = getDbConnection();
+    ensureV2Schema($pdo);
     enforceRateLimit($pdo, 'admin_login', 10, 900);
 
     $stmt = $pdo->prepare(
-        'SELECT id, name, email, password_hash, is_active
+        'SELECT id, name, email, role, permissions, password_hash, is_active
          FROM admin_users
          WHERE email = :email
          LIMIT 1'
@@ -55,20 +58,33 @@ try {
     session_regenerate_id(true);
 
     $now = time();
+    $role = (string) ($user['role'] ?? 'super_admin');
+    $permissions = json_decode((string) ($user['permissions'] ?? '[]'), true);
+    if (!is_array($permissions)) {
+        $permissions = [];
+    }
+
     $_SESSION['admin_id'] = (int) $user['id'];
     $_SESSION['admin_name'] = (string) $user['name'];
     $_SESSION['admin_email'] = (string) $user['email'];
+    $_SESSION['admin_role'] = $role;
+    $_SESSION['admin_permissions'] = $permissions;
     $_SESSION['last_activity'] = $now;
     $_SESSION['session_created_at'] = $now;
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 
+    $adminSummary = [
+        'id' => (int) $user['id'],
+        'name' => (string) $user['name'],
+        'email' => (string) $user['email'],
+        'role' => $role,
+        'permissions' => $permissions,
+    ];
+    logAdminAction($pdo, $adminSummary, 'login', 'admin_user', (string) $user['id']);
+
     sendJson(200, [
         'success' => true,
-        'user' => [
-            'id' => (int) $user['id'],
-            'name' => (string) $user['name'],
-            'email' => (string) $user['email'],
-        ],
+        'user' => $adminSummary,
         'csrfToken' => $_SESSION['csrf_token'],
     ]);
 } catch (Throwable $e) {
